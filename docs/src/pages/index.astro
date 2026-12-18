@@ -1,0 +1,47 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+
+const base = import.meta.env.BASE_URL;
+const guides = [
+  { href: `${base}readme/`, kind: 'Manual', title: 'Full manual', description: 'How the script works, its settings, and the FAQ, from the bundled readme.txt.' },
+  { href: `${base}town-growth/`, kind: 'Guide', title: 'How town growth works', description: 'How EVGE decides when and how fast towns grow.' },
+  { href: `${base}what-is-this/`, kind: 'Guide', title: 'Taxes, rebates, and investment', description: 'Infrastructure tax, rating discounts, and growth rebates.' },
+  { href: `${base}goal-stats/`, kind: 'Reference', title: 'Goal stats in the player UI', description: 'What EVGE writes into company goals and how to read it.' },
+  { href: `${base}settings-guide/`, kind: 'Reference', title: 'Settings playbook', description: 'Sensible defaults and how to tune EVGE for your game.' },
+];
+---
+
+<DocsLayout frontmatter={{ title: 'Expanded Village Growth + Economics Documentation', description: 'Project docs and notes' }}>
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="hero-badge"><span class="hero-dot" aria-hidden="true"></span>Game Script for OpenTTD 14+</p>
+    <h1 id="hero-title">Expanded Village Growth + Economics</h1>
+    <p class="hero-lead">
+      EVGE replaces OpenTTD’s default town growth model with a cargo-based system.
+      Towns are tracked by demand, and growth happens when cargo flows are strong and stable.
+    </p>
+    <div class="hero-actions">
+      <a class="button button-primary" href={`${base}readme/`}>Read the manual</a>
+      <a class="button button-secondary" href={`${base}town-growth/`}>How towns grow</a>
+      <a class="button button-outline" href="https://github.com/AngriestBird/expanded-village-growth-economics/releases/latest">Download a release</a>
+    </div>
+  </section>
+
+  <h2>Start here</h2>
+  <div class="card-grid">
+    {guides.map((guide) => (
+      <article class="card">
+        <p class="card-kind">{guide.kind}</p>
+        <h3 class="card-title"><a href={guide.href}>{guide.title}</a></h3>
+        <p class="card-description">{guide.description}</p>
+      </article>
+    ))}
+  </div>
+
+  <h2>About the project</h2>
+  <ul>
+    <li>OpenTTD: 14.x or newer</li>
+    <li>Open-source project maintained in Squirrel with a small, focused surface</li>
+    <li>Built as a <a href="https://www.openttd.org/">Game Script</a> package for town growth experiments</li>
+  </ul>
+  <p>The GitHub Pages manual is built from <code>readme.txt</code> during deployment.</p>
+</DocsLayout>

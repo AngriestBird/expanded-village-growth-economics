@@ -1,5 +1,5 @@
 ---
-const { frontmatter } = Astro.props;
+const { frontmatter, headings = [] } = Astro.props;
 import '../styles/site.css';
 
 const base = import.meta.env.BASE_URL;
@@ -11,10 +11,16 @@ const links = [
   { href: `${base}settings-guide/`, label: 'Settings guide' },
   { href: `${base}readme/`, label: 'Manual' },
 ];
+const externalLinks = [
+  { href: 'https://www.tt-forums.net/viewtopic.php?f=65&t=87052', label: 'OpenTTD forum topic' },
+  { href: 'https://github.com/AngriestBird/expanded-village-growth-economics', label: 'GitHub project' },
+  { href: 'https://bananas.openttd.org/package/game-script/52455649', label: 'BaNaNaS package' },
+];
 
 const title = frontmatter?.title ?? 'Expanded Village Growth + Economics';
 const description = frontmatter?.description ?? '';
-const current = Astro.url.pathname;
+const current = Astro.url.pathname.replace(/\/?$/, '/');
+const toc = headings.filter((heading) => heading.depth === 2);
 ---
 
 <!doctype html>
@@ -26,23 +32,63 @@ const current = Astro.url.pathname;
     <meta name="description" content={description} />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href={base}>EVGE Documentation</a>
+        <a class="brand" href={base}>
+          <span class="brand-mark">EVGE</span>
+          <span class="brand-text">Documentation</span>
+        </a>
         <nav class="top-nav" aria-label="Primary">
           {links.map((link) => (
-            <a href={link.href} class:list={{ 'current': current === link.href || current === `${link.href.replace(/\/$/, '')}/` }}>
+            <a class="nav-link" href={link.href} aria-current={current === link.href ? 'page' : undefined}>
               {link.label}
             </a>
           ))}
         </nav>
       </div>
     </header>
-    <main class="site-main">
-      <article class="doc-card">
+    <div class:list={['container', 'page-layout', { 'has-toc': toc.length > 1 }]}>
+      {toc.length > 1 && (
+        <nav class="toc" aria-label="Contents">
+          <p class="toc-title">Contents</p>
+          <ul>
+            {toc.map((heading) => (
+              <li><a href={`#${heading.slug}`}>{heading.text}</a></li>
+            ))}
+          </ul>
+        </nav>
+      )}
+      <main id="main-content" class="doc-content">
         <slot />
-        <footer class="site-footer">Expanded Village Growth + Economics documentation.</footer>
-      </article>
-    </main>
+      </main>
+    </div>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <h2 class="footer-heading">Expanded Village Growth + Economics</h2>
+            <p>An OpenTTD game script that grows towns from the cargo you deliver.</p>
+          </div>
+          <div>
+            <h2 class="footer-heading">Links</h2>
+            <ul>
+              {externalLinks.map((link) => (
+                <li><a href={link.href}>{link.label}</a></li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 class="footer-heading">Documentation</h2>
+            <ul>
+              {links.slice(1).map((link) => (
+                <li><a href={link.href}>{link.label}</a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <p class="footer-note">Expanded Village Growth + Economics documentation.</p>
+      </div>
+    </footer>
   </body>
 </html>

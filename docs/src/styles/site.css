@@ -598,7 +598,8 @@ blockquote {
 	}
 }
 
-@media (max-width: 768px) {
+/* Below this width the brand and six links no longer fit on one row. */
+@media (max-width: 900px) {
 	:root {
 		--header-offset: 8.5rem;
 	}

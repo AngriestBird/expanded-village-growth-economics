@@ -1,5 +1,5 @@
 ---
-const { frontmatter, headings = [] } = Astro.props;
+const { frontmatter, headings = [], file } = Astro.props;
 import '../styles/site.css';
 
 const base = import.meta.env.BASE_URL;
@@ -21,6 +21,8 @@ const title = frontmatter?.title ?? 'Expanded Village Growth + Economics';
 const description = frontmatter?.description ?? '';
 const current = Astro.url.pathname.replace(/\/?$/, '/');
 const toc = headings.filter((heading) => heading.depth === 2);
+// Only markdown pages get `file`; the generated manual has no h1 of its own.
+const showTitle = file && !headings.some((heading) => heading.depth === 1);
 ---
 
 <!doctype html>
@@ -60,6 +62,7 @@ const toc = headings.filter((heading) => heading.depth === 2);
         </nav>
       )}
       <main id="main-content" class="doc-content">
+        {showTitle && <h1>{title}</h1>}
         <slot />
       </main>
     </div>

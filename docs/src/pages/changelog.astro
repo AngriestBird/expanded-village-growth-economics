@@ -1,0 +1,73 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+import source from '../../../changelog.txt?raw';
+
+// changelog.txt: "Version X (date)" headers, "- type: text" entries with
+// indented continuation lines, and plain lines that start a new group.
+const releases = [];
+let entry = null;
+for (const line of source.split(/\r?\n/)) {
+  const header = line.match(/^Version (\S+) \((.+)\)$/);
+  if (header) {
+    releases.push({
+      version: header[1],
+      date: header[2],
+      slug: `version-${header[1].replace(/\./g, '-')}`,
+      groups: [{ heading: '', entries: [] }],
+    });
+    entry = null;
+    continue;
+  }
+  const release = releases.at(-1);
+  if (!release || !line.trim()) continue;
+  const item = line.match(/^- (?:([a-z]+): )?(.*)$/);
+  if (item) {
+    entry = { type: item[1] ?? '', text: item[2] };
+    release.groups.at(-1).entries.push(entry);
+  } else if (/^\s/.test(line) && entry) {
+    entry.text += ` ${line.trim()}`;
+  } else {
+    release.groups.push({ heading: line.replace(/:$/, ''), entries: [] });
+    entry = null;
+  }
+}
+
+const headings = releases.map((release) => ({ depth: 2, slug: release.slug, text: `Version ${release.version}` }));
+const isDate = (date) => /^\d{4}-\d{2}-\d{2}$/.test(date);
+---
+
+<DocsLayout frontmatter={{ title: 'Changelog', description: 'Release notes for every Expanded Village Growth + Economics version' }} headings={headings}>
+  <h1>Changelog</h1>
+  <p>Every EVGE release, newest first, from the <code>changelog.txt</code> that ships with the script.</p>
+  {releases.map((release) => (
+    <section class="release" aria-labelledby={release.slug}>
+      <h2 id={release.slug}>
+        Version {release.version}
+        {isDate(release.date)
+          ? <time class="release-date" datetime={release.date}>{release.date}</time>
+          : <span class="release-badge">{release.date}</span>}
+      </h2>
+      {release.groups.filter((group) => group.entries.length > 0).map((group) => (
+        <Fragment>
+          {group.heading && <h3>{group.heading}</h3>}
+          {group.entries.some((change) => change.type)
+            ? (
+              <ul class="change-list">
+                {group.entries.map((change) => (
+                  <li>
+                    {change.type && <span class={`change-tag change-${change.type}`}>{change.type}</span>}
+                    <span class="change-text">{change.text}</span>
+                  </li>
+                ))}
+              </ul>
+            )
+            : (
+              <ul>
+                {group.entries.map((change) => <li>{change.text}</li>)}
+              </ul>
+            )}
+        </Fragment>
+      ))}
+    </section>
+  ))}
+</DocsLayout>

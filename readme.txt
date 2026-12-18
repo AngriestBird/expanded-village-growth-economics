@@ -9,6 +9,7 @@ Useful URLs:
 - forum topic: https://www.tt-forums.net/viewtopic.php?f=65&t=87052
 - github: https://github.com/AngriestBird/expanded-village-growth-economics
 - docs: https://angriestbird.github.io/expanded-village-growth-economics/
+- changelog: https://angriestbird.github.io/expanded-village-growth-economics/changelog/
 
 
 Content:

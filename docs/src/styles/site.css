@@ -17,6 +17,10 @@
 	--color-code-border: #334155;
 	--color-inline-code-bg: #edf2f7;
 	--color-inline-code-text: #1a202c;
+	--color-tag-added: #1e7b45;
+	--color-tag-changed: #2563a8;
+	--color-tag-fixed: #a14d00;
+	--color-tag-other: #4a5568;
 	--font-family-base: "Segoe UI", system-ui, -apple-system, sans-serif;
 	--font-family-mono:
 		"Cascadia Code", "Fira Code", "JetBrains Mono", Consolas, monospace;
@@ -47,6 +51,10 @@
 		--color-code-border: #21262d;
 		--color-inline-code-bg: #2d3748;
 		--color-inline-code-text: #e2e8f0;
+		--color-tag-added: #68d391;
+		--color-tag-changed: #60a5fa;
+		--color-tag-fixed: #f6ad55;
+		--color-tag-other: #a0aec0;
 		--shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
 		--shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
 		--shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
@@ -531,6 +539,98 @@ blockquote {
 	line-height: 1.6;
 }
 
+/* Changelog page */
+
+.release {
+	margin-bottom: 1.5rem;
+	padding: 1.25rem 1.5rem;
+	border: 1px solid var(--color-border-light);
+	border-radius: var(--radius-lg);
+	background: var(--color-surface);
+	box-shadow: var(--shadow-sm);
+}
+
+.doc-content .release h2 {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+	margin: 0 0 1rem;
+	font-size: clamp(1.25rem, 1.5vw + 0.6rem, 1.6rem);
+}
+
+.doc-content .release h3 {
+	margin: 1.25rem 0 0.75rem;
+	font-size: 1.1rem;
+}
+
+.release-date {
+	color: var(--color-text-muted);
+	font-size: 0.9rem;
+	font-weight: 600;
+}
+
+.release-badge {
+	padding: 0.2rem 0.65rem;
+	border-radius: 9999px;
+	background: var(--color-primary-light);
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-primary) 30%, transparent);
+	color: var(--color-primary);
+	font-size: 0.8rem;
+	font-weight: 700;
+	text-transform: capitalize;
+}
+
+.doc-content .change-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.doc-content .change-list li {
+	display: grid;
+	grid-template-columns: 5.5rem minmax(0, 1fr);
+	gap: 0.75rem;
+	align-items: baseline;
+	margin: 0;
+	padding: 0.6rem 0;
+	border-top: 1px solid var(--color-border-light);
+}
+
+.doc-content .change-list li:first-child {
+	padding-top: 0;
+	border-top: 0;
+}
+
+.change-text {
+	grid-column: 2;
+}
+
+.change-tag {
+	--tag: var(--color-tag-other);
+	padding: 0.1rem 0.5rem;
+	border-radius: 9999px;
+	background: color-mix(in srgb, var(--tag) 12%, transparent);
+	color: var(--tag);
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-align: center;
+	text-transform: uppercase;
+}
+
+.change-added {
+	--tag: var(--color-tag-added);
+}
+
+.change-changed {
+	--tag: var(--color-tag-changed);
+}
+
+.change-fixed {
+	--tag: var(--color-tag-fixed);
+}
+
 /* Footer */
 
 .site-footer {
@@ -591,15 +691,15 @@ blockquote {
 
 /* Small screens */
 
-@media (max-width: 1023px) {
+@media (max-width: 1199px) {
 	.nav-link {
 		padding-inline: 0.5rem;
 		font-size: 0.875rem;
 	}
 }
 
-/* Below this width the brand and six links no longer fit on one row. */
-@media (max-width: 900px) {
+/* Below this width the brand and seven links no longer fit on one row. */
+@media (max-width: 980px) {
 	:root {
 		--header-offset: 8.5rem;
 	}
@@ -638,5 +738,22 @@ blockquote {
 @media (max-width: 480px) {
 	.container {
 		padding-inline: 1rem;
+	}
+
+	.release {
+		padding: 1rem;
+	}
+
+	.doc-content .change-list li {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.35rem;
+	}
+
+	.change-tag {
+		justify-self: start;
+	}
+
+	.change-text {
+		grid-column: 1;
 	}
 }

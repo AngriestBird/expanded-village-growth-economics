@@ -10,9 +10,11 @@ An optional infrastructure tax charges rail, road, canal, dock, and airport hold
 ## Documentation and player notes
 
 - Docs site: <https://angriestbird.github.io/expanded-village-growth-economics/>
+- Changelog: <https://angriestbird.github.io/expanded-village-growth-economics/changelog/>
 - GitHub: <https://github.com/AngriestBird/expanded-village-growth-economics>
-- Forum topic: <https://www.tt-forums.net/viewtopic.php?f=65&t=87052>
-- BaNaNaS: <https://bananas.openttd.org/package/game-script/52455649>
+- Releases: <https://github.com/AngriestBird/expanded-village-growth-economics/releases>
+- Forum topic (upstream Renewed Village Growth): <https://www.tt-forums.net/viewtopic.php?f=65&t=87052>
+- BaNaNaS (upstream Renewed Village Growth; EVGE has no listing yet): <https://bananas.openttd.org/package/game-script/52455649>
 
 ## Quick links
 
@@ -21,6 +23,7 @@ An optional infrastructure tax charges rail, road, canal, dock, and airport hold
 - [How town growth works](https://angriestbird.github.io/expanded-village-growth-economics/town-growth/)
 - [Goal stat guide](https://angriestbird.github.io/expanded-village-growth-economics/goal-stats/)
 - [Settings playbook](https://angriestbird.github.io/expanded-village-growth-economics/settings-guide/)
+- [Changelog](https://angriestbird.github.io/expanded-village-growth-economics/changelog/)
 
 ## Project layout
 

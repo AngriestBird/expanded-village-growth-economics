@@ -18,7 +18,8 @@ class GoalTown
     town_supplied_cat = null;   // Last monthly supply per cargo category (for categories: see InitCargoLists())
     town_stockpiled_cat = null; // Stockpiled cargos per cargo category
     tgr_array = null;           // Town growth rate array
-    tgr_array_len = null;       // Town growth rate array lenght
+    tgr_array_len = null;       // Maximum number of monthly samples
+    tgr_sample_count = 0;       // Occupied entries; a zero-day sample is valid
     tgr_average = null;         // Town growth rate average, calculated from the array
     // Limit towns
     limit_transported = null;   // Mask of cargos that were under the limiting value
@@ -71,7 +72,16 @@ class GoalTown
             this.town_goals_cat = ::TownDataTable[this.id].town_goals_cat;
             this.town_supplied_cat = ::TownDataTable[this.id].town_supplied_cat;
             this.town_stockpiled_cat = ::TownDataTable[this.id].town_stockpiled_cat;
-            this.tgr_array = ::TownDataTable[this.id].tgr_array;
+            local saved = ::TownDataTable[this.id];
+            this.tgr_array = saved.tgr_array;
+            if (saved.rawin("tgr_sample_count") && typeof saved.tgr_sample_count == "integer"
+                    && saved.tgr_sample_count >= 0 && saved.tgr_sample_count <= this.tgr_array_len) {
+                this.tgr_sample_count = saved.tgr_sample_count;
+            } else {
+                // Old saves used zero as padding. Only the positive prefix is unambiguous.
+                while (this.tgr_sample_count < this.tgr_array_len && this.tgr_array[this.tgr_sample_count] > 0)
+                    this.tgr_sample_count++;
+            }
             this.limit_transported = ::TownDataTable[this.id].limit_transported;
             this.limit_delay = ::TownDataTable[this.id].limit_delay;
             this.cargo_hash = ::TownDataTable[this.id].cargo_hash;
@@ -115,10 +125,7 @@ function GoalTown::DisableOrigCargoGoal()
 /* Function called when saving the game. */
 function GoalTown::SavingTownData()
 {
-    /* IMPORTANT: if anything of the saved data changes here, we
-     * need to update the MainClass.save_version flag in MainClass'
-     * constructor.
-     */
+    // Keep optional fields backward compatible; only breaking changes need a save-version bump.
     local town_data = {};
     town_data.sign_id <- this.sign_id;
     town_data.contributor <- this.contributor;
@@ -130,6 +137,7 @@ function GoalTown::SavingTownData()
     town_data.town_supplied_cat <- this.town_supplied_cat;
     town_data.town_stockpiled_cat <- this.town_stockpiled_cat;
     town_data.tgr_array <- this.tgr_array;
+    town_data.tgr_sample_count <- this.tgr_sample_count;
     town_data.limit_transported <- this.limit_transported;
     town_data.limit_delay <- this.limit_delay;
     town_data.cargo_hash <- this.cargo_hash;
@@ -288,30 +296,18 @@ function GoalTown::MonthlyManageTown(settings)
     this.funding_applied = new_town_growth_rate - funded_rate;
     new_town_growth_rate = funded_rate;
 
-    // Defining the new town growth rate, calculated as the moving average of the TGR array, update only if town growth requirements are fulfilled
-    local sum_array = 0.0;
-    local i = 0;
-    while (i < this.tgr_array_len && this.tgr_array[i] > 0) {
-        sum_array += this.tgr_array[i];
-        i++;
+    // Average only the occupied slots, including genuine zero-day samples.
+    if (this.tgr_sample_count < this.tgr_array_len) {
+        this.tgr_array[this.tgr_sample_count] = new_town_growth_rate;
+        this.tgr_sample_count++;
+    } else {
+        this.tgr_array.remove(0);
+        this.tgr_array.append(new_town_growth_rate);
     }
-
-    if (i < this.tgr_array_len) {
-        this.tgr_array[i] = new_town_growth_rate;
-        sum_array += new_town_growth_rate;
-        this.tgr_average = (sum_array / (i + 1)).tointeger();
-    }
-    else {
-        // The array is full, drop the oldest sample and append the new one.
-        sum_array = 0.0;
-        for (local j = 0; j < this.tgr_array_len - 1; j++) {
-            this.tgr_array[j] = this.tgr_array[j + 1];
-            sum_array += this.tgr_array[j];
-        }
-        this.tgr_array[this.tgr_array_len - 1] = new_town_growth_rate;
-        sum_array += new_town_growth_rate;
-        this.tgr_average = (sum_array / this.tgr_array_len).tointeger();
-    }
+    local total_days = 0.0;
+    for (local i = 0; i < this.tgr_sample_count; i++)
+        total_days += this.tgr_array[i];
+    this.tgr_average = (total_days / this.tgr_sample_count).tointeger();
 
     this.DebugTgrArray() // Debug info: print the array's content
 
@@ -449,6 +445,7 @@ function GoalTown::CheckMonitoring(monitored, valid_companies, monitoring_timeou
             this.contributor = -1;
             this.town_stockpiled_cat = array(::CargoCatNum, 0);
             this.tgr_array = array(this.tgr_array_len, 0);
+            this.tgr_sample_count = 0;
             this.tgr_average = null;
             this.StopMonitors(valid_companies);
             this.RemoveSignText();

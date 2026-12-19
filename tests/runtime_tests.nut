@@ -696,3 +696,10 @@ foreach (count in [null, -1, 9, "2"]) {
     sample(legacy, 12);
     CheckEqual("legacy prefix migrates without reviving stale tail (" + count + ")", sample(legacy, 14), 11);
 }
+
+local toggled = CheckedTown(89, 600, true);
+for (local i = 0; i < 7; i++) sample(toggled, 0);
+history_settings.allow_0_days_growth = false;
+CheckEqual("disabling zero-day growth immediately floors the commanded interval", sample(toggled, 1), 1);
+history_settings.allow_0_days_growth = true;
+CheckEqual("reenabling zero-day growth still counts the original history", sample(toggled, 1), 0);

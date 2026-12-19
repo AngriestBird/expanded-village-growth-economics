@@ -307,7 +307,9 @@ function GoalTown::MonthlyManageTown(settings)
     local total_days = 0.0;
     for (local i = 0; i < this.tgr_sample_count; i++)
         total_days += this.tgr_array[i];
-    this.tgr_average = (total_days / this.tgr_sample_count).tointeger();
+    // A player can disable zero-day growth while the window still contains valid older zeros.
+    // Keep those samples, but never issue a sub-day interval while the setting is off.
+    this.tgr_average = max((total_days / this.tgr_sample_count).tointeger(), allow_0_days_growth ? 0 : 1);
 
     this.DebugTgrArray() // Debug info: print the array's content
 

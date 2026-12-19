@@ -14,6 +14,8 @@
 ::stub_infra <- { [0] = [100, 50, 10], [1] = [0, 0, 0] };
 ::stub_stations <- { [0] = [2, 1], [1] = [0, 0] };
 ::stub_ratings <- {};
+::stub_rating_classes <- {};
+::stub_hq <- {};
 ::stub_payments <- [];
 ::stub_company <- 0;
 ::stub_deliveries <- {};
@@ -29,7 +31,9 @@ GSController.GetSetting <- function(name) {
 GSController.GetTick <- function() { return 0; };
 GSTown.GetPopulation <- function(id) { return ::stub_population[id]; };
 GSTown.GetLocation <- function(id) { return id; };
-GSTown.GetRating <- function(town, company) { return 1; };
+GSTown.GetRating <- function(town, company) {
+    return ::stub_rating_classes.rawin(town) ? ::stub_rating_classes[town] : 1;
+};
 GSTown.GetDetailedRating <- function(town, company) { return ::stub_ratings[town]; };
 GSTown.TOWN_RATING_NONE <- -1;
 GSTown.TOWN_RATING_INVALID <- -2;
@@ -50,7 +54,7 @@ class GSCompany
     static function ResolveCompanyID(id) {
         return ::stub_valid_companies.rawin(id) ? id : -1;
     }
-    static function GetCompanyHQ(id) { return -1; }
+    static function GetCompanyHQ(id) { return ::stub_hq.rawin(id) ? ::stub_hq[id] : -1; }
     static function ChangeBankBalance(id, amount, expense, tile) {
         ::stub_payments.append({ id = id, amount = amount, tile = tile });
     }
@@ -375,6 +379,59 @@ company = TestCompany(0);
 ChargeTaxes([company], { [0] = [{ id = 60, is_monitored = true }, { id = 62, is_monitored = true }] }, 1000);
 CheckEqual("rating discount weighs towns by population", company.tax_last_month, 1411);
 
+print("Tax rating and surcharge boundaries\n");
+::stub_ratings[63] <- -500;
+::stub_ratings[64] <- 500;
+::stub_ratings[65] <- 1500;
+::stub_rating_classes[66] <- GSTown.TOWN_RATING_NONE;
+::stub_rating_classes[67] <- GSTown.TOWN_RATING_INVALID;
+CheckEqual("negative town rating only forgoes the discount", GetTownTaxMultiplier(63, 0, 1.0), 1.0);
+CheckEqual("half rating earns half the configured discount", GetTownTaxMultiplier(64, 0, 0.5), 0.75);
+CheckEqual("rating above 1000 is capped at 1000", GetTownTaxMultiplier(65, 0, 0.5), 0.5);
+CheckEqual("100 percent discount can zero the multiplier", GetTownTaxMultiplier(65, 0, 1.0), 0.0);
+CheckEqual("disabled rating discount leaves the tax unchanged", GetTownTaxMultiplier(65, 0, 0.0), 1.0);
+// There are no detailed rating entries for these towns: the sentinels must short-circuit.
+CheckEqual("unrated town gets no discount", GetTownTaxMultiplier(66, 0, 1.0), 1.0);
+CheckEqual("invalid rating gets no discount", GetTownTaxMultiplier(67, 0, 1.0), 1.0);
+
+::stub_population[60] = 500;
+::stub_ratings[60] = 0;
+local threshold_company = TestCompany(0);
+ChargeTaxes([threshold_company], { [0] = [{ id = 60, is_monitored = true }] }, 1000);
+CheckEqual("population of 500 does not incur the large town surcharge", threshold_company.tax_last_month, 1800);
+::stub_population[60] = 501;
+ChargeTaxes([threshold_company], { [0] = [{ id = 60, is_monitored = true }] }, 1000);
+CheckEqual("population of 501 incurs the large town surcharge", threshold_company.tax_last_month, 2250);
+ChargeTaxes([threshold_company], {}, 1000);
+CheckEqual("infrastructure without any contributed towns is still taxed", threshold_company.tax_last_month, 1800);
+CheckEqual("no HQ or served town uses an unlocated debit", ::stub_payments.top().tile, -1);
+
+// Two bills in one pass: prefer the valid company HQ even when a town is served.
+local other = TestCompany(1);
+::stub_hq[0] <- 777;
+::stub_infra[1] = [1, 0, 0];
+local previous_debits = ::stub_payments.len();
+ChargeTaxes([threshold_company, other], { [0] = [{ id = 60, is_monitored = true }] }, 1000);
+CheckEqual("both companies were independently debited", ::stub_payments.len() - previous_debits, 2);
+CheckEqual("first company's HQ is preferred to the town tile", ::stub_payments[previous_debits].tile, 777);
+CheckEqual("second company's bill uses its own infrastructure", ::stub_payments.top().amount, -10);
+CheckEqual("second company's debit uses its own id", ::stub_payments.top().id, 1);
+delete ::stub_hq[0];
+::stub_infra[1] = [0, 0, 0];
+
+local saved_rates = {};
+foreach (rate in ["tax_rate", "tax_canal_rate", "tax_dock_rate", "tax_airport_rate"]) {
+    saved_rates[rate] <- ::stub_settings[rate];
+    ::stub_settings[rate] = 0;
+}
+previous_debits = ::stub_payments.len();
+local previous_history = other.tax_history.len();
+ChargeTaxes([other], {}, 1000);
+CheckEqual("all rates zero clear a previous bill", other.tax_last_month, 0);
+CheckEqual("all rates zero skip creating a history entry", other.tax_history.len(), previous_history);
+CheckEqual("all rates zero skip bank debits", ::stub_payments.len(), previous_debits);
+foreach (rate, value in saved_rates) ::stub_settings[rate] = value;
+
 print("ManageTowns monthly wiring\n");
 ::CargoCatNum = 3;
 ::CargoMinPopDemand = [0, 1000, 4000];
@@ -449,6 +506,17 @@ CheckEqual("population split gives the small town a quarter", rows.portions[0], 
 CheckEqual("big town sample carries its own days", second.tgr_array[0], 100 - 11);
 CheckEqual("small town sample carries its own days", active.tgr_array[2], 100 - 3);
 CheckEqual("applied days follow each town's own share", rows.applied[1], 11);
+// Floats compare equal to integers here, but OpenTTD GS save data cannot contain floats.
+local saved_month = company.SavingCompanyData().tax_history[2];
+foreach (key in ["year", "month", "rail_road", "docks", "rebate", "total"])
+    CheckEqual("tax history saves integer " + key, typeof saved_month[key], "integer");
+foreach (key in ["towns", "portions", "days", "applied"]) {
+    local all_ints = true;
+    foreach (value in saved_month.funding[key])
+        if (typeof value != "integer") all_ints = false;
+    Check("funding history saves integers in " + key, all_ints);
+}
+
 delete ::stub_settings.tax_split_mode;
 ::stub_date = 1091;
 ::stub_month = 5;

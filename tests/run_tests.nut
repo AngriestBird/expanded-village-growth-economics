@@ -337,6 +337,24 @@ CheckEqual("fully rebated split leaves no negative network bucket", capped_split
 CheckEqual("fully rebated split leaves no negative station bucket", capped_split.stations, 0);
 
 
+local fractional = CalculateTaxBill(5, 2, 0.6, 0.0, 0, 1.0, 1, 3);
+CheckEqual("fractional difficulty truncates gross and rebate independently", fractional.total, 3);
+CheckEqual("fractional rebate truncates to one", fractional.rebate, 1);
+CheckEqual("network share rounds down before the rebate split", fractional.network, 2);
+CheckEqual("station share absorbs the rounding remainder", fractional.stations, 1);
+
+local combined = CalculateTaxBill(300, 100, 1.5, 0.25, 2, 0.5, 5, 4);
+CheckEqual("difficulty, surcharge, rating and rebate compose", combined.total, 420);
+CheckEqual("combined case allocates the network bucket", combined.network, 315);
+CheckEqual("combined case allocates the station bucket", combined.stations, 105);
+CheckEqual("combined case scales the rebate by difficulty", combined.rebate, 30);
+
+foreach (bill in [CalculateTaxBill(1, 0, 0.6, 0.0, 0, 1.0, 100, 100),
+                  CalculateTaxBill(10, 10, 1.0, 0.0, 0, 0.0, 100, 100),
+                  CalculateTaxBill(10, 10, 1.0, 0.0, 0, -1.0, 100, 100)])
+    Check("non-positive gross bills have no tax or rebate",
+          bill.total == 0 && bill.rebate == 0 && bill.network == 0 && bill.stations == 0);
+
 print("SplitTaxFunding\n");
 
 function FundedTown(id, population, stopped = false)
@@ -357,6 +375,7 @@ local pair = [FundedTown(1, 3000), FundedTown(2, 1000)];
 CheckEqual("no tax funds no towns", SplitTaxFunding(0, pair, 10, TaxSplit.EQUAL).len(), 0);
 CheckEqual("negative tax funds no towns", SplitTaxFunding(-100, pair, 10, TaxSplit.EQUAL).len(), 0);
 CheckEqual("zero boost splits nothing, so nothing is recorded", SplitTaxFunding(2000, pair, 0, TaxSplit.EQUAL).len(), 0);
+CheckEqual("negative boost splits nothing", SplitTaxFunding(2000, pair, -10, TaxSplit.EQUAL).len(), 0);
 CheckEqual("no towns funds nothing", SplitTaxFunding(2000, [], 10, TaxSplit.EQUAL).len(), 0);
 
 local even = SplitTaxFunding(2000, pair, 10, TaxSplit.EQUAL);
@@ -409,6 +428,9 @@ CheckEqual("odd rates cap to half rounded down", ApplyGrowthFunding(5, 40, false
 CheckEqual("single day rates cannot be boosted", ApplyGrowthFunding(1, 10, true), 1);
 CheckEqual("negative funding never slows growth", ApplyGrowthFunding(10, -5, false), 10);
 CheckEqual("zero rate stays at zero with daily growth", ApplyGrowthFunding(0, 0, true), 0);
+CheckEqual("zero rate floors to one when daily growth is off", ApplyGrowthFunding(0, 0, false), 1);
+CheckEqual("two-day rate may shave one day with daily growth", ApplyGrowthFunding(2, 5, true), 1);
+CheckEqual("three-day rate may shave only one day", ApplyGrowthFunding(3, 5, true), 2);
 
 
 print("MonthlyCheckTown and the funding split\n");

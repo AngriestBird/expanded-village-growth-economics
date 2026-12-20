@@ -24,6 +24,8 @@
 ::stub_story_elements <- {};
 ::stub_story_id <- 0;
 ::stub_story_commands <- 0;
+::stub_story_page <- 100;
+::stub_news <- [];
 
 GSController.GetSetting <- function(name) {
     return ::stub_settings.rawin(name) ? ::stub_settings[name] : -1;
@@ -43,6 +45,21 @@ class GSDate
     static function GetCurrentDate() { return ::stub_date; }
     static function GetMonth(date) { return ::stub_month; }
     static function GetYear(date) { return ::stub_year; }
+    static DATE_INVALID = -1;
+    static function GetDate(year, month, day) {
+        if (month < 1 || month > 12 || day != 1) throw "invalid billing month";
+        return year * 100 + month;
+    }
+}
+
+class GSNews
+{
+    static NT_ECONOMY = 0;
+    static NR_NONE = 0;
+    static function Create(type, text, company, ref_type, reference) {
+        ::stub_news.append({ company = company, text = text });
+        return true;
+    }
 }
 
 class GSCompany
@@ -120,20 +137,32 @@ class GSText
 {
     id = null;
     values = null;
+    function AddParam(value) { this.values.append(value); }
     constructor(id, ...) {
         this.id = id;
         this.values = vargv;
-        if (::tax_arity.rawin(id) && vargv.len() != ::tax_arity[id])
+        if (!::tax_params.rawin(id)) return;
+        local params = ::tax_params[id];
+        if (vargv.len() != params.len())
             throw ::test_strings[id] + " got " + vargv.len() + " arguments";
+        foreach (i, param in params) {
+            local value = vargv[i];
+            if (param == "STRING" || param == "STRING1") {
+                if (value instanceof GSText && value.values.len() == (param == "STRING" ? 0 : 1)) continue;
+            } else if (typeof value == (param == "RAW_STRING" ? "string" : "integer")) {
+                continue;
+            }
+            throw ::test_strings[id] + " expected " + param + " at argument " + (i + 1);
+        }
     }
 }
 
-::tax_arity <- {};
+::tax_params <- {};
 foreach (id, entry in ::test_strings) {
     local colon = entry.find(":");
     local name = colon == null ? entry : entry.slice(0, colon);
     GSText[name] <- id;
-    if (colon != null) ::tax_arity[id] <- entry.slice(colon + 1).tointeger();
+    if (colon != null) ::tax_params[id] <- colon + 1 == entry.len() ? [] : split(entry.slice(colon + 1), ",");
 }
 ::Economy <- 0;
 
@@ -164,7 +193,21 @@ class GSStoryPage
     static SPBC_ORANGE = 0;
     static SPBF_FLOAT_LEFT = 0;
     static SPBF_FLOAT_RIGHT = 1;
+    static STORY_PAGE_INVALID = -1;
+    static function New(company, title) { return ++::stub_story_page; }
+    static function SetDate(page, date) {}
+    static function Show(page) {}
+    static function Remove(page) {
+        foreach (id, _ in GSStoryPageElementList(page)) GSStoryPage.RemoveElement(id);
+    }
     static function IsValidStoryPage(page) { return page != null && page >= 0; }
+    static function IsValidStoryPageElement(id) { return ::stub_story_elements.rawin(id); }
+    static function UpdateElement(id, reference, text) {
+        ++::stub_story_commands;
+        if (!::stub_story_elements.rawin(id)) return false;
+        ::stub_story_elements[id].text = text;
+        return true;
+    }
     static function NewElement(page, type, reference, text) {
         ++::stub_story_commands;
         local id = ++::stub_story_id;
@@ -269,7 +312,13 @@ CheckEqual("round trip keeps the row portion", restored.tax_history[1].funding.p
 CheckEqual("round trip keeps the row days", restored.tax_history[1].funding.days[0], 4);
 CheckEqual("round trip keeps the row applied days", restored.tax_history[1].funding.applied[0], 2);
 Check("round trip leaves older months without applied days", !restored.tax_history[0].funding.rawin("applied"));
-Check("schema 2 load leaves the history untouched", restored.tax_history == saved_company.tax_history);
+Check("current schema leaves the history untouched", restored.tax_history == saved_company.tax_history);
+::CompanyDataTable[0] = { tax_schema = 2, tax_history = saved_company.tax_history, points = 0,
+                          global_goal = null, statistics = array(Statistics.END - 1, -1) };
+local packed_legacy = Company(0, true);
+Check("schema 2 load leaves the history untouched", packed_legacy.tax_history == saved_company.tax_history);
+CheckEqual("schema 2 history does not inflate the new total", packed_legacy.tax_days, 0);
+CheckEqual("schema 2 gets an empty days goal slot", packed_legacy.statistics[Statistics.TAX_DAYS], -1);
 local twice = restored.SavingCompanyData();
 CheckEqual("saving a loaded company keeps the same rows", twice.tax_history[1].funding.towns.len(), 2);
 ::CompanyDataTable[0] <- { points = 0, global_goal = null, statistics = array(Statistics.END, -1),
@@ -489,6 +538,7 @@ CheckEqual("monthly funding contains just managed town", company.tax_history[0].
 CheckEqual("monthly funding matches taxed amount", company.tax_history[0].funding.portions[0], 1250);
 CheckEqual("monthly funding is applied before growth update", active.tgr_array[0], 88);
 CheckEqual("monthly funding records the days the town applied", company.tax_history[0].funding.applied[0], 12);
+CheckEqual("applied days appear in the company goal", ::stub_goal_progress[company.statistics[Statistics.TAX_DAYS]].values[0], 12);
 CheckEqual("monthly pass clears previous growth points after tax", company.points_this_month, 0);
 CheckEqual("monthly pass updates month", monthly.current_month, 2);
 CheckEqual("monthly pass drops timed-out contributor", timeout.contributor, -1);
@@ -642,6 +692,7 @@ removal.DailyManageTownPopulation();
 CheckEqual("growth in a dropped town earns nobody points", kept_company.points_this_month, 0);
 
 print("Tax funding Story Book command workload\n");
+::SettingsTable.wallclock_timekeeping <- 0;
 company = TestCompany(0);
 company.sp_tax_funding = 10;
 for (local month = 1; month <= 12; ++month) {
@@ -656,6 +707,7 @@ print("  funding initial commands (12 months, 300 towns): " + ::stub_story_comma
 editor.UpdateTaxFundingPage(company);
 print("  funding rebuild commands (same workload): " + ::stub_story_commands + "\n");
 Check("funding rebuild stays below 50 story commands", ::stub_story_commands < 50);
+CheckEqual("unchanged funding sends no commands", ::stub_story_commands, 0);
 
 function PageTexts(page, text_id)
 {
@@ -668,7 +720,7 @@ function PageTexts(page, text_id)
 }
 
 CheckEqual("funding page shows one month", PageTexts(10, GSText.STR_SB_TAX_FUNDING_MONTH).len(), 1);
-CheckEqual("funding page starts with most recent funded month", PageTexts(10, GSText.STR_SB_TAX_FUNDING_MONTH)[0].values[1], 12);
+CheckEqual("funding page starts with most recent funded month", PageTexts(10, GSText.STR_SB_TAX_FUNDING_MONTH)[0].values[0].values[0], 204012);
 CheckEqual("funding page caps visible towns at 20", PageTexts(10, GSText.STR_SB_TAX_FUNDING_TOWN).len(), 20);
 local seen = {};
 for (local page = 0; page < 15; ++page) {
@@ -694,7 +746,7 @@ CheckEqual("stale button ids are ignored", company.tax_funding_town_offset, 260)
 editor.HandleTaxButton([company], PageButton(0, 10, company.tax_funding_previous_button));
 CheckEqual("older funding month advances offset", company.tax_funding_offset, 1);
 CheckEqual("changing funding month resets town offset", company.tax_funding_town_offset, 0);
-CheckEqual("older funding month is displayed", PageTexts(10, GSText.STR_SB_TAX_FUNDING_MONTH)[0].values[1], 11);
+CheckEqual("older funding month is displayed", PageTexts(10, GSText.STR_SB_TAX_FUNDING_MONTH)[0].values[0].values[0], 204011);
 editor.HandleTaxButton([company], PageButton(0, 10, company.tax_funding_next_button));
 CheckEqual("newer funding month returns to latest", company.tax_funding_offset, 0);
 company.tax_funding_offset = 99;
@@ -704,7 +756,7 @@ CheckEqual("trimmed history resets invalid month offset", company.tax_funding_of
 CheckEqual("smaller month resets invalid town offset", company.tax_funding_town_offset, 0);
 company.RecordTaxHistory(2041, 1, 1000, 0, 0);
 editor.UpdateTaxFundingPage(company);
-CheckEqual("funding page skips unfunded months", PageTexts(10, GSText.STR_SB_TAX_FUNDING_MONTH)[0].values[1], 12);
+CheckEqual("funding page skips unfunded months", PageTexts(10, GSText.STR_SB_TAX_FUNDING_MONTH)[0].values[0].values[0], 204012);
 company.tax_history = [{ year = 2040, month = 1, rail_road = 0, docks = 0, rebate = 0, total = 0 }];
 editor.UpdateTaxFundingPage(company);
 CheckEqual("old history without funding shows empty page", PageTexts(10, GSText.STR_SB_TAX_FUNDING_EMPTY).len(), 1);
@@ -721,7 +773,7 @@ company.RecordTaxHistory(2040, 1, 2000, 0, 0);
 company.RecordTaxFunding(2040, 1, [{ town_id = 1, portion = 2000, days = 20, applied = 9 }]);
 editor.UpdateTaxFundingPage(company);
 CheckEqual("rows with applied days use the longer line", PageTexts(10, GSText.STR_SB_TAX_FUNDING_TOWN_APPLIED).len(), 1);
-CheckEqual("funding header takes a currency amount", PageTexts(10, GSText.STR_SB_TAX_FUNDING_MONTH)[0].values[2], 2000);
+CheckEqual("funding header takes a currency amount", PageTexts(10, GSText.STR_SB_TAX_FUNDING_MONTH)[0].values[1], 2000);
 CheckEqual("funding row takes a currency amount", PageTexts(10, GSText.STR_SB_TAX_FUNDING_TOWN_APPLIED)[0].values[2], 2000);
 CheckEqual("longer line shows the days bought", PageTexts(10, GSText.STR_SB_TAX_FUNDING_TOWN_APPLIED)[0].values[3], 20);
 CheckEqual("longer line shows the days applied", PageTexts(10, GSText.STR_SB_TAX_FUNDING_TOWN_APPLIED)[0].values[4], 9);
@@ -731,13 +783,26 @@ company.RecordTaxHistory(2040, 2, 1200, 300, 100);
 editor.UpdateTaxHistoryPage(company);
 local bill_rows = PageTexts(11, GSText.STR_SB_TAX_HISTORY_ROW);
 CheckEqual("both history rows are present", bill_rows.len(), 2);
-local february = bill_rows[0].values[1] == 2 ? bill_rows[0] : bill_rows[1];
-CheckTable("history row passes year, month and four currency amounts in order",
-           [february.values], [[2040, 2, 1200, 300, 100, 1500]]);
+local february = bill_rows[0].values[0].values[0] == 204002 ? bill_rows[0] : bill_rows[1];
+CheckEqual("history uses a localized charge month", february.values[0].id, GSText.STR_SB_TAX_DATE);
+CheckEqual("history displays February 2040", february.values[0].values[0], 204002);
+CheckTable("history passes four currency amounts in order", [february.values.slice(1)], [[1200, 300, 100, 1500]]);
 for (local i = 0; i < 24; ++i)
-    company.RecordTaxHistory(2041, i, 1000, 0, 0);
+    company.RecordTaxHistory(2041 + i / 12, 1 + i % 12, 1000, 0, 0);
 editor.UpdateTaxHistoryPage(company);
 CheckEqual("tax history still shows 12 months", PageTexts(11, GSText.STR_SB_TAX_HISTORY_ROW).len(), 12);
+local older = company.tax_history_previous_button;
+::stub_story_commands = 0;
+editor.UpdateTaxHistoryPage(company);
+CheckEqual("unchanged history sends no commands", ::stub_story_commands, 0);
+company.RecordTaxHistory(2043, 1, 2000, 0, 0);
+editor.UpdateTaxHistoryPage(company);
+CheckEqual("history updates in place", ::stub_story_commands, 25);
+CheckEqual("history keeps the older button", company.tax_history_previous_button, older);
+GSStoryPage.RemoveElement(older);
+editor.UpdateTaxHistoryPage(company);
+Check("deleted button is recreated", GSStoryPage.IsValidStoryPageElement(company.tax_history_previous_button));
+CheckEqual("recovery leaves one history page of rows", PageTexts(11, GSText.STR_SB_TAX_HISTORY_ROW).len(), 12);
 editor.HandleTaxButton([company], PageButton(0, 11, company.tax_history_previous_button));
 CheckEqual("tax history older button still pages by 12", company.tax_history_offset, 12);
 editor.HandleTaxButton([company], PageButton(0, 11, company.tax_history_next_button));

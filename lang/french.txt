@@ -5,6 +5,7 @@ STR_TOWNSIGN_DAYS           :jours
 STR_TOWNSIGN_MINUTES        :minutes
 STR_TOWNSIGN_SECONDS        :secondes
 STR_TOWNSIGN_NOTGROWING     :Ne croît pas
+STR_TOWNSIGN_FUNDED         :{NUM} {STRING} [-{NUM}j]
 
 ##### CARGO CATEGORIES #####
 STR_CARGOCAT_LABEL_0     :Services publics
@@ -51,13 +52,19 @@ STR_SB_WELCOME_TAX                  :{SILVER}La taxe sur les infrastructures{BLA
 STR_SB_TAX_HISTORY_TITLE            :Historique des taxes
 STR_SB_TAX_HISTORY_EMPTY            :Aucune taxe sur les infrastructures n’a encore été prélevée.
 STR_SB_TAX_HISTORY_SUMMARY          :Mois affichés : {NUM}. Les dates indiquent quand la taxe a été prélevée. Chaque # indique le total par rapport à la facture la plus élevée de cette page.
-STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM} : réseau {CURRENCY_LONG}, stations {CURRENCY_LONG}, remise {CURRENCY_LONG}, total {CURRENCY_LONG}
-STR_SB_TAX_HISTORY_LINE             :{NUM}/{NUM} : {RAW_STRING}
+STR_SB_TAX_DATE                     :{DATE_SHORT}
+STR_SB_TAX_PERIOD                   :{RAW_STRING}
+STR_SB_TAX_HISTORY_ROW              :{STRING1} : réseau {CURRENCY_LONG}, stations {CURRENCY_LONG}, remise {CURRENCY_LONG}, total {CURRENCY_LONG}
+STR_SB_TAX_HISTORY_LINE             :{STRING1} : {RAW_STRING}
+STR_SB_TAX_HOLIDAY                  :{STRING1} : {RAW_STRING}  Exonération temporaire (0 %)
+STR_SB_TAX_RAMP                     :{STRING1} : {RAW_STRING}  Taux initial : {NUM} %
+STR_NEWS_TAX_FIRST                  :Premier paiement de la taxe sur les infrastructures : {CURRENCY_LONG}. Consultez l’historique des taxes dans le livre d’histoire.
+STR_NEWS_TAX_RESUMES                :Fin de l’exonération temporaire. Ce mois : {NUM}% du taux habituel. Taxe payée : {CURRENCY_LONG}.
 STR_SB_TAX_HISTORY_OLDER            :Plus ancien
 STR_SB_TAX_HISTORY_NEWER            :Plus récent
 STR_SB_TAX_FUNDING_TITLE            :Financement par ville
 STR_SB_TAX_FUNDING_EMPTY            :Aucune croissance de ville n’a encore été financée par les taxes.
-STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM} : {CURRENCY_LONG} de taxes, répartis entre {NUM} villes
+STR_SB_TAX_FUNDING_MONTH            :{STRING1} : {CURRENCY_LONG} de taxes, répartis entre {NUM} villes
 STR_SB_TAX_FUNDING_TOWN             :  {TOWN} : {NUM}% ({CURRENCY_LONG}, {NUM} jours de croissance)
 STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN} : {NUM}% ({CURRENCY_LONG}, {NUM} jours de croissance achetés, {NUM} appliqués)
 STR_SB_TAX_FUNDING_PREVIOUS_TOWNS   :Villes précédentes
@@ -89,11 +96,14 @@ STR_STATISTICS_TAX_HISTORY              :{BLACK}Historique des taxes{ORANGE}
 STR_STATISTICS_TAX_HISTORY_OPEN         :{SILVER}Ouvrir le livre d’histoire{ORANGE}
 STR_STATISTICS_TAX_FUNDING              :{BLACK}Financement par ville{ORANGE}
 STR_STATISTICS_TAX_FUNDING_OPEN         :{SILVER}Ouvrir le livre d’histoire{ORANGE}
+STR_STATISTICS_TAX_DAYS                 :{BLACK}Jours de croissance appliqués depuis la 1.4{ORANGE}
 
 ##### TOWNBOX #####
 STR_TOWNBOX_CONTRIBUTOR         :Plus grande population {SILVER}{NUM}{BLACK}{} * {SILVER}{COMPANY}{BLACK}
 STR_TOWNBOX_NO_CONTRIBUTOR      :Plus grande population {SILVER}{NUM}{BLACK}{STRING}
 
+STR_TOWNBOX_CATEGORY_FUNDED     :Taxes : −{NUM} j sur le calcul du mois{}Marchandises : disponible / requis
+STR_TOWNBOX_CARGO_FUNDED        :Taxes : −{NUM} j sur le calcul du mois{}Catégories de marchandises :
 STR_TOWNBOX_CATEGORY            :Informations de marchandise : disponible / requis{STRING}
 STR_TOWNBOX_CATEGORY_STOP       :Pas assez d’exportations :{} * {RED}{CARGO_LIST}{BLACK}{}Informations de marchandise : disponible / requis
 STR_TOWNBOX_CATEGORY_LOW        :Infrastructures de transport insuffisantes :{} * {SILVER}{CARGO_LIST}{BLACK}{}Informations de marchandise : disponible / requis

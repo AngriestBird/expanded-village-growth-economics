@@ -5,6 +5,7 @@ STR_TOWNSIGN_DAYS           :Tage
 STR_TOWNSIGN_MINUTES        :Minuten
 STR_TOWNSIGN_SECONDS        :Sekunden
 STR_TOWNSIGN_NOTGROWING     :wächst nicht
+STR_TOWNSIGN_FUNDED         :{NUM} {STRING} [-{NUM}T]
 
 ##### CARGO CATEGORIES #####
 STR_CARGOCAT_LABEL_0     :Öffentliche Dienste
@@ -47,13 +48,19 @@ STR_SB_WELCOME_TAX                  :{SILVER}Infrastruktursteuer{BLACK} umfasst 
 STR_SB_TAX_HISTORY_TITLE            :Steuerverlauf
 STR_SB_TAX_HISTORY_EMPTY            :Es wurde noch keine Infrastruktursteuer erhoben.
 STR_SB_TAX_HISTORY_SUMMARY          :Angezeigte Monate: {NUM}. Die Daten zeigen, wann die Steuer erhoben wurde. Jedes # markiert die Gesamtsumme im Verhältnis zur höchsten Rechnung auf dieser Seite.
-STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}: Netz {CURRENCY_LONG}, Stationen {CURRENCY_LONG}, Rabatt {CURRENCY_LONG}, gesamt {CURRENCY_LONG}
-STR_SB_TAX_HISTORY_LINE             :{NUM}/{NUM}: {RAW_STRING}
+STR_SB_TAX_DATE                     :{DATE_SHORT}
+STR_SB_TAX_PERIOD                   :{RAW_STRING}
+STR_SB_TAX_HISTORY_ROW              :{STRING1}: Netz {CURRENCY_LONG}, Stationen {CURRENCY_LONG}, Rabatt {CURRENCY_LONG}, gesamt {CURRENCY_LONG}
+STR_SB_TAX_HISTORY_LINE             :{STRING1}: {RAW_STRING}
+STR_SB_TAX_HOLIDAY                  :{STRING1}: {RAW_STRING}  Steuerpause (0 %)
+STR_SB_TAX_RAMP                     :{STRING1}: {RAW_STRING}  Einstiegssatz: {NUM} %
+STR_NEWS_TAX_FIRST                  :Erste Zahlung der Infrastruktursteuer: {CURRENCY_LONG}. Siehe Steuerverlauf in der Chronik.
+STR_NEWS_TAX_RESUMES                :Steuerpause beendet. Dieser Monat: {NUM} % des üblichen Satzes. Gezahlte Steuer: {CURRENCY_LONG}.
 STR_SB_TAX_HISTORY_OLDER            :Älter
 STR_SB_TAX_HISTORY_NEWER            :Neuer
 STR_SB_TAX_FUNDING_TITLE            :Steuerfinanzierung nach Städten
 STR_SB_TAX_FUNDING_EMPTY            :Es wurde noch kein Stadtwachstum durch Steuern finanziert.
-STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}: {CURRENCY_LONG} Steuer, aufgeteilt auf {NUM} Städte
+STR_SB_TAX_FUNDING_MONTH            :{STRING1}: {CURRENCY_LONG} Steuer, aufgeteilt auf {NUM} Städte
 STR_SB_TAX_FUNDING_TOWN             :  {TOWN}: {NUM}% ({CURRENCY_LONG}, {NUM} Wachstumstage)
 STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}: {NUM}% ({CURRENCY_LONG}, {NUM} Wachstumstage gekauft, {NUM} angewandt)
 STR_SB_TAX_FUNDING_PREVIOUS_TOWNS   :Vorherige Städte
@@ -85,11 +92,14 @@ STR_STATISTICS_TAX_HISTORY              :{BLACK}Steuerverlauf{ORANGE}
 STR_STATISTICS_TAX_HISTORY_OPEN         :{SILVER}Chronik öffnen{ORANGE}
 STR_STATISTICS_TAX_FUNDING              :{BLACK}Steuerfinanzierung nach Städten{ORANGE}
 STR_STATISTICS_TAX_FUNDING_OPEN         :{SILVER}Chronik öffnen{ORANGE}
+STR_STATISTICS_TAX_DAYS                 :{BLACK}Seit 1.4 angewandte Wachstumstage{ORANGE}
 
 ##### TOWNBOX #####
 STR_TOWNBOX_CONTRIBUTOR         :Größte Einwohnerzahl : {SILVER}{NUM}{BLACK}{} * {SILVER}{COMPANY}{BLACK}
 STR_TOWNBOX_NO_CONTRIBUTOR      :Größte Einwohnerzahl : {SILVER}{NUM}{BLACK}{STRING}
 
+STR_TOWNBOX_CATEGORY_FUNDED     :Steuern: {NUM} Tage weniger im Monatswert{}Frachtinformationen : verfügbar / benötigt
+STR_TOWNBOX_CARGO_FUNDED        :Steuern: {NUM} Tage weniger im Monatswert{}Frachtkategorien :
 STR_TOWNBOX_CATEGORY            :Frachtinformationen : verfügbar / benötigt {STRING}
 STR_TOWNBOX_CATEGORY_STOP       :Nicht ausreichend aus der Stadt abtransportiert :{} * {RED}{CARGO_LIST}{BLACK}{}Frachtinformationen : verfügbar / benötigt
 STR_TOWNBOX_CATEGORY_LOW        :Unzureichende Versorgung mit Fracht :{} * {SILVER}{CARGO_LIST}{BLACK}{}Frachtinformationen : verfügbar / benötigt

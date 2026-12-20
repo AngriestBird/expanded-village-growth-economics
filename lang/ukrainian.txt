@@ -5,6 +5,7 @@ STR_TOWNSIGN_DAYS        :днів
 STR_TOWNSIGN_MINUTES     :хвилин
 STR_TOWNSIGN_SECONDS     :секунд
 STR_TOWNSIGN_NOTGROWING  :Не розвивається
+STR_TOWNSIGN_FUNDED      :{NUM} {STRING} [-{NUM}д]
 
 ##### CARGO CATEGORIES #####
 STR_CARGOCAT_LABEL_0     :Громадські послуги
@@ -57,13 +58,19 @@ STR_SB_WELCOME_TAX                  :{SILVER}Податок на інфраст�
 STR_SB_TAX_HISTORY_TITLE            :Історія податків
 STR_SB_TAX_HISTORY_EMPTY            :Податок на інфраструктуру ще не стягувався.
 STR_SB_TAX_HISTORY_SUMMARY          :Показано місяців: {NUM}. Дати показують, коли стягнуто податок. Кожен # позначає підсумок відносно найбільшого рахунку на цій сторінці.
-STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}: мережа {CURRENCY_LONG}, станції {CURRENCY_LONG}, повернення {CURRENCY_LONG}, разом {CURRENCY_LONG}
-STR_SB_TAX_HISTORY_LINE             :{NUM}/{NUM}: {RAW_STRING}
+STR_SB_TAX_DATE                     :{DATE_SHORT}
+STR_SB_TAX_PERIOD                   :{RAW_STRING}
+STR_SB_TAX_HISTORY_ROW              :{STRING1}: мережа {CURRENCY_LONG}, станції {CURRENCY_LONG}, повернення {CURRENCY_LONG}, разом {CURRENCY_LONG}
+STR_SB_TAX_HISTORY_LINE             :{STRING1}: {RAW_STRING}
+STR_SB_TAX_HOLIDAY                  :{STRING1}: {RAW_STRING}  Податкові канікули (0 %)
+STR_SB_TAX_RAMP                     :{STRING1}: {RAW_STRING}  Початкова ставка: {NUM}%
+STR_NEWS_TAX_FIRST                  :Перша сплата податку на інфраструктуру: {CURRENCY_LONG}. Див. Історію податків у книзі історій.
+STR_NEWS_TAX_RESUMES                :Податкові канікули завершилися. Цього місяця: {NUM}% звичайної ставки. Сплачено податку: {CURRENCY_LONG}.
 STR_SB_TAX_HISTORY_OLDER            :Старіші
 STR_SB_TAX_HISTORY_NEWER            :Новіші
 STR_SB_TAX_FUNDING_TITLE            :Фінансування податками за містами
 STR_SB_TAX_FUNDING_EMPTY            :Жодне зростання міста ще не фінансувалося податками.
-STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}: податок {CURRENCY_LONG}, міст: {NUM}
+STR_SB_TAX_FUNDING_MONTH            :{STRING1}: податок {CURRENCY_LONG}, міст: {NUM}
 STR_SB_TAX_FUNDING_TOWN             :  {TOWN}: {NUM}% ({CURRENCY_LONG}, {NUM} дн. зростання)
 STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}: {NUM}% ({CURRENCY_LONG}, придбано днів зростання: {NUM}, застосовано: {NUM})
 STR_SB_TAX_FUNDING_PREVIOUS_TOWNS   :Попередні міста
@@ -95,11 +102,14 @@ STR_STATISTICS_TAX_HISTORY              :{BLACK}Історія податків{
 STR_STATISTICS_TAX_HISTORY_OPEN         :{SILVER}Відкрити книгу історій{ORANGE}
 STR_STATISTICS_TAX_FUNDING              :{BLACK}Фінансування податками за містами{ORANGE}
 STR_STATISTICS_TAX_FUNDING_OPEN         :{SILVER}Відкрити книгу історій{ORANGE}
+STR_STATISTICS_TAX_DAYS                 :{BLACK}Застосовані дні зростання з 1.4{ORANGE}
 
 ##### TOWNBOX #####
 STR_TOWNBOX_CONTRIBUTOR         :Найбільше населення {SILVER}{NUM}{BLACK}{} * {SILVER}{COMPANY}{BLACK}
 STR_TOWNBOX_NO_CONTRIBUTOR      :Найбільше населення {SILVER}{NUM}{BLACK}{STRING}
 
+STR_TOWNBOX_CATEGORY_FUNDED     :За рахунок податків: −{NUM} дн. у розрахунку за місяць{}Інформація про вантажі : доступно / потрібно
+STR_TOWNBOX_CARGO_FUNDED        :За рахунок податків: −{NUM} дн. у розрахунку за місяць{}Категорії вантажів :
 STR_TOWNBOX_CATEGORY            :Інформація про вантажі : доступно / потрібно{STRING}
 STR_TOWNBOX_CATEGORY_STOP       :Недостатньо вивезено з міста :{} * {RED}{CARGO_LIST}{BLACK}{}Інформація про вантажі : доступно / потрібно
 STR_TOWNBOX_CATEGORY_LOW        :Недостатня транспортна інфраструктура :{} * {SILVER}{CARGO_LIST}{BLACK}{}Інформація про вантажі : доступно / потрібно

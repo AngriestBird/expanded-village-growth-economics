@@ -84,6 +84,9 @@ function GoalTown::TownTextLimiter(text_townbox, category)
     else if (!this.allowGrowth) {
         text_townbox.AddParam(GSText(GSText["STR_TOWNBOX_" + str + "_STOP"], this.limit_transported));
     }
+    else if (this.funding_applied > 0) {
+        text_townbox.AddParam(GSText(GSText["STR_TOWNBOX_" + str + "_FUNDED"], this.funding_applied));
+    }
     else {
         text_townbox.AddParam(GSText(GSText["STR_TOWNBOX_" + str], GSText(GSText.STR_EMPTY)));
     }
@@ -187,23 +190,19 @@ function GoalTown::TownTextCargos(display_all)
 /* Building the text for towns' signtexts. */
 function GoalTown::TownSignText(growth_rate)
 {
-    local text_townsign = null;
-    if (growth_rate > 880) {
-        text_townsign = GSText(GSText.STR_TOWNSIGN_NOTGROWING);
-    } else {
-        if (::SettingsTable.wallclock_timekeeping == 1) { // Wallclock Timekeeping
-            if (growth_rate > 300)
-                text_townsign = GSText(GSText.STR_TOWNSIGN_GROWTHRATE, growth_rate / 30, GSText(GSText.STR_TOWNSIGN_MINUTES));
-            else
-                text_townsign = GSText(GSText.STR_TOWNSIGN_GROWTHRATE, growth_rate * 2, GSText(GSText.STR_TOWNSIGN_SECONDS));
-        } else {
-            if (growth_rate > 360)
-                text_townsign = GSText(GSText.STR_TOWNSIGN_GROWTHRATE, growth_rate / 30, GSText(GSText.STR_TOWNSIGN_MONTHS));
-            else
-                text_townsign = GSText(GSText.STR_TOWNSIGN_GROWTHRATE, growth_rate, GSText(GSText.STR_TOWNSIGN_DAYS));
-        }
+    if (growth_rate > 880) return GSText(GSText.STR_TOWNSIGN_NOTGROWING);
+
+    local wallclock = ::SettingsTable.wallclock_timekeeping == 1;
+    local value = wallclock ? growth_rate * 2 : growth_rate;
+    local unit = wallclock ? GSText.STR_TOWNSIGN_SECONDS : GSText.STR_TOWNSIGN_DAYS;
+    if (growth_rate > (wallclock ? 300 : 360)) {
+        value = growth_rate / 30;
+        unit = wallclock ? GSText.STR_TOWNSIGN_MINUTES : GSText.STR_TOWNSIGN_MONTHS;
     }
-    return text_townsign;
+    // Drop the prefix on funded signs to fit OpenTTD's 31-character limit.
+    if (this.funding_applied > 0)
+        return GSText(GSText.STR_TOWNSIGN_FUNDED, value, GSText(unit), this.funding_applied);
+    return GSText(GSText.STR_TOWNSIGN_GROWTHRATE, value, GSText(unit));
 }
 
 /* Helper function: get a list of currently used cargo labels/ID. */

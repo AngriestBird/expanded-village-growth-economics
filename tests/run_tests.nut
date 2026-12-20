@@ -559,6 +559,7 @@ settings_env.registered.GetSettings();
 local declared_settings = settings_env.registered.settings;
 local tax_labels = {
     tax_enable = "Taxes: Monthly infrastructure tax",
+    tax_news = "Taxes: Announce first payment and holiday end",
     tax_rate = "Taxes: Rate per rail/road piece",
     tax_dock_rate = "Taxes: Rate per dock station",
     tax_airport_rate = "Taxes: Rate per airport station",
@@ -573,6 +574,9 @@ foreach (name, label in tax_labels) {
     CheckEqual(name + " has its compact label", declared_settings[name].description, label);
     Check(name + " remains changeable in game", declared_settings[name].flags & settings_env.GSInfo.CONFIG_INGAME);
 }
+CheckEqual("tax holiday defaults off", declared_settings.tax_holiday_months.default_value, 0);
+CheckEqual("tax holiday is start-only", declared_settings.tax_holiday_months.flags, settings_env.GSInfo.CONFIG_NONE);
+CheckEqual("tax news defaults off", declared_settings.tax_news.default_value, 0);
 foreach (name in ["tax_rate", "tax_dock_rate", "tax_airport_rate", "tax_canal_rate"]) {
     local setting = declared_settings[name];
     CheckEqual(name + " keeps its minimum", setting.min_value, 0);
@@ -597,6 +601,7 @@ for (local i = 1; i <= 6; i++) {
 ::test_strings <- vargv;
 dofile("tests/runtime_tests.nut", true);
 dofile("tests/tax_lifecycle.nut", true);
+dofile("tests/tax_relief.nut", true);
 
 print("\n" + tests_run + " checks, " + tests_failed + " failed\n");
 if (tests_failed == 0)

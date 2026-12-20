@@ -5,6 +5,7 @@ STR_TOWNSIGN_DAYS           :日
 STR_TOWNSIGN_MINUTES        :分
 STR_TOWNSIGN_SECONDS        :秒
 STR_TOWNSIGN_NOTGROWING     :成長しない
+STR_TOWNSIGN_FUNDED         :{NUM}{STRING} [-{NUM}日]
 
 ##### CARGO CATEGORIES #####
 STR_CARGOCAT_LABEL_0     :公共サービス
@@ -46,13 +47,19 @@ STR_SB_WELCOME_TAX                  :{SILVER}インフラ税{BLACK}の対象は{
 STR_SB_TAX_HISTORY_TITLE            :税の履歴
 STR_SB_TAX_HISTORY_EMPTY            :インフラ税はまだ課されていません。
 STR_SB_TAX_HISTORY_SUMMARY          :表示月数：{NUM}。日付は課税時期を示します。各#はこのページの最高請求額に対する合計を表します。
-STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}: ネットワーク {CURRENCY_LONG}、駅 {CURRENCY_LONG}、割引 {CURRENCY_LONG}、合計 {CURRENCY_LONG}
-STR_SB_TAX_HISTORY_LINE             :{NUM}/{NUM}: {RAW_STRING}
+STR_SB_TAX_DATE                     :{DATE_SHORT}
+STR_SB_TAX_PERIOD                   :{RAW_STRING}
+STR_SB_TAX_HISTORY_ROW              :{STRING1}: ネットワーク {CURRENCY_LONG}、駅 {CURRENCY_LONG}、割引 {CURRENCY_LONG}、合計 {CURRENCY_LONG}
+STR_SB_TAX_HISTORY_LINE             :{STRING1}: {RAW_STRING}
+STR_SB_TAX_HOLIDAY                  :{STRING1}: {RAW_STRING}  免税期間 (0%)
+STR_SB_TAX_RAMP                     :{STRING1}: {RAW_STRING}  導入税率: {NUM}%
+STR_NEWS_TAX_FIRST                  :インフラ税の初回支払い: {CURRENCY_LONG}。税の履歴はゲーム背景を参照してください。
+STR_NEWS_TAX_RESUMES                :免税期間が終了しました。今月は通常税率の{NUM}%です。支払った税額: {CURRENCY_LONG}。
 STR_SB_TAX_HISTORY_OLDER            :古い
 STR_SB_TAX_HISTORY_NEWER            :新しい
 STR_SB_TAX_FUNDING_TITLE            :街別の税資金
 STR_SB_TAX_FUNDING_EMPTY            :税によって賄われた街の成長はまだありません。
-STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}: 税額 {CURRENCY_LONG} を{NUM}都市に配分
+STR_SB_TAX_FUNDING_MONTH            :{STRING1}: 税額 {CURRENCY_LONG} を{NUM}都市に配分
 STR_SB_TAX_FUNDING_TOWN             :  {TOWN}: {NUM}% ({CURRENCY_LONG}、成長間隔を{NUM}日短縮)
 STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}: {NUM}% ({CURRENCY_LONG}、購入分{NUM}日、適用分{NUM}日)
 STR_SB_TAX_FUNDING_PREVIOUS_TOWNS   :以前の街
@@ -81,11 +88,14 @@ STR_STATISTICS_TAX_HISTORY              :{BLACK}税の履歴{ORANGE}
 STR_STATISTICS_TAX_HISTORY_OPEN         :{SILVER}ゲーム背景を開く{ORANGE}
 STR_STATISTICS_TAX_FUNDING              :{BLACK}街別の税資金{ORANGE}
 STR_STATISTICS_TAX_FUNDING_OPEN         :{SILVER}ゲーム背景を開く{ORANGE}
+STR_STATISTICS_TAX_DAYS                 :{BLACK}1.4以降に適用された成長日数{ORANGE}
 
 ##### TOWNBOX #####
 STR_TOWNBOX_CONTRIBUTOR         :最大人口 {SILVER}{NUM}{BLACK}{} * {SILVER}{COMPANY}{BLACK}
 STR_TOWNBOX_NO_CONTRIBUTOR      :最大人口 {SILVER}{NUM}{BLACK}{STRING}
 
+STR_TOWNBOX_CATEGORY_FUNDED     :税資金: 今月のサンプルから{NUM}日短縮{}輸送: 供給 / 需要
+STR_TOWNBOX_CARGO_FUNDED        :税資金: 今月のサンプルから{NUM}日短縮{}貨物カテゴリー：
 STR_TOWNBOX_CATEGORY            :輸送: 供給 / 需要{STRING}
 STR_TOWNBOX_CATEGORY_STOP       :輸出不足:{} * {RED}{CARGO_LIST}{BLACK}{}輸送: 供給 / 需要
 STR_TOWNBOX_CATEGORY_LOW        :輸送不足:{} * {SILVER}{CARGO_LIST}{BLACK}{}輸送: 供給 / 需要

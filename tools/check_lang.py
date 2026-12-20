@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Check translation files against the master english.txt.
 
-Fail on orphaned keys or mismatched tax display parameters. Missing keys
-are reported, since OpenTTD falls back to the master language for those.
+Fail on orphaned keys, missing tax displays or mismatched tax parameters.
+Other missing keys fall back to English.
 """
 
 import glob
@@ -11,7 +11,9 @@ import re
 import sys
 
 KEY_RE = re.compile(r'#?\s*(STR_\w+)\s*:')
-TAX_PREFIXES = ('STR_SB_WELCOME_TAX', 'STR_SB_TAX_', 'STR_STATISTICS_TAX_')
+TAX_PREFIXES = ('STR_SB_WELCOME_TAX', 'STR_SB_TAX_', 'STR_STATISTICS_TAX_',
+                'STR_NEWS_TAX_', 'STR_TOWNSIGN_FUNDED', 'STR_TOWNBOX_CATEGORY_FUNDED',
+                'STR_TOWNBOX_CARGO_FUNDED')
 
 
 def parse_strings(path, include_commented=False):
@@ -51,13 +53,18 @@ def main():
         strings = parse_strings(path)
         orphans = sorted(strings.keys() - known.keys())
         missing = sorted(active_master.keys() - strings.keys())
-        for key in sorted(strings.keys() & active_master.keys()):
-            if key.startswith(TAX_PREFIXES):
-                expected = tax_parameters(active_master[key])
-                actual = tax_parameters(strings[key])
-                if actual != expected:
-                    failed = True
-                    print(f"ERROR {name}: {key}: expected {expected}, got {actual}")
+        for key, text in active_master.items():
+            if not key.startswith(TAX_PREFIXES):
+                continue
+            if not strings.get(key):
+                failed = True
+                print(f"ERROR {name}: missing {key}")
+                continue
+            expected = re.findall(r'\{[^{}]*\}', text)
+            actual = re.findall(r'\{[^{}]*\}', strings[key])
+            if actual != expected:
+                failed = True
+                print(f"ERROR {name}: {key}: expected {expected}, got {actual}")
         if orphans:
             failed = True
             print(f"ERROR {name}: {len(orphans)} unknown key(s) not in english.txt:")

@@ -82,9 +82,9 @@ def main():
     if not compile_check(sq, repo):
         return 1
 
-    # Pass string IDs and tax argument counts without writing a generated script.
+    # The GSText stub checks tax parameters against the English templates.
     strings = parse_strings(repo / "lang" / "english.txt")
-    ids = [f"{key}:{len(tax_parameters(text))}" if key.startswith(TAX_PREFIXES) else key
+    ids = [f"{key}:{','.join(tax_parameters(text))}" if key.startswith(TAX_PREFIXES) else key
            for key, text in strings.items()]
     result = subprocess.run(
         [sq, "tests/run_tests.nut", *ids], cwd=repo, capture_output=True, text=True

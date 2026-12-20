@@ -8,11 +8,19 @@
  * names so that savegames from 1.2.0 keep loading.
  */
 
+// Age one is the first billing boundary after the company was founded.
+function IntroductoryTaxPercent(age, months)
+{
+    if (months <= 0 || age >= 2 * months) return 100;
+    if (age <= months) return 0;
+    return (age - months) * 100 / months;
+}
+
 /* Split a month's tax between the network and station buckets. Kept free of GS
  * API calls so tests/ can exercise the arithmetic without a running game.
  */
 function CalculateTaxBill(network_base, station_base, difficulty, big_town_bonus,
-                          num_big_towns, rating_multiplier, rebate_rate, growth_points)
+                          num_big_towns, rating_multiplier, rebate_rate, growth_points, percent = 100)
 {
     local bill = { network = 0, stations = 0, rebate = 0, total = 0 };
 
@@ -21,6 +29,8 @@ function CalculateTaxBill(network_base, station_base, difficulty, big_town_bonus
         return bill;
 
     local gross = (taxable * difficulty * (1.0 + big_town_bonus * num_big_towns) * rating_multiplier).tointeger();
+    if (percent < 100)
+        gross = gross * percent / 100;
     if (gross <= 0)
         return bill;
 
@@ -174,6 +184,28 @@ function GetTownTaxMultiplier(town_id, company_id, rating_discount)
     return multiplier;
 }
 
+// Keep the original payer until the town picks its next contributor.
+function AllocateTaxFunding(companies, towns_by_contributor, days)
+{
+    local rows = {};
+    local boost = GetTaxSetting("tax_growth_boost");
+    if (boost == 0) return rows;
+    local mode = GetTaxSetting("tax_split_mode");
+    foreach (company in companies) {
+        if (company.tax_last_month <= 0 || !towns_by_contributor.rawin(company.id)) continue;
+        local entries = TownFundingEntries(towns_by_contributor[company.id]);
+        local split = SplitTaxFunding(company.tax_last_month, entries, boost, mode);
+        if (split.len() == 0) continue;
+        rows[company.id] <- split;
+        local by_town = {};
+        foreach (row in split) {
+            if (row.days > 0) by_town[row.town_id] <- row.days;
+        }
+        days[company.id] <- by_town;
+    }
+    return rows;
+}
+
 function ChargeTaxes(companies, towns_by_contributor, date)
 {
     // Clear the previous month's figure first so companies not charged this month show 0
@@ -201,10 +233,19 @@ function ChargeTaxes(companies, towns_by_contributor, date)
     local rebate_rate = GetTaxSetting("tax_growth_rebate");
     local year = GSDate.GetYear(date);
     local month = GSDate.GetMonth(date);
+    local holiday = GetTaxSetting("tax_holiday_months");
+    local news = GetTaxSetting("tax_news");
 
     foreach (company in companies) {
         if (GSCompany.ResolveCompanyID(company.id) == GSCompany.COMPANY_INVALID)
             continue;
+
+        local age = year * 12 + month - company.founded_month;
+        local percent = IntroductoryTaxPercent(age, holiday);
+        if (percent == 0) {
+            company.RecordTaxHistory(year, month, 0, 0, 0, 0);
+            continue;
+        }
 
         // Whole-map network pieces and the terminal stations the company owns
         local infra = GSInfrastructure.GetInfrastructurePieceCount(company.id, GSInfrastructure.INFRASTRUCTURE_RAIL)
@@ -217,8 +258,9 @@ function ChargeTaxes(companies, towns_by_contributor, date)
             docks = GSStationList(GSStation.STATION_DOCK).Count();
             airports = GSStationList(GSStation.STATION_AIRPORT).Count();
         }
-        if (infra <= 0 && canals <= 0 && docks <= 0 && airports <= 0) {
-            company.RecordTaxHistory(year, month, 0, 0, 0);
+        local holiday_ended = holiday > 0 && age == holiday + 1;
+        if (infra <= 0 && canals <= 0 && docks <= 0 && airports <= 0 && !(news && holiday_ended)) {
+            company.RecordTaxHistory(year, month, 0, 0, 0, percent);
             continue;
         }
 
@@ -248,13 +290,19 @@ function ChargeTaxes(companies, towns_by_contributor, date)
         local station_base = dock_tax_rate * docks + airport_tax_rate * airports;
         local bill = CalculateTaxBill(network_base, station_base, difficulty, big_town_bonus,
                                       num_big_towns, rating_multiplier, rebate_rate,
-                                      company.points_this_month);
+                                      company.points_this_month, percent);
 
         company.tax_rebate_last_month = bill.rebate;
         company.tax_rail_road_last_month = bill.network;
         company.tax_dock_last_month = bill.stations;
         company.tax_last_month = bill.total;
-        company.RecordTaxHistory(year, month, bill.network, bill.stations, bill.rebate);
+        company.RecordTaxHistory(year, month, bill.network, bill.stations, bill.rebate, percent);
+        if (news && holiday_ended)
+            GSNews.Create(GSNews.NT_ECONOMY, GSText(GSText.STR_NEWS_TAX_RESUMES, percent, bill.total),
+                          company.id, GSNews.NR_NONE, 0);
+        else if (news && bill.total > 0 && company.tax_paid == 0)
+            GSNews.Create(GSNews.NT_ECONOMY, GSText(GSText.STR_NEWS_TAX_FIRST, bill.total),
+                          company.id, GSNews.NR_NONE, 0);
         if (bill.total <= 0)
             continue;
 

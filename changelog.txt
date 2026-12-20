@@ -1,5 +1,15 @@
 Expanded Village Growth + Economics Changelog
 
+Version 1.4.0 (unreleased)
+- added: optional tax holiday for new companies. The rate increases over
+  the same number of months after the holiday ends. Off by default
+- added: optional company news for the first payment and end of a holiday
+- added: town windows and signs show the growth days applied this month.
+  A company Goal totals applied days since 1.4
+- changed: tax pages show local month names in calendar games and the
+  billing period in wallclock games. Unchanged pages skip redraws
+- changed: games without tax or tax history skip the tax pages and Goals
+
 Version 1.3.0 (2026-12-20)
 - added: taxes can now fund town growth. A company's monthly tax is split
   between its actively served towns and each share reduces that town's

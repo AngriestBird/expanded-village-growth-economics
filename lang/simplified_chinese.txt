@@ -5,6 +5,7 @@ STR_TOWNSIGN_DAYS           :天
 STR_TOWNSIGN_MINUTES        :分钟
 STR_TOWNSIGN_SECONDS        :秒
 STR_TOWNSIGN_NOTGROWING     :停止成长
+STR_TOWNSIGN_FUNDED         :{NUM} {STRING} [-{NUM}天]
 
 ##### CARGO CATEGORIES #####
 STR_CARGOCAT_LABEL_0     :公共服务
@@ -57,13 +58,19 @@ STR_SB_WELCOME_TAX                  :{SILVER}基础设施税{BLACK}涵盖{ORANGE
 STR_SB_TAX_HISTORY_TITLE            :税款历史
 STR_SB_TAX_HISTORY_EMPTY            :尚未征收任何基础设施税。
 STR_SB_TAX_HISTORY_SUMMARY          :显示月份：{NUM}。日期显示征税时间。每个 # 表示相对于本页最高账单的总额。
-STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}：路网 {CURRENCY_LONG}，车站 {CURRENCY_LONG}，返还 {CURRENCY_LONG}，总计 {CURRENCY_LONG}
-STR_SB_TAX_HISTORY_LINE             :{NUM}/{NUM}：{RAW_STRING}
+STR_SB_TAX_DATE                     :{DATE_SHORT}
+STR_SB_TAX_PERIOD                   :{RAW_STRING}
+STR_SB_TAX_HISTORY_ROW              :{STRING1}：路网 {CURRENCY_LONG}，车站 {CURRENCY_LONG}，返还 {CURRENCY_LONG}，总计 {CURRENCY_LONG}
+STR_SB_TAX_HISTORY_LINE             :{STRING1}：{RAW_STRING}
+STR_SB_TAX_HOLIDAY                  :{STRING1}：{RAW_STRING}  免税期 (0%)
+STR_SB_TAX_RAMP                     :{STRING1}：{RAW_STRING}  初始税率：{NUM}%
+STR_NEWS_TAX_FIRST                  :首次缴纳基础设施税：{CURRENCY_LONG}。请在说明书中查看税款历史。
+STR_NEWS_TAX_RESUMES                :免税期结束。本月按通常税率的 {NUM}% 征收。已缴税款：{CURRENCY_LONG}。
 STR_SB_TAX_HISTORY_OLDER            :较旧
 STR_SB_TAX_HISTORY_NEWER            :较新
 STR_SB_TAX_FUNDING_TITLE            :按城镇划分的税款
 STR_SB_TAX_FUNDING_EMPTY            :尚无城镇成长由税款资助。
-STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}：{CURRENCY_LONG} 税款，分配给 {NUM} 个城镇
+STR_SB_TAX_FUNDING_MONTH            :{STRING1}：{CURRENCY_LONG} 税款，分配给 {NUM} 个城镇
 STR_SB_TAX_FUNDING_TOWN             :  {TOWN}：{NUM}%（{CURRENCY_LONG}，{NUM} 个成长日）
 STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}：{NUM}%（{CURRENCY_LONG}，可缩短 {NUM} 天，实际缩短 {NUM} 天）
 STR_SB_TAX_FUNDING_PREVIOUS_TOWNS   :之前的城镇
@@ -94,11 +101,14 @@ STR_STATISTICS_TAX_HISTORY              :{BLACK}税款历史{ORANGE}
 STR_STATISTICS_TAX_HISTORY_OPEN         :{SILVER}打开说明书{ORANGE}
 STR_STATISTICS_TAX_FUNDING              :{BLACK}按城镇划分的税款{ORANGE}
 STR_STATISTICS_TAX_FUNDING_OPEN         :{SILVER}打开说明书{ORANGE}
+STR_STATISTICS_TAX_DAYS                 :{BLACK}自 1.4 起应用的成长日{ORANGE}
 
 ##### TOWNBOX #####
 STR_TOWNBOX_CONTRIBUTOR         :最大人口：{SILVER}{NUM}{BLACK}{}※{SILVER}{COMPANY}{BLACK}
 STR_TOWNBOX_NO_CONTRIBUTOR      :最大人口：{SILVER}{NUM}{BLACK}{STRING}
 
+STR_TOWNBOX_CATEGORY_FUNDED     :税款资助：本月采样减少 {NUM} 天{}货物信息：可用/需要
+STR_TOWNBOX_CARGO_FUNDED        :税款资助：本月采样减少 {NUM} 天{}货物类别：
 STR_TOWNBOX_CATEGORY            :货物信息：可用/需要{STRING}
 STR_TOWNBOX_CATEGORY_STOP       :运出城镇的数量不足：{}※{RED}{CARGO_LIST}{BLACK}{}货物信息：可用/需要
 STR_TOWNBOX_CATEGORY_LOW        :交通基础设施不足：{}※{SILVER}{CARGO_LIST}{BLACK}{}货物信息：可用/需要

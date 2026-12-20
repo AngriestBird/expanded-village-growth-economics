@@ -53,6 +53,21 @@ STR_SB_WELCOME_LIMIT_GROWTH         :{SILVER}  若未运输城镇的{CARGO_L
 STR_SB_WELCOME_LIMIT_GROWTH_DELAY   :若此未满足此需求则将在 {SILVER}{NUM} 个月后暂停城镇发展。
 STR_SB_WELCOME_STATISTICS           :  为某城镇提供大部分货物的公司将成为该城镇的{ORANGE}贡献者{BLACK}。该城镇的最大人口之上的每个新人口将计入公司{ORANGE}贡献点{BLACK}。请参阅{ORANGE}目标清单{BLACK}中的贡献点和统计信息。
 STR_SB_WELCOME_ETERNAL_LOVE         :{SILVER}  永恒之爱（Eternal Love）{BLACK}将更改公司的{ORANGE}城镇评级{BLACK}为{SILVER}{STRING}{BLACK}，每月一次。
+STR_SB_WELCOME_TAX                  :{SILVER}基础设施税{BLACK}涵盖{ORANGE}铁路、公路、运河、码头和机场{BLACK}。人口超过{SILVER}500{BLACK}的城镇可以加收附加费。良好的评价和贡献点可以降低账单。请查看{ORANGE}税款历史{BLACK}了解收费，查看{ORANGE}按城镇划分的税款{BLACK}了解由您的付款资助的成长。
+STR_SB_TAX_HISTORY_TITLE            :税款历史
+STR_SB_TAX_HISTORY_EMPTY            :尚未征收任何基础设施税。
+STR_SB_TAX_HISTORY_SUMMARY          :显示月份：{NUM}。日期显示征税时间。每个 # 表示相对于本页最高账单的总额。
+STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}：路网 {STRING}，车站 {STRING}，返还 {STRING}，总计 {STRING}
+STR_SB_TAX_HISTORY_LINE             :{NUM}/{NUM}：{RAW_STRING}
+STR_SB_TAX_HISTORY_OLDER            :较旧
+STR_SB_TAX_HISTORY_NEWER            :较新
+STR_SB_TAX_FUNDING_TITLE            :按城镇划分的税款
+STR_SB_TAX_FUNDING_EMPTY            :尚无城镇成长由税款资助。
+STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}：{STRING} 税款，分摊给 {NUM} 个城镇
+STR_SB_TAX_FUNDING_TOWN             :  {TOWN}：{NUM}%（{STRING}，{NUM} 个成长日）
+STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}：{NUM}%（{STRING}，购买 {NUM} 个成长日，应用 {NUM} 个）
+STR_SB_TAX_FUNDING_PREVIOUS_TOWNS   :之前的城镇
+STR_SB_TAX_FUNDING_MORE_TOWNS       :更多城镇
 STR_SB_WELCOME_END                  :  游戏愉快！
 
 ##### CUSTOM STORY BOOK #####
@@ -68,6 +83,17 @@ STR_STATISTICS_GROWTH_TOWN      :{BLACK}过去几天成长最快的城镇：{SIL
 STR_STATISTICS_AVERAGE_CATEGORY :{BLACK}平均城镇类别{ORANGE}
 STR_STATISTICS_NUM_TOWNS        :{BLACK}已贡献的城镇数量{ORANGE}
 STR_STATISTICS_NOT_GROWING      :{BLACK}未成长的城镇数量{ORANGE}
+STR_STATISTICS_TAX_PAID                 :{BLACK}已支付基础设施税总额{ORANGE}
+STR_STATISTICS_TAX_LAST_MONTH           :{BLACK}上月基础设施税总额{ORANGE}
+STR_STATISTICS_TAX_REBATE               :{BLACK}上月基础设施税返还{ORANGE}
+STR_STATISTICS_TAX_RAIL_ROAD_PAID       :{BLACK}已支付路网税（铁路、公路、运河）{ORANGE}
+STR_STATISTICS_TAX_DOCK_PAID            :{BLACK}已支付车站税（码头、机场）{ORANGE}
+STR_STATISTICS_TAX_RAIL_ROAD_LAST_MONTH :{BLACK}上月路网税{ORANGE}
+STR_STATISTICS_TAX_DOCK_LAST_MONTH      :{BLACK}上月车站税{ORANGE}
+STR_STATISTICS_TAX_HISTORY              :{BLACK}税款历史{ORANGE}
+STR_STATISTICS_TAX_HISTORY_OPEN         :{SILVER}打开说明书{ORANGE}
+STR_STATISTICS_TAX_FUNDING              :{BLACK}按城镇划分的税款{ORANGE}
+STR_STATISTICS_TAX_FUNDING_OPEN         :{SILVER}打开说明书{ORANGE}
 
 ##### TOWNBOX #####
 STR_TOWNBOX_CONTRIBUTOR         :最大人口：{SILVER}{NUM}{BLACK}{}※{SILVER}{COMPANY}{BLACK}

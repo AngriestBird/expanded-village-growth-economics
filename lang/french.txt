@@ -47,6 +47,21 @@ STR_SB_WELCOME_LIMIT_GROWTH         :Les demandes en {SILVER}{CARGO_LIST}{BLACK}
 STR_SB_WELCOME_LIMIT_GROWTH_DELAY   :La croissance s’arrête après {SILVER}{NUM} mois{BLACK} sans que la demande n’ait été satisfaite.
 STR_SB_WELCOME_STATISTICS           :La société fournissant le plus de marchandises à une ville devient son {ORANGE}Fournisseur{BLACK}. Chaque nouvel habitant au dessus du record de population de cette ville est compté dans les {ORANGE}points de croissance{BLACK} de cette société. Consultez les points de croissances et les statistiques dans la {ORANGE}Liste des objectifs{BLACK}.
 STR_SB_WELCOME_ETERNAL_LOVE         :Le paramètre {SILVER}Eternal Love{BLACK} verrouille chaque mois {ORANGE}la qualité de service{BLACK} d’une ville à {SILVER}{STRING}{BLACK} au minimum.
+STR_SB_WELCOME_TAX                  :{SILVER}La taxe sur les infrastructures{BLACK} couvre {ORANGE}les chemins de fer, routes, canaux, docks et aéroports{BLACK}. Les villes de plus de {SILVER}500{BLACK} habitants peuvent ajouter un supplément. De bonnes évaluations et des points de croissance peuvent réduire votre facture. Consultez {ORANGE}l’Historique des taxes{BLACK} pour les montants et {ORANGE}le Financement des taxes par ville{BLACK} pour la croissance financée par vos paiements.
+STR_SB_TAX_HISTORY_TITLE            :Historique des taxes
+STR_SB_TAX_HISTORY_EMPTY            :Aucune taxe sur les infrastructures n’a encore été prélevée.
+STR_SB_TAX_HISTORY_SUMMARY          :Mois affichés : {NUM}. Les dates indiquent quand la taxe a été prélevée. Chaque # indique le total par rapport à la facture la plus élevée de cette page.
+STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM} : réseau {STRING}, gares {STRING}, remise {STRING}, total {STRING}
+STR_SB_TAX_HISTORY_LINE             :{NUM}/{NUM} : {RAW_STRING}
+STR_SB_TAX_HISTORY_OLDER            :Plus ancien
+STR_SB_TAX_HISTORY_NEWER            :Plus récent
+STR_SB_TAX_FUNDING_TITLE            :Financement des taxes par ville
+STR_SB_TAX_FUNDING_EMPTY            :Aucune croissance de ville n’a encore été financée par les taxes.
+STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM} : {STRING} de taxes, répartis entre {NUM} villes
+STR_SB_TAX_FUNDING_TOWN             :  {TOWN} : {NUM}% ({STRING}, {NUM} jours de croissance)
+STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN} : {NUM}% ({STRING}, {NUM} jours de croissance achetés, {NUM} appliqués)
+STR_SB_TAX_FUNDING_PREVIOUS_TOWNS   :Villes précédentes
+STR_SB_TAX_FUNDING_MORE_TOWNS       :Autres villes
 STR_SB_WELCOME_END                  :Amusez-vous bien !
 
 ##### CUSTOM STORY BOOK #####
@@ -63,6 +78,17 @@ STR_STATISTICS_GROWTH_TOWN      :{BLACK}Ville à la croissance la plus rapide en
 STR_STATISTICS_AVERAGE_CATEGORY :{BLACK}Catégorie moyenne des villes{ORANGE}
 STR_STATISTICS_NUM_TOWNS        :{BLACK}Nombre de villes fournies{ORANGE}
 STR_STATISTICS_NOT_GROWING      :{BLACK}Nombre de villes ne croissant pas{ORANGE}
+STR_STATISTICS_TAX_PAID                 :{BLACK}Total des taxes sur les infrastructures payées{ORANGE}
+STR_STATISTICS_TAX_LAST_MONTH           :{BLACK}Total des taxes sur les infrastructures le mois dernier{ORANGE}
+STR_STATISTICS_TAX_REBATE               :{BLACK}Remise sur la taxe d’infrastructure le mois dernier{ORANGE}
+STR_STATISTICS_TAX_RAIL_ROAD_PAID       :{BLACK}Taxes du réseau payées (rail, route, canaux){ORANGE}
+STR_STATISTICS_TAX_DOCK_PAID            :{BLACK}Taxes des gares payées (docks, aéroports){ORANGE}
+STR_STATISTICS_TAX_RAIL_ROAD_LAST_MONTH :{BLACK}Taxe du réseau le mois dernier{ORANGE}
+STR_STATISTICS_TAX_DOCK_LAST_MONTH      :{BLACK}Taxe des gares le mois dernier{ORANGE}
+STR_STATISTICS_TAX_HISTORY              :{BLACK}Historique des taxes{ORANGE}
+STR_STATISTICS_TAX_HISTORY_OPEN         :{SILVER}Ouvrir le livre d’histoire{ORANGE}
+STR_STATISTICS_TAX_FUNDING              :{BLACK}Financement des taxes par ville{ORANGE}
+STR_STATISTICS_TAX_FUNDING_OPEN         :{SILVER}Ouvrir le livre d’histoire{ORANGE}
 
 ##### TOWNBOX #####
 STR_TOWNBOX_CONTRIBUTOR         :Plus grande population {SILVER}{NUM}{BLACK}{} * {SILVER}{COMPANY}{BLACK}

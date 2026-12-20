@@ -46,6 +46,21 @@ STR_SB_WELCOME_LIMIT_GROWTH         :{SILVER}{CARGO_LIST}{BLACK} z tohto mesta d
 STR_SB_WELCOME_LIMIT_GROWTH_DELAY   :Rast mesta sa zastaví po {SILVER}{NUM} mesiac{P i och}{BLACK} bez splnenia tejto požiadavky.
 STR_SB_WELCOME_STATISTICS           :Spoločnosť, ktorá dodáva väčšinu tovaru do mesta sa stáva jej {ORANGE}Dodávateľom{BLACK}. Každá nová populácia mesta nad jej doterajšiu najväčšiu hodnotu sa ráta ako {ORANGE}rastové body{BLACK} tej spoločnosti. Viď štatistiku rastových bodov v {ORANGE}Globálnych cieľoch{BLACK}.
 STR_SB_WELCOME_ETERNAL_LOVE         :{SILVER}Eternal Love{BLACK} mení {ORANGE}hodnotenie miestnej správy{BLACK} každého mesta raz za mesiac na aspoň {SILVER}{STRING}{BLACK}.
+STR_SB_WELCOME_TAX                  :{SILVER}Daň z infraštruktúry{BLACK} zahŕňa {ORANGE}železnice, cesty, kanály, prístavy a letiská{BLACK}. Mestá s viac ako {SILVER}500{BLACK} obyvateľmi môžu pridať príplatok. Dobré hodnotenia a rastové body môžu znížiť váš účet. Pozrite si {ORANGE}Históriu daní{BLACK} pre poplatky a {ORANGE}Financovanie z daní podľa miest{BLACK} pre rast financovaný vašimi platbami.
+STR_SB_TAX_HISTORY_TITLE            :História daní
+STR_SB_TAX_HISTORY_EMPTY            :Zatiaľ nebola účtovaná žiadna daň z infraštruktúry.
+STR_SB_TAX_HISTORY_SUMMARY          :Zobrazené mesiace: {NUM}. Dátumy ukazujú, kedy bola daň účtovaná. Každý # označuje celkovú sumu vzhľadom na najvyšší účet na tejto stránke.
+STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}: sieť {STRING}, stanice {STRING}, zľava {STRING}, spolu {STRING}
+STR_SB_TAX_HISTORY_LINE             :{NUM}/{NUM}: {RAW_STRING}
+STR_SB_TAX_HISTORY_OLDER            :Staršie
+STR_SB_TAX_HISTORY_NEWER            :Novšie
+STR_SB_TAX_FUNDING_TITLE            :Financovanie z daní podľa miest
+STR_SB_TAX_FUNDING_EMPTY            :Žiadny rast miest zatiaľ nebol financovaný z daní.
+STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}: {STRING} na daniach, rozdelené na {NUM} miest
+STR_SB_TAX_FUNDING_TOWN             :  {TOWN}: {NUM}% ({STRING}, {NUM} rastových dní)
+STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}: {NUM}% ({STRING}, {NUM} rastových dní kúpených, {NUM} uplatnených)
+STR_SB_TAX_FUNDING_PREVIOUS_TOWNS   :Predchádzajúce mestá
+STR_SB_TAX_FUNDING_MORE_TOWNS       :Ďalšie mestá
 STR_SB_WELCOME_END                  :Bavte sa!
 
 ##### CUSTOM STORY BOOK #####
@@ -62,6 +77,17 @@ STR_STATISTICS_GROWTH_TOWN      :{BLACK}Najrýchlejšie sa rozvýjajúce mesto v
 STR_STATISTICS_AVERAGE_CATEGORY :{BLACK}Priemerná kategória miest{ORANGE}
 STR_STATISTICS_NUM_TOWNS        :{BLACK}Počet podporovaných miest{ORANGE}
 STR_STATISTICS_NOT_GROWING      :{BLACK}Počet nerastúcich miest{ORANGE}
+STR_STATISTICS_TAX_PAID                 :{BLACK}Celkom zaplatené dane z infraštruktúry{ORANGE}
+STR_STATISTICS_TAX_LAST_MONTH           :{BLACK}Celková daň z infraštruktúry minulý mesiac{ORANGE}
+STR_STATISTICS_TAX_REBATE               :{BLACK}Zľava na dani z infraštruktúry minulý mesiac{ORANGE}
+STR_STATISTICS_TAX_RAIL_ROAD_PAID       :{BLACK}Zaplatené dane za sieť (železnice, cesty, kanály){ORANGE}
+STR_STATISTICS_TAX_DOCK_PAID            :{BLACK}Zaplatené dane za stanice (prístavy, letiská){ORANGE}
+STR_STATISTICS_TAX_RAIL_ROAD_LAST_MONTH :{BLACK}Daň za sieť minulý mesiac{ORANGE}
+STR_STATISTICS_TAX_DOCK_LAST_MONTH      :{BLACK}Daň za stanice minulý mesiac{ORANGE}
+STR_STATISTICS_TAX_HISTORY              :{BLACK}História daní{ORANGE}
+STR_STATISTICS_TAX_HISTORY_OPEN         :{SILVER}Otvoriť knihu príbehov{ORANGE}
+STR_STATISTICS_TAX_FUNDING              :{BLACK}Financovanie z daní podľa miest{ORANGE}
+STR_STATISTICS_TAX_FUNDING_OPEN         :{SILVER}Otvoriť knihu príbehov{ORANGE}
 
 ##### TOWNBOX #####
 STR_TOWNBOX_CONTRIBUTOR         :Najvyššia dosiahnutá populácia {SILVER}{NUM}{BLACK}{} * {SILVER}{COMPANY}{BLACK}

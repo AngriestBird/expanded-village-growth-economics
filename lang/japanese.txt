@@ -42,6 +42,21 @@ STR_SB_WELCOME_LIMIT_GROWTH         :街の{SILVER}{CARGO_LIST}{BLACK}の輸送�
 STR_SB_WELCOME_LIMIT_GROWTH_DELAY   :成長条件が満たされないと{SILVER}{NUM}ヶ月後{BLACK}、街の成長は止まります。
 STR_SB_WELCOME_STATISTICS           :街の貨物輸送の多数を供給する会社はこの街の{ORANGE}貢献者{BLACK}となります。街の最大人口を超える新人口は貢献者の{ORANGE}成長ポイント{BLACK}に足されます。成長ポイントや統計はゲームの{ORANGE}目標一覧{BLACK}を参照ください。
 STR_SB_WELCOME_ETERNAL_LOVE         :{SILVER}Eternal Love{BLACK}ですべての街での{ORANGE}会社の評価{BLACK}を毎月、最低{SILVER}{STRING}{BLACK}に変更します。
+STR_SB_WELCOME_TAX                  :{SILVER}インフラ税{BLACK}の対象は{ORANGE}鉄道、道路、運河、港湾、空港{BLACK}です。人口{SILVER}500{BLACK}を超える街は追加料金を課すことがあります。良好な評価と成長ポイントで請求額を減らせます。料金は{ORANGE}税の履歴{BLACK}、支払いによる成長資金は{ORANGE}街別の税資金{BLACK}を参照してください。
+STR_SB_TAX_HISTORY_TITLE            :税の履歴
+STR_SB_TAX_HISTORY_EMPTY            :インフラ税はまだ課されていません。
+STR_SB_TAX_HISTORY_SUMMARY          :表示月数：{NUM}。日付は課税時期を示します。各#はこのページの最高請求額に対する合計を表します。
+STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}: ネットワーク {STRING}、駅 {STRING}、割引 {STRING}、合計 {STRING}
+STR_SB_TAX_HISTORY_LINE             :{NUM}/{NUM}: {RAW_STRING}
+STR_SB_TAX_HISTORY_OLDER            :古い
+STR_SB_TAX_HISTORY_NEWER            :新しい
+STR_SB_TAX_FUNDING_TITLE            :街別の税資金
+STR_SB_TAX_FUNDING_EMPTY            :税によって賄われた街の成長はまだありません。
+STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}: {STRING}の税、{NUM}街で分割
+STR_SB_TAX_FUNDING_TOWN             :  {TOWN}: {NUM}% ({STRING}、{NUM}成長日数)
+STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}: {NUM}% ({STRING}、購入{NUM}成長日数、適用{NUM})
+STR_SB_TAX_FUNDING_PREVIOUS_TOWNS   :以前の街
+STR_SB_TAX_FUNDING_MORE_TOWNS       :その他の街
 STR_SB_WELCOME_END                  :どうぞお楽しみください。
 
 ##### CUSTOM STORY BOOK #####
@@ -55,6 +70,17 @@ STR_STATISTICS_GROWTH_TOWN      :{BLACK}最速成長（日）{SILVER}{TOWN}{ORAN
 STR_STATISTICS_AVERAGE_CATEGORY :{BLACK}平均カテゴリー{ORANGE}
 STR_STATISTICS_NUM_TOWNS        :{BLACK}貢献した街数{ORANGE}
 STR_STATISTICS_NOT_GROWING      :{BLACK}成長しない街数{ORANGE}
+STR_STATISTICS_TAX_PAID                 :{BLACK}支払ったインフラ税の合計{ORANGE}
+STR_STATISTICS_TAX_LAST_MONTH           :{BLACK}先月のインフラ税の合計{ORANGE}
+STR_STATISTICS_TAX_REBATE               :{BLACK}先月のインフラ税の割引{ORANGE}
+STR_STATISTICS_TAX_RAIL_ROAD_PAID       :{BLACK}支払ったネットワーク税（鉄道、道路、運河）{ORANGE}
+STR_STATISTICS_TAX_DOCK_PAID            :{BLACK}支払った駅税（港湾、空港）{ORANGE}
+STR_STATISTICS_TAX_RAIL_ROAD_LAST_MONTH :{BLACK}先月のネットワーク税{ORANGE}
+STR_STATISTICS_TAX_DOCK_LAST_MONTH      :{BLACK}先月の駅税{ORANGE}
+STR_STATISTICS_TAX_HISTORY              :{BLACK}税の履歴{ORANGE}
+STR_STATISTICS_TAX_HISTORY_OPEN         :{SILVER}ゲーム背景を開く{ORANGE}
+STR_STATISTICS_TAX_FUNDING              :{BLACK}街別の税資金{ORANGE}
+STR_STATISTICS_TAX_FUNDING_OPEN         :{SILVER}ゲーム背景を開く{ORANGE}
 
 ##### TOWNBOX #####
 STR_TOWNBOX_CONTRIBUTOR         :最大人口 {SILVER}{NUM}{BLACK}{} * {SILVER}{COMPANY}{BLACK}

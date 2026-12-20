@@ -43,6 +43,21 @@ STR_SB_WELCOME_LIMIT_GROWTH         :{SILVER}　　來自城鎮的{CARGO_LIST}{B
 STR_SB_WELCOME_LIMIT_GROWTH_DELAY   :若此需求未被滿足則將在{SILVER}{NUM}個月後暫停城鎮發展。
 STR_SB_WELCOME_STATISTICS           :　　為城鎮提供大部分貨物的公司將成為其{ORANGE}貢獻者{BLACK}。該城鎮的最大人口之上的每個新人口將計入該公司的{ORANGE}貢獻點{BLACK}。請參閱{ORANGE}目標清單{BLACK}中的貢獻點和統計信息。
 STR_SB_WELCOME_ETERNAL_LOVE         :{SILVER}　　永恆之愛 (Eternal Love) {BLACK}將更改公司的{ORANGE}地方評級{BLACK}為{SILVER}{STRING}{BLACK}，每月一次。
+STR_SB_WELCOME_TAX                  :{SILVER}基礎設施稅{BLACK}涵蓋{ORANGE}鐵路、公路、運河、碼頭和機場{BLACK}。人口超過{SILVER}500{BLACK}的城鎮可以加收附加費。良好的評價和貢獻點可以降低帳單。請查看{ORANGE}稅款歷史{BLACK}了解收費，查看{ORANGE}按城鎮劃分的稅款{BLACK}了解由您的付款資助的成長。
+STR_SB_TAX_HISTORY_TITLE            :稅款歷史
+STR_SB_TAX_HISTORY_EMPTY            :尚未徵收任何基礎設施稅。
+STR_SB_TAX_HISTORY_SUMMARY          :顯示月份：{NUM}。日期顯示徵稅時間。每個 # 表示相對於本頁最高帳單的總額。
+STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}：路網 {CURRENCY_LONG}，車站 {CURRENCY_LONG}，返還 {CURRENCY_LONG}，總計 {CURRENCY_LONG}
+STR_SB_TAX_HISTORY_LINE             :{NUM}/{NUM}：{RAW_STRING}
+STR_SB_TAX_HISTORY_OLDER            :較舊
+STR_SB_TAX_HISTORY_NEWER            :較新
+STR_SB_TAX_FUNDING_TITLE            :按城鎮劃分的稅款
+STR_SB_TAX_FUNDING_EMPTY            :尚無城鎮成長由稅款資助。
+STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}：{CURRENCY_LONG} 稅款，分配給 {NUM} 個城鎮
+STR_SB_TAX_FUNDING_TOWN             :  {TOWN}：{NUM}%（{CURRENCY_LONG}，{NUM} 個成長日）
+STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}：{NUM}%（{CURRENCY_LONG}，可縮短 {NUM} 天，實際縮短 {NUM} 天）
+STR_SB_TAX_FUNDING_PREVIOUS_TOWNS   :之前的城鎮
+STR_SB_TAX_FUNDING_MORE_TOWNS       :更多城鎮
 STR_SB_WELCOME_END                  :　　遊戲愉快!
 
 ##### CUSTOM STORY BOOK #####
@@ -58,6 +73,17 @@ STR_STATISTICS_GROWTH_TOWN      :{BLACK}過去幾天成長最快的城鎮 {SILVE
 STR_STATISTICS_AVERAGE_CATEGORY :{BLACK}平均城鎮類別{ORANGE}
 STR_STATISTICS_NUM_TOWNS        :{BLACK}已貢獻的城鎮數量{ORANGE}
 STR_STATISTICS_NOT_GROWING      :{BLACK}未成長的城鎮數量{ORANGE}
+STR_STATISTICS_TAX_PAID                 :{BLACK}已支付基礎設施稅總額{ORANGE}
+STR_STATISTICS_TAX_LAST_MONTH           :{BLACK}上月基礎設施稅總額{ORANGE}
+STR_STATISTICS_TAX_REBATE               :{BLACK}上月基礎設施稅返還{ORANGE}
+STR_STATISTICS_TAX_RAIL_ROAD_PAID       :{BLACK}已支付路網稅（鐵路、公路、運河）{ORANGE}
+STR_STATISTICS_TAX_DOCK_PAID            :{BLACK}已支付車站稅（碼頭、機場）{ORANGE}
+STR_STATISTICS_TAX_RAIL_ROAD_LAST_MONTH :{BLACK}上月路網稅{ORANGE}
+STR_STATISTICS_TAX_DOCK_LAST_MONTH      :{BLACK}上月車站稅{ORANGE}
+STR_STATISTICS_TAX_HISTORY              :{BLACK}稅款歷史{ORANGE}
+STR_STATISTICS_TAX_HISTORY_OPEN         :{SILVER}打開說明書{ORANGE}
+STR_STATISTICS_TAX_FUNDING              :{BLACK}按城鎮劃分的稅款{ORANGE}
+STR_STATISTICS_TAX_FUNDING_OPEN         :{SILVER}打開說明書{ORANGE}
 
 ##### TOWNBOX #####
 STR_TOWNBOX_CONTRIBUTOR         :最大人口 {SILVER}{NUM}{BLACK}{} * {SILVER}{COMPANY}{BLACK}

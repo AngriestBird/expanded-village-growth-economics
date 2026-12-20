@@ -120,22 +120,22 @@ class GSText
 {
     id = null;
     values = null;
-    constructor(id, ...) { this.id = id; this.values = vargv; }
+    constructor(id, ...) {
+        this.id = id;
+        this.values = vargv;
+        if (::tax_arity.rawin(id) && vargv.len() != ::tax_arity[id])
+            throw ::test_strings[id] + " got " + vargv.len() + " arguments";
+    }
 }
 
-foreach (name in [
-    "STR_NUM", "STR_COMMA", "STR_CURRENCY", "STR_STATISTICS_GROWTH_POINTS",
-    "STR_STATISTICS_AVERAGE_CATEGORY", "STR_STATISTICS_NUM_TOWNS", "STR_STATISTICS_NOT_GROWING",
-    "STR_STATISTICS_BIGGEST_TOWN", "STR_STATISTICS_GROWTH_TOWN", "STR_STATISTICS_TAX_PAID",
-    "STR_STATISTICS_TAX_LAST_MONTH", "STR_STATISTICS_TAX_REBATE", "STR_STATISTICS_TAX_RAIL_ROAD_PAID",
-    "STR_STATISTICS_TAX_DOCK_PAID", "STR_STATISTICS_TAX_RAIL_ROAD_LAST_MONTH",
-    "STR_STATISTICS_TAX_DOCK_LAST_MONTH", "STR_STATISTICS_TAX_HISTORY", "STR_STATISTICS_TAX_HISTORY_OPEN",
-    "STR_STATISTICS_TAX_FUNDING", "STR_STATISTICS_TAX_FUNDING_OPEN", "STR_SB_TAX_HISTORY_EMPTY",
-    "STR_SB_TAX_HISTORY_SUMMARY", "STR_SB_TAX_HISTORY_ROW", "STR_SB_TAX_HISTORY_LINE",
-    "STR_SB_TAX_HISTORY_OLDER", "STR_SB_TAX_HISTORY_NEWER", "STR_SB_TAX_FUNDING_EMPTY",
-    "STR_SB_TAX_FUNDING_MONTH", "STR_SB_TAX_FUNDING_TOWN", "STR_SB_TAX_FUNDING_TOWN_APPLIED",
-    "STR_SB_TAX_FUNDING_PREVIOUS_TOWNS", "STR_SB_TAX_FUNDING_MORE_TOWNS"
-]) GSText[name] <- name;
+::tax_arity <- {};
+foreach (id, entry in ::test_strings) {
+    local colon = entry.find(":");
+    local name = colon == null ? entry : entry.slice(0, colon);
+    GSText[name] <- id;
+    if (colon != null) ::tax_arity[id] <- entry.slice(colon + 1).tointeger();
+}
+::Economy <- 0;
 
 max <- function(a, b) { return a > b ? a : b; };
 GetColorText <- function(id) { return null; };
@@ -392,7 +392,7 @@ CheckEqual("disabled tax clears monthly total", company.tax_last_month, 0);
 CheckEqual("disabled tax creates no history entry", company.tax_history.len(), 2);
 ::stub_settings.tax_enable = 1;
 ::stub_settings.tax_airport_rate = -1;
-CheckEqual("unknown tax setting cannot pay company", GetTaxRateSetting("tax_airport_rate"), 0);
+CheckEqual("unknown tax setting cannot pay company", GetTaxSetting("tax_airport_rate"), 0);
 ::stub_settings.tax_airport_rate = 40;
 ::stub_population[62] <- 6000;
 ::stub_ratings[62] <- 1000;
@@ -721,10 +721,19 @@ company.RecordTaxHistory(2040, 1, 2000, 0, 0);
 company.RecordTaxFunding(2040, 1, [{ town_id = 1, portion = 2000, days = 20, applied = 9 }]);
 editor.UpdateTaxFundingPage(company);
 CheckEqual("rows with applied days use the longer line", PageTexts(10, GSText.STR_SB_TAX_FUNDING_TOWN_APPLIED).len(), 1);
+CheckEqual("funding header takes a currency amount", PageTexts(10, GSText.STR_SB_TAX_FUNDING_MONTH)[0].values[2], 2000);
+CheckEqual("funding row takes a currency amount", PageTexts(10, GSText.STR_SB_TAX_FUNDING_TOWN_APPLIED)[0].values[2], 2000);
 CheckEqual("longer line shows the days bought", PageTexts(10, GSText.STR_SB_TAX_FUNDING_TOWN_APPLIED)[0].values[3], 20);
 CheckEqual("longer line shows the days applied", PageTexts(10, GSText.STR_SB_TAX_FUNDING_TOWN_APPLIED)[0].values[4], 9);
 CheckEqual("older rows keep the shorter line", PageTexts(10, GSText.STR_SB_TAX_FUNDING_TOWN).len(), 0);
 company.sp_tax_history = 11;
+company.RecordTaxHistory(2040, 2, 1200, 300, 100);
+editor.UpdateTaxHistoryPage(company);
+local bill_rows = PageTexts(11, GSText.STR_SB_TAX_HISTORY_ROW);
+CheckEqual("both history rows are present", bill_rows.len(), 2);
+local february = bill_rows[0].values[1] == 2 ? bill_rows[0] : bill_rows[1];
+CheckTable("history row passes year, month and four currency amounts in order",
+           [february.values], [[2040, 2, 1200, 300, 100, 1500]]);
 for (local i = 0; i < 24; ++i)
     company.RecordTaxHistory(2041, i, 1000, 0, 0);
 editor.UpdateTaxHistoryPage(company);

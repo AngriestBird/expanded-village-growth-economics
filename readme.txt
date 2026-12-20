@@ -243,9 +243,9 @@ Taxes:
 These settings add a monthly infrastructure tax. The tax is a money sink
 and has no solvency check, so companies can go into debt.
 The four rates use currency units per owned piece or station per month,
-from 0 to 1000 in steps of 1. Defaults are 2 on easy, 3 on normal/custom
-and 5 on hard. The bill is multiplied by "Difficulty level" / 100 before
-surcharges, rating discounts and growth rebates.
+from 0 to 1000 in steps of 1. Each defaults to 3. Changing "Difficulty
+level" scales the bill, not the rate settings. The multiplier is the
+selected level / 100 before surcharges, rating discounts and rebates.
 - "Taxes: Monthly infrastructure tax": enable/disable the tax. Off by
   default for every difficulty. Hosts can toggle it during play with no
   penalty. If it is off when the script runs the monthly billing pass, that
@@ -254,16 +254,15 @@ surcharges, rating discounts and growth rebates.
   road infrastructure piece the company owns. The total is also scaled by the
   "Difficulty level" setting.
 - "Taxes: Rate per dock station": base charge per dock station the company
-  owns. A station with one or more docks is charged once. This is scaled by the
-  "Difficulty level" setting too.
-- "Taxes: Rate per airport station": base charge per airport the company owns,
-  counted the same way as docks.
+  owns, regardless of how many docks share that station.
+- "Taxes: Rate per airport station": charged once per station with an
+  airport, not per tile. A station with both a dock and an airport pays
+  each rate once.
 - "Taxes: Rate per canal/lock piece": base charge per canal and lock piece the
   company owns, counted the same way as rail and road.
 - "Taxes: Extra per town over 500 population [%]": adds this percentage to the
   bill for each town the company actively serves (still monitored) that is
-  larger than 500 population. Defaults to 5% on easy/normal/custom and 10%
-  on hard.
+  larger than 500 population. Defaults to 5%.
 - "Taxes: Maximum town rating discount [%]": rating determines
   a reduction to each month's tax, with excellent towns giving a large rebate
   when this is set (for example 30 for a 30% maximum discount at top rating).
@@ -271,8 +270,9 @@ surcharges, rating discounts and growth rebates.
   town weighs in by its population, so a few well-rated villages cannot hide
   a poorly rated city. Defaults to 30% for every difficulty.
 - "Taxes: Rebate per growth point": currency units of rebate per growth point
-  earned since the previous monthly bill. Each new resident above a town's
-  previous maximum population earns its contributor one point. The rebate
+  earned since the last month change. Each new resident above a town's
+  previous maximum earns one point for the contributor on that day. The
+  company keeps those points even if it stops serving the town. The rebate
   is also scaled by "Difficulty level" / 100 and cannot exceed the bill.
   Off by default (0) for every difficulty.
 - "Taxes: Growth days per 1000 tax per town": the tax a
@@ -293,16 +293,19 @@ surcharges, rating discounts and growth rebates.
 The bill is split into two buckets: network (rail, road, canals) and stations
 (docks, airports). Each company's Goal statistics show the total plus both
 buckets, along with last month's breakdown and rebate. The Tax history Goal
-opens a Story Book page with up to 36 months of history. Use the Older and
-Newer buttons to browse it. The Tax funding Goal opens a Story Book page that
+opens a Story Book page with up to 36 bills. Dates are the year and month
+of the charge. For example, a January bill includes growth points banked
+since the December billing pass. Use Older and Newer to browse bills.
+The Tax funding Goal opens a Story Book page that
 breaks down, town by town, what percentage of each month's tax funded that
 town's growth, the growth days that share bought and how many of them were
 applied. A share can take at most half the days off a town's growth rate, and
 the result is one sample in the town's 8-month moving average, so the applied
 figure can be lower than the days bought and the effect on the displayed
-growth rate builds up over several months. It shows one funded month and up
-to 20 towns at a time. Use
-Older/Newer for months and Previous towns/More towns for the remaining rows.
+growth rate builds up over several months. When funding stops, each funded
+sample still counts until eight newer samples replace it. The page shows
+one funded month and up to 20 towns at a time. Use Older/Newer for months
+and Previous towns/More towns for the remaining rows.
 All funded rows in the 36-month history remain available. No new funding is
 recorded while the "Growth days per 1000 tax per town" setting is 0.
 

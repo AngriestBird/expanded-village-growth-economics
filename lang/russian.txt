@@ -42,6 +42,21 @@ STR_SB_WELCOME_LIMIT_GROWTH         :{SILVER}{CARGO_LIST}{BLACK} из этого
 STR_SB_WELCOME_LIMIT_GROWTH_DELAY   :Рост прекращается после {SILVER}{NUM} месяцев {BLACK} невыполнения этого требования.
 STR_SB_WELCOME_STATISTICS           :Компания, доставляющая большую часть грузов в город, становится его {ORANGE} вкладчиком {BLACK}. Каждое новое население, превышающее численность населения этого города, засчитывается в {ORANGE} очки роста {BLACK} этой компании. Смотрите очки роста и статистику в {ORANGE}Список целей{BLACK}.
 STR_SB_WELCOME_ETERNAL_LOVE         :{SILVER}Вечная любовь{BLACK} меняет {ORANGE}рейтинг местных властей{BLACK} каждого города как минимум раз в месяц на {SILVER}{STRING}{BLACK}.
+STR_SB_WELCOME_TAX                  :{SILVER}Налог на инфраструктуру{BLACK} распространяется на {ORANGE}железные дороги, автодороги, каналы, доки и аэропорты{BLACK}. Города с населением более {SILVER}500{BLACK} могут взимать надбавку. Хорошие рейтинги и очки роста могут уменьшить ваш счёт. Смотрите {ORANGE}Историю налогов{BLACK} для начислений и {ORANGE}Финансирование из налогов по городам{BLACK} для роста, оплаченного вашими платежами.
+STR_SB_TAX_HISTORY_TITLE            :История налогов
+STR_SB_TAX_HISTORY_EMPTY            :Налог на инфраструктуру ещё не взимался.
+STR_SB_TAX_HISTORY_SUMMARY          :Показано месяцев: {NUM}. Даты показывают, когда был начислен налог. Каждый # отмечает итог относительно наибольшего счёта на этой странице.
+STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}: сеть {CURRENCY_LONG}, станции {CURRENCY_LONG}, возврат {CURRENCY_LONG}, итого {CURRENCY_LONG}
+STR_SB_TAX_HISTORY_LINE             :{NUM}/{NUM}: {RAW_STRING}
+STR_SB_TAX_HISTORY_OLDER            :Старые
+STR_SB_TAX_HISTORY_NEWER            :Новые
+STR_SB_TAX_FUNDING_TITLE            :Финансирование из налогов по городам
+STR_SB_TAX_FUNDING_EMPTY            :Рост городов ещё не финансировался за счёт налогов.
+STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}: налог {CURRENCY_LONG}, городов: {NUM}
+STR_SB_TAX_FUNDING_TOWN             :  {TOWN}: {NUM}% ({CURRENCY_LONG}, {NUM} дн. роста)
+STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}: {NUM}% ({CURRENCY_LONG}, куплено дней роста: {NUM}, применено: {NUM})
+STR_SB_TAX_FUNDING_PREVIOUS_TOWNS   :Предыдущие города
+STR_SB_TAX_FUNDING_MORE_TOWNS       :Больше городов
 STR_SB_WELCOME_END                  :Развлекайся!
 
 ##### CUSTOM STORY BOOK #####
@@ -58,6 +73,17 @@ STR_STATISTICS_GROWTH_TOWN      :{BLACK}Самый быстрорастущий 
 STR_STATISTICS_AVERAGE_CATEGORY :{BLACK}Частая категория города{ORANGE}
 STR_STATISTICS_NUM_TOWNS        :{BLACK}Количество городов, внесших вклад{ORANGE}
 STR_STATISTICS_NOT_GROWING      :{BLACK}Число не развивающихся городов{ORANGE}
+STR_STATISTICS_TAX_PAID                 :{BLACK}Всего выплачено налогов на инфраструктуру{ORANGE}
+STR_STATISTICS_TAX_LAST_MONTH           :{BLACK}Всего налогов на инфраструктуру за прошлый месяц{ORANGE}
+STR_STATISTICS_TAX_REBATE               :{BLACK}Возврат налога на инфраструктуру за прошлый месяц{ORANGE}
+STR_STATISTICS_TAX_RAIL_ROAD_PAID       :{BLACK}Выплачены налоги на сеть (железные дороги, автодороги, каналы){ORANGE}
+STR_STATISTICS_TAX_DOCK_PAID            :{BLACK}Выплачены налоги на станции (доки, аэропорты){ORANGE}
+STR_STATISTICS_TAX_RAIL_ROAD_LAST_MONTH :{BLACK}Налог на сеть за прошлый месяц{ORANGE}
+STR_STATISTICS_TAX_DOCK_LAST_MONTH      :{BLACK}Налог на станции за прошлый месяц{ORANGE}
+STR_STATISTICS_TAX_HISTORY              :{BLACK}История налогов{ORANGE}
+STR_STATISTICS_TAX_HISTORY_OPEN         :{SILVER}Открыть сборник рассказов{ORANGE}
+STR_STATISTICS_TAX_FUNDING              :{BLACK}Финансирование из налогов по городам{ORANGE}
+STR_STATISTICS_TAX_FUNDING_OPEN         :{SILVER}Открыть сборник рассказов{ORANGE}
 
 ##### TOWNBOX #####
 STR_TOWNBOX_CONTRIBUTOR         :Самое большое население {SILVER}{NUM}{BLACK}{} * {SILVER}{COMPANY}{BLACK}

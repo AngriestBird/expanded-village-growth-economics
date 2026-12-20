@@ -53,6 +53,21 @@ STR_SB_WELCOME_LIMIT_GROWTH         :Транспорт {SILVER}{CARGO_LIST}{BLA
 STR_SB_WELCOME_LIMIT_GROWTH_DELAY   :Зростання зупиняється після {SILVER}{NUM} місяців{BLACK} невиконання цієї вимоги.
 STR_SB_WELCOME_STATISTICS           :Компанія, яка постачає більшість вантажів до міста, стає його {ORANGE}Спонсором{BLACK}. Кожен новий мешканець понад найбільше населення цього міста зараховується як {ORANGE}бали зростання{BLACK} цієї компанії. Дивіться бали зростання та статистику в {ORANGE}Списку цілей{BLACK}.
 STR_SB_WELCOME_ETERNAL_LOVE         :{SILVER}Вічна любов{BLACK} змінює {ORANGE}рейтинг місцевої влади{BLACK} кожного міста раз на місяць щонайменше до {SILVER}{STRING}{BLACK}.
+STR_SB_WELCOME_TAX                  :{SILVER}Податок на інфраструктуру{BLACK} охоплює {ORANGE}залізниці, дороги, канали, доки та аеропорти{BLACK}. Міста з населенням понад {SILVER}500{BLACK} можуть стягувати надбавку. Хороші рейтинги та бали зростання можуть зменшити ваш рахунок. Дивіться {ORANGE}Історію податків{BLACK} для нарахувань і {ORANGE}Фінансування податками за містами{BLACK} для зростання, оплаченого вашими платежами.
+STR_SB_TAX_HISTORY_TITLE            :Історія податків
+STR_SB_TAX_HISTORY_EMPTY            :Податок на інфраструктуру ще не стягувався.
+STR_SB_TAX_HISTORY_SUMMARY          :Показано місяців: {NUM}. Дати показують, коли стягнуто податок. Кожен # позначає підсумок відносно найбільшого рахунку на цій сторінці.
+STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}: мережа {CURRENCY_LONG}, станції {CURRENCY_LONG}, повернення {CURRENCY_LONG}, разом {CURRENCY_LONG}
+STR_SB_TAX_HISTORY_LINE             :{NUM}/{NUM}: {RAW_STRING}
+STR_SB_TAX_HISTORY_OLDER            :Старіші
+STR_SB_TAX_HISTORY_NEWER            :Новіші
+STR_SB_TAX_FUNDING_TITLE            :Фінансування податками за містами
+STR_SB_TAX_FUNDING_EMPTY            :Жодне зростання міста ще не фінансувалося податками.
+STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}: податок {CURRENCY_LONG}, міст: {NUM}
+STR_SB_TAX_FUNDING_TOWN             :  {TOWN}: {NUM}% ({CURRENCY_LONG}, {NUM} дн. зростання)
+STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}: {NUM}% ({CURRENCY_LONG}, придбано днів зростання: {NUM}, застосовано: {NUM})
+STR_SB_TAX_FUNDING_PREVIOUS_TOWNS   :Попередні міста
+STR_SB_TAX_FUNDING_MORE_TOWNS       :Більше міст
 STR_SB_WELCOME_END                  :Веселої гри!
 
 ##### CUSTOM STORY BOOK #####
@@ -69,6 +84,17 @@ STR_STATISTICS_GROWTH_TOWN      :{BLACK}Найшвидше зростаюче м
 STR_STATISTICS_AVERAGE_CATEGORY :{BLACK}Середня категорія міста{ORANGE}
 STR_STATISTICS_NUM_TOWNS        :{BLACK}Кількість міст, що допомагають{ORANGE}
 STR_STATISTICS_NOT_GROWING      :{BLACK}Кількість міст, що не ростуть{ORANGE}
+STR_STATISTICS_TAX_PAID                 :{BLACK}Загалом сплачено податків на інфраструктуру{ORANGE}
+STR_STATISTICS_TAX_LAST_MONTH           :{BLACK}Загальний податок на інфраструктуру за минулий місяць{ORANGE}
+STR_STATISTICS_TAX_REBATE               :{BLACK}Повернення податку на інфраструктуру за минулий місяць{ORANGE}
+STR_STATISTICS_TAX_RAIL_ROAD_PAID       :{BLACK}Сплачені податки на мережу (залізниці, дороги, канали){ORANGE}
+STR_STATISTICS_TAX_DOCK_PAID            :{BLACK}Сплачені податки на станції (доки, аеропорти){ORANGE}
+STR_STATISTICS_TAX_RAIL_ROAD_LAST_MONTH :{BLACK}Податок на мережу за минулий місяць{ORANGE}
+STR_STATISTICS_TAX_DOCK_LAST_MONTH      :{BLACK}Податок на станції за минулий місяць{ORANGE}
+STR_STATISTICS_TAX_HISTORY              :{BLACK}Історія податків{ORANGE}
+STR_STATISTICS_TAX_HISTORY_OPEN         :{SILVER}Відкрити книгу історій{ORANGE}
+STR_STATISTICS_TAX_FUNDING              :{BLACK}Фінансування податками за містами{ORANGE}
+STR_STATISTICS_TAX_FUNDING_OPEN         :{SILVER}Відкрити книгу історій{ORANGE}
 
 ##### TOWNBOX #####
 STR_TOWNBOX_CONTRIBUTOR         :Найбільше населення {SILVER}{NUM}{BLACK}{} * {SILVER}{COMPANY}{BLACK}

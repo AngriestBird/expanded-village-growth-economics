@@ -1,6 +1,6 @@
 Expanded Village Growth + Economics Changelog
 
-Version 1.3.0 (unreleased)
+Version 1.3.0 (2026-12-20)
 - added: taxes can now fund town growth. A company's monthly tax is split
   between its actively served towns and each share reduces that town's
   growth rate by up to half (new "Taxes: Growth days per 1000 tax per town"
@@ -57,6 +57,16 @@ Version 1.3.0 (unreleased)
   units, defaults and in-game toggling. Tax rates and balance are unchanged
 - fixed: category population settings are now locked after game start,
   matching when the script reads them
+- fixed: zero-day growth now counts in the eight-month average and the
+  fastest-growing town statistic, including after a save and reload
+- fixed: a company taking over a recently vacated slot no longer inherits
+  the previous company's growth points, towns or tax history
+- fixed: unknown settings no longer enable tax or distort the bill. The
+  funding page no longer reports negative days at the one-day minimum
+- fixed: currency values could shift later fields in the tax history and
+  funding rows, causing incorrect totals or growth days
+- changed: translated the tax pages and goals in all 11 other languages.
+  Tax history dates show the month of the charge
 
 Version 1.2.0 (2026-07-24)
 - added: Docks are now properly taxed like every other asset

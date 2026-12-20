@@ -53,19 +53,19 @@ STR_SB_WELCOME_LIMIT_GROWTH         :{SILVER}{CARGO_LIST}{BLACK} from that town 
 STR_SB_WELCOME_LIMIT_GROWTH_DELAY   :The growth stops after {SILVER}{NUM} months{BLACK} of not fulfilling this requirement.
 STR_SB_WELCOME_STATISTICS           :Company providing the majority of cargo to a town becomes its {ORANGE}Contributor{BLACK}. Every new population above largest population of that town is counted towards {ORANGE}growth points{BLACK} of that company. See the growth points and statistics in the {ORANGE}Goal list{BLACK}.
 STR_SB_WELCOME_ETERNAL_LOVE         :{SILVER}Eternal Love{BLACK} changes {ORANGE}local authority rating{BLACK} of each town once per month to at least {SILVER}{STRING}{BLACK}.
-STR_SB_WELCOME_TAX                  :{SILVER}Infrastructure tax{BLACK}: charged by your total {ORANGE}rail, road, canal, dock, and airport{BLACK} holdings, plus one bonus per contributed town above {SILVER}500{BLACK}. Good local ratings reduce the tax, and growth can trigger rebates. Open {ORANGE}Tax history{BLACK} in the Story Book for a breakdown. When tax-funded growth is switched on, the tax you pay also speeds up growth in the towns you serve. Open {ORANGE}Tax funding by town{BLACK} to see how each month's tax was split.
+STR_SB_WELCOME_TAX                  :{SILVER}Infrastructure tax{BLACK} covers {ORANGE}rail, roads, canals, docks and airports{BLACK}. Towns above {SILVER}500{BLACK} can add a surcharge. Good ratings and growth points can reduce your bill. See {ORANGE}Tax history{BLACK} for charges and {ORANGE}Tax funding by town{BLACK} for growth funded by your payments.
 STR_SB_TAX_HISTORY_TITLE            :Tax history
 STR_SB_TAX_HISTORY_EMPTY            :No infrastructure tax has been charged yet.
-STR_SB_TAX_HISTORY_SUMMARY          :Most recent {NUM} months. Each # marks the month's total tax, scaled to this page's highest month.
-STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}: network {STRING}, stations {STRING}, rebate {STRING}, total {STRING}
+STR_SB_TAX_HISTORY_SUMMARY          :Months shown: {NUM}. Dates show when tax was charged. Each # marks the total relative to the highest bill on this page.
+STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}: network {CURRENCY_LONG}, stations {CURRENCY_LONG}, rebate {CURRENCY_LONG}, total {CURRENCY_LONG}
 STR_SB_TAX_HISTORY_LINE             :{NUM}/{NUM}: {RAW_STRING}
 STR_SB_TAX_HISTORY_OLDER            :Older
 STR_SB_TAX_HISTORY_NEWER            :Newer
 STR_SB_TAX_FUNDING_TITLE            :Tax funding by town
 STR_SB_TAX_FUNDING_EMPTY            :No town growth has been funded by taxes yet.
-STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}: {STRING} tax, split between {NUM} towns
-STR_SB_TAX_FUNDING_TOWN             :  {TOWN}: {NUM}% ({STRING}, {NUM} growth days)
-STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}: {NUM}% ({STRING}, {NUM} growth days bought, {NUM} applied)
+STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}: {CURRENCY_LONG} tax, split between {NUM} towns
+STR_SB_TAX_FUNDING_TOWN             :  {TOWN}: {NUM}% ({CURRENCY_LONG}, {NUM} growth days)
+STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}: {NUM}% ({CURRENCY_LONG}, {NUM} growth days bought, {NUM} applied)
 STR_SB_TAX_FUNDING_PREVIOUS_TOWNS   :Previous towns
 STR_SB_TAX_FUNDING_MORE_TOWNS       :More towns
 STR_SB_WELCOME_END                  :Have fun!

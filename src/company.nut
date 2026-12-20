@@ -238,8 +238,8 @@ function Company::UpdateTaxStatistic(statistic, text, progress)
 
 function Company::RemoveGUIGoals()
 {
-    // global goal
-    GSGoal.Remove(this.global_goal);
+    if (this.global_goal != null && GSGoal.IsValidGoal(this.global_goal))
+        GSGoal.Remove(this.global_goal);
 }
 
 function Company::AddPoints(points)

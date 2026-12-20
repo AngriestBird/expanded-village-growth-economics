@@ -594,7 +594,9 @@ for (local i = 1; i <= 6; i++) {
 }
 
 
+::test_strings <- vargv;
 dofile("tests/runtime_tests.nut", true);
+dofile("tests/tax_lifecycle.nut", true);
 
 print("\n" + tests_run + " checks, " + tests_failed + " failed\n");
 if (tests_failed == 0)

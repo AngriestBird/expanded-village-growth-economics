@@ -34,6 +34,22 @@ STR_SB_CARGOCAT_CARGOT   :Typy towarów
 STR_SB_WARNING_TITLE     :UWAGA
 STR_SB_WARNING_1         :Liczba miast na mapie jest zbyt duża, skrypt nie będzie mógł zapisywać zmian. Obecna liczba miast to {SILVER}{NUM}{BLACK}, a maksymalna dozwolona liczba to {SILVER}{NUM}{BLACK}. {RED}Skrypt zostaje wyłączony.{BLACK}
 
+STR_SB_WELCOME_TAX                  :{SILVER}Podatek od infrastruktury{BLACK} obejmuje {ORANGE}koleje, drogi, kanały, doki i lotniska{BLACK}. Miasta z ponad {SILVER}500{BLACK} mieszkańców mogą doliczyć dopłatę. Dobre oceny i punkty rozwoju mogą obniżyć rachunek. Zobacz {ORANGE}Historię podatków{BLACK} dla opłat i {ORANGE}Finansowanie z podatków według miast{BLACK} dla rozwoju finansowanego z twoich płatności.
+STR_SB_TAX_HISTORY_TITLE            :Historia podatków
+STR_SB_TAX_HISTORY_EMPTY            :Nie naliczono jeszcze żadnego podatku od infrastruktury.
+STR_SB_TAX_HISTORY_SUMMARY          :Wyświetlone miesiące: {NUM}. Daty pokazują, kiedy naliczono podatek. Każdy # oznacza sumę względem najwyższego rachunku na tej stronie.
+STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}: sieć {CURRENCY_LONG}, stacje {CURRENCY_LONG}, rabat {CURRENCY_LONG}, razem {CURRENCY_LONG}
+STR_SB_TAX_HISTORY_LINE             :{NUM}/{NUM}: {RAW_STRING}
+STR_SB_TAX_HISTORY_OLDER            :Starsze
+STR_SB_TAX_HISTORY_NEWER            :Nowsze
+STR_SB_TAX_FUNDING_TITLE            :Finansowanie z podatków według miast
+STR_SB_TAX_FUNDING_EMPTY            :Żaden rozwój miasta nie został jeszcze sfinansowany z podatków.
+STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}: podatek {CURRENCY_LONG}, liczba miast: {NUM}
+STR_SB_TAX_FUNDING_TOWN             :  {TOWN}: {NUM}% ({CURRENCY_LONG}, {NUM} dni rozwoju)
+STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}: {NUM}% ({CURRENCY_LONG}, {NUM} kupionych dni rozwoju, {NUM} wykorzystanych)
+STR_SB_TAX_FUNDING_PREVIOUS_TOWNS   :Poprzednie miasta
+STR_SB_TAX_FUNDING_MORE_TOWNS       :Więcej miast
+
 ##### GOAL #####
 STR_STATISTICS_GROWTH_POINTS    :{BLACK}Punkty rozwoju {STRING}{COMPANY}{ORANGE}
 STR_STATISTICS_BIGGEST_TOWN     :{BLACK}Największe miasto: {SILVER}{TOWN}{ORANGE}
@@ -41,6 +57,17 @@ STR_STATISTICS_GROWTH_TOWN      :{BLACK}Najszybciej rozwijające się miasto w d
 STR_STATISTICS_AVERAGE_CATEGORY :{BLACK}Średnia kategoria miasta{ORANGE}
 STR_STATISTICS_NUM_TOWNS        :{BLACK}Liczba obsługiwanych miast{ORANGE}
 STR_STATISTICS_NOT_GROWING      :{BLACK}Liczba nierosnących miast{ORANGE}
+STR_STATISTICS_TAX_PAID                 :{BLACK}Łącznie zapłacone podatki od infrastruktury{ORANGE}
+STR_STATISTICS_TAX_LAST_MONTH           :{BLACK}Łączny podatek od infrastruktury w zeszłym miesiącu{ORANGE}
+STR_STATISTICS_TAX_REBATE               :{BLACK}Rabat na podatek od infrastruktury w zeszłym miesiącu{ORANGE}
+STR_STATISTICS_TAX_RAIL_ROAD_PAID       :{BLACK}Zapłacone podatki od sieci (koleje, drogi, kanały){ORANGE}
+STR_STATISTICS_TAX_DOCK_PAID            :{BLACK}Zapłacone podatki od stacji (doki, lotniska){ORANGE}
+STR_STATISTICS_TAX_RAIL_ROAD_LAST_MONTH :{BLACK}Podatek od sieci w zeszłym miesiącu{ORANGE}
+STR_STATISTICS_TAX_DOCK_LAST_MONTH      :{BLACK}Podatek od stacji w zeszłym miesiącu{ORANGE}
+STR_STATISTICS_TAX_HISTORY              :{BLACK}Historia podatków{ORANGE}
+STR_STATISTICS_TAX_HISTORY_OPEN         :{SILVER}Otwórz księgę opowieści{ORANGE}
+STR_STATISTICS_TAX_FUNDING              :{BLACK}Finansowanie z podatków według miast{ORANGE}
+STR_STATISTICS_TAX_FUNDING_OPEN         :{SILVER}Otwórz księgę opowieści{ORANGE}
 
 ##### TOWNBOX #####
 STR_TOWNBOX_CONTRIBUTOR         :Najwyższa populacja {SILVER}{NUM}{BLACK}{} * {SILVER}{COMPANY}{BLACK}

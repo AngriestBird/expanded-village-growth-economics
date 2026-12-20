@@ -231,10 +231,13 @@ function MainClass::HandleEvents()
             break;
 
         case GSEvent.ET_COMPANY_NEW:
-        case GSEvent.ET_COMPANY_BANKRUPT:
-        case GSEvent.ET_COMPANY_MERGER:
-            Log.Info("A company was created/bankrupt/merged => update company list", Log.LVL_INFO);
             this.UpdateCompanyList();
+            break;
+        case GSEvent.ET_COMPANY_BANKRUPT:
+            this.UpdateCompanyList(GSEventCompanyBankrupt.Convert(event).GetCompanyID());
+            break;
+        case GSEvent.ET_COMPANY_MERGER:
+            this.UpdateCompanyList(GSEventCompanyMerger.Convert(event).GetOldCompanyID());
             break;
 
         case GSEvent.ET_STORYPAGE_BUTTON_CLICK:
@@ -323,13 +326,15 @@ function MainClass::Load(version, saved_data)
  */
 function MainClass::ClearContributor(company_id)
 {
-    foreach (town in this.towns) {
+    // On load, companies are reconciled before any GoalTown exists.
+    local towns = this.load_saved_data && !this.gs_init_done ? ::TownDataTable : this.towns;
+    foreach (town in towns) {
         if (town.contributor == company_id)
             town.contributor = -1;
     }
 }
 
-function MainClass::UpdateCompanyList()
+function MainClass::UpdateCompanyList(removed_id = null)
 {
     for(local c = GSCompany.COMPANY_FIRST; c <= GSCompany.COMPANY_LAST; c++)
     {
@@ -345,19 +350,15 @@ function MainClass::UpdateCompanyList()
             }
         }
 
-        if(GSCompany.ResolveCompanyID(c) == GSCompany.COMPANY_INVALID)
-        {
-            if(existing != null) {
-                existing.RemoveGUIGoals();
-                this.companies.remove(existing_idx);
-                this.ClearContributor(c);
-            }
-
-            continue;
+        // The slot may already be occupied again when a removal event arrives.
+        local valid = GSCompany.ResolveCompanyID(c) != GSCompany.COMPANY_INVALID;
+        if (existing != null && (!valid || c == removed_id)) {
+            existing.RemoveGUIGoals();
+            this.companies.remove(existing_idx);
+            this.ClearContributor(c);
+            existing = null;
         }
-
-        // If the company can be resolved and exists => do anything
-        if(existing != null) continue;
+        if (!valid || existing != null) continue;
 
         // Initialize new company
         local company = Company(c, false);
@@ -574,8 +575,8 @@ function MainClass::ManageTowns()
             // Split each company's net tax between its growth-managed towns;
             // each share buys growth days for that town this month, and the
             // breakdown is recorded for the tax funding story page
-            local growth_boost = GetTaxRateSetting("tax_growth_boost");
-            local split_mode = GetTaxRateSetting("tax_split_mode");
+            local growth_boost = GetTaxSetting("tax_growth_boost");
+            local split_mode = GetTaxSetting("tax_split_mode");
             foreach (company in this.companies) {
                 // SplitTaxFunding would return nothing; skip the per-town GS calls too
                 if (company.tax_last_month <= 0 || growth_boost <= 0)

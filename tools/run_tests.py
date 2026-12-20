@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
 """Syntax-check every .nut file and run the Squirrel unit tests in tests/.
 
-Needs a standalone Squirrel interpreter. Set SQ to point at one, otherwise `sq`
-from PATH is used. tools/install_squirrel.sh builds the pinned CI version. Note
+Needs a standalone Squirrel interpreter. Pass --sq, set SQ or use an interpreter
+from PATH. tools/install_squirrel.sh builds the pinned CI version. Note
 that `sq` exits 0 even when a script raises, so test success is decided by the
 sentinel the test script prints on its way out. Compilation failures do exit
 non-zero.
 """
 
+import argparse
 import os
 import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+from check_lang import TAX_PREFIXES, parse_strings, tax_parameters
 
 SENTINEL = "ALL TESTS PASSED"
 
@@ -59,8 +62,12 @@ def compile_check(sq, repo):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sq", type=Path, help="path to the standalone Squirrel interpreter")
+    parser.add_argument("--brief", action="store_true", help="omit individual passing checks")
+    args = parser.parse_args()
     repo = Path(__file__).resolve().parent.parent
-    sq = find_interpreter()
+    sq = args.sq.resolve() if args.sq else find_interpreter()
     if not sq:
         print(
             "No Squirrel interpreter found (looked for: "
@@ -69,13 +76,22 @@ def main():
         )
         return 1
 
+    if not shutil.which(str(sq)):
+        parser.error(f"Squirrel interpreter is not executable: {sq}")
+
     if not compile_check(sq, repo):
         return 1
 
+    # Pass string IDs and tax argument counts without writing a generated script.
+    strings = parse_strings(repo / "lang" / "english.txt")
+    ids = [f"{key}:{len(tax_parameters(text))}" if key.startswith(TAX_PREFIXES) else key
+           for key, text in strings.items()]
     result = subprocess.run(
-        [sq, "tests/run_tests.nut"], cwd=repo, capture_output=True, text=True
+        [sq, "tests/run_tests.nut", *ids], cwd=repo, capture_output=True, text=True
     )
-    sys.stdout.write(result.stdout)
+    for line in result.stdout.splitlines(keepends=True):
+        if not args.brief or not line.startswith("  ok   "):
+            sys.stdout.write(line)
     sys.stderr.write(result.stderr)
 
     if result.returncode != 0 or SENTINEL not in result.stdout:

@@ -47,15 +47,15 @@ STR_SB_WELCOME_TAX                  :{SILVER}O imposto sobre as infraestruturas{
 STR_SB_TAX_HISTORY_TITLE            :Historial de impostos
 STR_SB_TAX_HISTORY_EMPTY            :Aínda non se cobrou ningún imposto sobre as infraestruturas.
 STR_SB_TAX_HISTORY_SUMMARY          :Meses amosados: {NUM}. As datas indican cando se cobrou o imposto. Cada # marca o total en relación coa factura máis alta desta páxina.
-STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}: rede {STRING}, estacións {STRING}, bonificación {STRING}, total {STRING}
+STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}: rede {CURRENCY_LONG}, estacións {CURRENCY_LONG}, bonificación {CURRENCY_LONG}, total {CURRENCY_LONG}
 STR_SB_TAX_HISTORY_LINE             :{NUM}/{NUM}: {RAW_STRING}
 STR_SB_TAX_HISTORY_OLDER            :Máis antigo
 STR_SB_TAX_HISTORY_NEWER            :Máis recente
 STR_SB_TAX_FUNDING_TITLE            :Financiamento de impostos por vila
 STR_SB_TAX_FUNDING_EMPTY            :Aínda non se financiou ningún crecemento de vila cos impostos.
-STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}: {STRING} de impostos, repartidos entre {NUM} vilas
-STR_SB_TAX_FUNDING_TOWN             :  {TOWN}: {NUM}% ({STRING}, {NUM} días de crecemento)
-STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}: {NUM}% ({STRING}, {NUM} días de crecemento comprados, {NUM} aplicados)
+STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}: {CURRENCY_LONG} de impostos, repartidos entre {NUM} vilas
+STR_SB_TAX_FUNDING_TOWN             :  {TOWN}: {NUM}% ({CURRENCY_LONG}, {NUM} días de crecemento)
+STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}: {NUM}% ({CURRENCY_LONG}, {NUM} días de crecemento comprados, {NUM} aplicados)
 STR_SB_TAX_FUNDING_PREVIOUS_TOWNS   :Vilas anteriores
 STR_SB_TAX_FUNDING_MORE_TOWNS       :Máis vilas
 STR_SB_WELCOME_END                  :Divertídevos!

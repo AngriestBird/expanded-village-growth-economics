@@ -57,15 +57,15 @@ STR_SB_WELCOME_TAX                  :{SILVER}Infrastructure tax{BLACK} covers {O
 STR_SB_TAX_HISTORY_TITLE            :Tax history
 STR_SB_TAX_HISTORY_EMPTY            :No infrastructure tax has been charged yet.
 STR_SB_TAX_HISTORY_SUMMARY          :Months shown: {NUM}. Dates show when tax was charged. Each # marks the total relative to the highest bill on this page.
-STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}: network {STRING}, stations {STRING}, rebate {STRING}, total {STRING}
+STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}: network {CURRENCY_LONG}, stations {CURRENCY_LONG}, rebate {CURRENCY_LONG}, total {CURRENCY_LONG}
 STR_SB_TAX_HISTORY_LINE             :{NUM}/{NUM}: {RAW_STRING}
 STR_SB_TAX_HISTORY_OLDER            :Older
 STR_SB_TAX_HISTORY_NEWER            :Newer
 STR_SB_TAX_FUNDING_TITLE            :Tax funding by town
 STR_SB_TAX_FUNDING_EMPTY            :No town growth has been funded by taxes yet.
-STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}: {STRING} tax, split between {NUM} towns
-STR_SB_TAX_FUNDING_TOWN             :  {TOWN}: {NUM}% ({STRING}, {NUM} growth days)
-STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}: {NUM}% ({STRING}, {NUM} growth days bought, {NUM} applied)
+STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}: {CURRENCY_LONG} tax, split between {NUM} towns
+STR_SB_TAX_FUNDING_TOWN             :  {TOWN}: {NUM}% ({CURRENCY_LONG}, {NUM} growth days)
+STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}: {NUM}% ({CURRENCY_LONG}, {NUM} growth days bought, {NUM} applied)
 STR_SB_TAX_FUNDING_PREVIOUS_TOWNS   :Previous towns
 STR_SB_TAX_FUNDING_MORE_TOWNS       :More towns
 STR_SB_WELCOME_END                  :Have fun!

@@ -57,15 +57,15 @@ STR_SB_WELCOME_TAX                  :{SILVER}Податок на інфраст�
 STR_SB_TAX_HISTORY_TITLE            :Історія податків
 STR_SB_TAX_HISTORY_EMPTY            :Податок на інфраструктуру ще не стягувався.
 STR_SB_TAX_HISTORY_SUMMARY          :Показано місяців: {NUM}. Дати показують, коли стягнуто податок. Кожен # позначає підсумок відносно найбільшого рахунку на цій сторінці.
-STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}: мережа {STRING}, станції {STRING}, повернення {STRING}, разом {STRING}
+STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}: мережа {CURRENCY_LONG}, станції {CURRENCY_LONG}, повернення {CURRENCY_LONG}, разом {CURRENCY_LONG}
 STR_SB_TAX_HISTORY_LINE             :{NUM}/{NUM}: {RAW_STRING}
 STR_SB_TAX_HISTORY_OLDER            :Старіші
 STR_SB_TAX_HISTORY_NEWER            :Новіші
 STR_SB_TAX_FUNDING_TITLE            :Фінансування податками за містами
 STR_SB_TAX_FUNDING_EMPTY            :Жодне зростання міста ще не фінансувалося податками.
-STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}: {STRING} податку, розподілено між {NUM} містами
-STR_SB_TAX_FUNDING_TOWN             :  {TOWN}: {NUM}% ({STRING}, {NUM} днів зростання)
-STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}: {NUM}% ({STRING}, {NUM} куплених днів зростання, {NUM} застосовано)
+STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}: податок {CURRENCY_LONG}, міст: {NUM}
+STR_SB_TAX_FUNDING_TOWN             :  {TOWN}: {NUM}% ({CURRENCY_LONG}, {NUM} дн. зростання)
+STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}: {NUM}% ({CURRENCY_LONG}, придбано днів зростання: {NUM}, застосовано: {NUM})
 STR_SB_TAX_FUNDING_PREVIOUS_TOWNS   :Попередні міста
 STR_SB_TAX_FUNDING_MORE_TOWNS       :Більше міст
 STR_SB_WELCOME_END                  :Веселої гри!

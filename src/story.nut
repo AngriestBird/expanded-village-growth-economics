@@ -133,10 +133,7 @@ function StoryEditor::UpdateTaxHistoryPage(company)
 
         GSStoryPage.NewElement(company.sp_tax_history, GSStoryPage.SPET_TEXT, 0,
                                GSText(GSText.STR_SB_TAX_HISTORY_ROW, entry.year, entry.month,
-                                      GSText(GSText.STR_CURRENCY, entry.rail_road),
-                                      GSText(GSText.STR_CURRENCY, entry.docks),
-                                      GSText(GSText.STR_CURRENCY, entry.rebate),
-                                      GSText(GSText.STR_CURRENCY, entry.total)));
+                                      entry.rail_road, entry.docks, entry.rebate, entry.total));
         GSStoryPage.NewElement(company.sp_tax_history, GSStoryPage.SPET_TEXT, 0,
                                GSText(GSText.STR_SB_TAX_HISTORY_LINE, entry.year, entry.month, line));
     }
@@ -212,8 +209,7 @@ function StoryEditor::UpdateTaxFundingPage(company)
         line += j == position ? "#" : ".";
 
     GSStoryPage.NewElement(company.sp_tax_funding, GSStoryPage.SPET_TEXT, 0,
-                           GSText(GSText.STR_SB_TAX_FUNDING_MONTH, entry.year, entry.month,
-                                  GSText(GSText.STR_CURRENCY, entry.total), count));
+                           GSText(GSText.STR_SB_TAX_FUNDING_MONTH, entry.year, entry.month, entry.total, count));
     GSStoryPage.NewElement(company.sp_tax_funding, GSStoryPage.SPET_TEXT, 0,
                            GSText(GSText.STR_SB_TAX_HISTORY_LINE, entry.year, entry.month, line));
     local has_applied = funding.rawin("applied");
@@ -224,9 +220,8 @@ function StoryEditor::UpdateTaxFundingPage(company)
         // Months recorded before the applied days were tracked keep the shorter line
         local text = has_applied
             ? GSText(GSText.STR_SB_TAX_FUNDING_TOWN_APPLIED, funding.towns[i], percent,
-                     GSText(GSText.STR_CURRENCY, portion), funding.days[i], funding.applied[i])
-            : GSText(GSText.STR_SB_TAX_FUNDING_TOWN, funding.towns[i], percent,
-                     GSText(GSText.STR_CURRENCY, portion), funding.days[i]);
+                     portion, funding.days[i], funding.applied[i])
+            : GSText(GSText.STR_SB_TAX_FUNDING_TOWN, funding.towns[i], percent, portion, funding.days[i]);
         GSStoryPage.NewElement(company.sp_tax_funding, GSStoryPage.SPET_TEXT, 0, text);
     }
 

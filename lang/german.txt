@@ -43,19 +43,19 @@ STR_SB_WELCOME_LIMIT_GROWTH         :{SILVER}{CARGO_LIST}{BLACK} einer Stadt kan
 STR_SB_WELCOME_LIMIT_GROWTH_DELAY   :Das Wachstum stoppt, wennn diese Bedingung {SILVER}{NUM} Monate{BLACK} lang nicht erfüllt wurde.
 STR_SB_WELCOME_STATISTICS           :Das Unternehmen, welches die Mehrheit der Fracht zu einer Stadt befördert, wird ihr {ORANGE}Versorger{BLACK}. Jede neue Einwohnerzahl, welche die bisher größte Einwohnerzahl übertrifft, wird den {ORANGE}Wachstumspunkten{BLACK} des Unternehmens zugerechnet. Die Wachstumspunkte und Statistiken hierzu lassen sich bei den {ORANGE}Spielzielen (gelbe Fahne){BLACK} finden.
 STR_SB_WELCOME_ETERNAL_LOVE         :Der Parameter {SILVER}Eternal Love{BLACK} ändert die {ORANGE}Bewertung der Stadtverwaltung{BLACK} für jede Stadt einmal pro Monat mindestens auf {SILVER}{STRING}{BLACK}.
-STR_SB_WELCOME_TAX                  :{SILVER}Infrastruktursteuer{BLACK} umfasst {ORANGE}Schienen, Straßen, Kanäle, Docks und Flughäfen{BLACK}. Städte über {SILVER}500{BLACK} können einen Zuschlag erheben. Gute Bewertungen und Wachstumspunkte können Ihre Rechnung senken. Siehe {ORANGE}Steuerverlauf{BLACK} für Steuerlasten und {ORANGE}Steuerfinanzierung nach Städten{BLACK} für durch Ihre Zahlungen finanziertes Wachstum.
+STR_SB_WELCOME_TAX                  :{SILVER}Infrastruktursteuer{BLACK} umfasst {ORANGE}Schienen, Straßen, Kanäle, Docks und Flughäfen{BLACK}. Städte mit mehr als {SILVER}500{BLACK} Einwohnern können einen Zuschlag erheben. Gute Bewertungen und Wachstumspunkte können Ihre Rechnung senken. Siehe {ORANGE}Steuerverlauf{BLACK} für Steuerlasten und {ORANGE}Steuerfinanzierung nach Städten{BLACK} für durch Ihre Zahlungen finanziertes Wachstum.
 STR_SB_TAX_HISTORY_TITLE            :Steuerverlauf
 STR_SB_TAX_HISTORY_EMPTY            :Es wurde noch keine Infrastruktursteuer erhoben.
 STR_SB_TAX_HISTORY_SUMMARY          :Angezeigte Monate: {NUM}. Die Daten zeigen, wann die Steuer erhoben wurde. Jedes # markiert die Gesamtsumme im Verhältnis zur höchsten Rechnung auf dieser Seite.
-STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}: Netz {STRING}, Stationen {STRING}, Rabatt {STRING}, gesamt {STRING}
+STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}: Netz {CURRENCY_LONG}, Stationen {CURRENCY_LONG}, Rabatt {CURRENCY_LONG}, gesamt {CURRENCY_LONG}
 STR_SB_TAX_HISTORY_LINE             :{NUM}/{NUM}: {RAW_STRING}
 STR_SB_TAX_HISTORY_OLDER            :Älter
 STR_SB_TAX_HISTORY_NEWER            :Neuer
 STR_SB_TAX_FUNDING_TITLE            :Steuerfinanzierung nach Städten
 STR_SB_TAX_FUNDING_EMPTY            :Es wurde noch kein Stadtwachstum durch Steuern finanziert.
-STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}: {STRING} Steuer, aufgeteilt auf {NUM} Städte
-STR_SB_TAX_FUNDING_TOWN             :  {TOWN}: {NUM}% ({STRING}, {NUM} Wachstumstage)
-STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}: {NUM}% ({STRING}, {NUM} Wachstumstage gekauft, {NUM} angewandt)
+STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}: {CURRENCY_LONG} Steuer, aufgeteilt auf {NUM} Städte
+STR_SB_TAX_FUNDING_TOWN             :  {TOWN}: {NUM}% ({CURRENCY_LONG}, {NUM} Wachstumstage)
+STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}: {NUM}% ({CURRENCY_LONG}, {NUM} Wachstumstage gekauft, {NUM} angewandt)
 STR_SB_TAX_FUNDING_PREVIOUS_TOWNS   :Vorherige Städte
 STR_SB_TAX_FUNDING_MORE_TOWNS       :Weitere Städte
 STR_SB_WELCOME_END                  :Viel Spaß!

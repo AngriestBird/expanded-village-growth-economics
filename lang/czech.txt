@@ -50,15 +50,15 @@ STR_SB_WELCOME_TAX                  :{SILVER}Daň z infrastruktury{BLACK} se vzt
 STR_SB_TAX_HISTORY_TITLE            :Historie daní
 STR_SB_TAX_HISTORY_EMPTY            :Zatím nebyla účtována žádná daň z infrastruktury.
 STR_SB_TAX_HISTORY_SUMMARY          :Zobrazené měsíce: {NUM}. Data ukazují, kdy byla daň účtována. Každý # označuje celkovou částku vzhledem k nejvyššímu účtu na této stránce.
-STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}: síť {STRING}, stanice {STRING}, sleva {STRING}, celkem {STRING}
+STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}: síť {CURRENCY_LONG}, stanice {CURRENCY_LONG}, sleva {CURRENCY_LONG}, celkem {CURRENCY_LONG}
 STR_SB_TAX_HISTORY_LINE             :{NUM}/{NUM}: {RAW_STRING}
 STR_SB_TAX_HISTORY_OLDER            :Starší
 STR_SB_TAX_HISTORY_NEWER            :Novější
 STR_SB_TAX_FUNDING_TITLE            :Financování z daní podle měst
 STR_SB_TAX_FUNDING_EMPTY            :Žádný růst měst zatím nebyl financován z daní.
-STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}: {STRING} na daních, rozděleno na {NUM} měst
-STR_SB_TAX_FUNDING_TOWN             :  {TOWN}: {NUM}% ({STRING}, {NUM} růstových dní)
-STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}: {NUM}% ({STRING}, {NUM} růstových dní zakoupeno, {NUM} uplatněno)
+STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}: {CURRENCY_LONG} na daních, rozděleno na {NUM} měst
+STR_SB_TAX_FUNDING_TOWN             :  {TOWN}: {NUM}% ({CURRENCY_LONG}, {NUM} růstových dní)
+STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}: {NUM}% ({CURRENCY_LONG}, {NUM} růstových dní zakoupeno, {NUM} uplatněno)
 STR_SB_TAX_FUNDING_PREVIOUS_TOWNS   :Předchozí města
 STR_SB_TAX_FUNDING_MORE_TOWNS       :Další města
 STR_SB_WELCOME_END                  :Bavte sa!

@@ -38,15 +38,15 @@ STR_SB_WELCOME_TAX                  :{SILVER}Podatek od infrastruktury{BLACK} ob
 STR_SB_TAX_HISTORY_TITLE            :Historia podatków
 STR_SB_TAX_HISTORY_EMPTY            :Nie naliczono jeszcze żadnego podatku od infrastruktury.
 STR_SB_TAX_HISTORY_SUMMARY          :Wyświetlone miesiące: {NUM}. Daty pokazują, kiedy naliczono podatek. Każdy # oznacza sumę względem najwyższego rachunku na tej stronie.
-STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}: sieć {STRING}, stacje {STRING}, rabat {STRING}, razem {STRING}
+STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}: sieć {CURRENCY_LONG}, stacje {CURRENCY_LONG}, rabat {CURRENCY_LONG}, razem {CURRENCY_LONG}
 STR_SB_TAX_HISTORY_LINE             :{NUM}/{NUM}: {RAW_STRING}
 STR_SB_TAX_HISTORY_OLDER            :Starsze
 STR_SB_TAX_HISTORY_NEWER            :Nowsze
 STR_SB_TAX_FUNDING_TITLE            :Finansowanie z podatków według miast
 STR_SB_TAX_FUNDING_EMPTY            :Żaden rozwój miasta nie został jeszcze sfinansowany z podatków.
-STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}: {STRING} podatku, podzielony na {NUM} miast
-STR_SB_TAX_FUNDING_TOWN             :  {TOWN}: {NUM}% ({STRING}, {NUM} dni rozwoju)
-STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}: {NUM}% ({STRING}, {NUM} kupionych dni rozwoju, {NUM} wykorzystanych)
+STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}: podatek {CURRENCY_LONG}, liczba miast: {NUM}
+STR_SB_TAX_FUNDING_TOWN             :  {TOWN}: {NUM}% ({CURRENCY_LONG}, {NUM} dni rozwoju)
+STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}: {NUM}% ({CURRENCY_LONG}, {NUM} kupionych dni rozwoju, {NUM} wykorzystanych)
 STR_SB_TAX_FUNDING_PREVIOUS_TOWNS   :Poprzednie miasta
 STR_SB_TAX_FUNDING_MORE_TOWNS       :Więcej miast
 

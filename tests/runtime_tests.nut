@@ -632,10 +632,19 @@ company.RecordTaxHistory(2040, 1, 2000, 0, 0);
 company.RecordTaxFunding(2040, 1, [{ town_id = 1, portion = 2000, days = 20, applied = 9 }]);
 editor.UpdateTaxFundingPage(company);
 CheckEqual("rows with applied days use the longer line", PageTexts(10, GSText.STR_SB_TAX_FUNDING_TOWN_APPLIED).len(), 1);
+CheckEqual("funding header takes a currency amount", PageTexts(10, GSText.STR_SB_TAX_FUNDING_MONTH)[0].values[2], 2000);
+CheckEqual("funding row takes a currency amount", PageTexts(10, GSText.STR_SB_TAX_FUNDING_TOWN_APPLIED)[0].values[2], 2000);
 CheckEqual("longer line shows the days bought", PageTexts(10, GSText.STR_SB_TAX_FUNDING_TOWN_APPLIED)[0].values[3], 20);
 CheckEqual("longer line shows the days applied", PageTexts(10, GSText.STR_SB_TAX_FUNDING_TOWN_APPLIED)[0].values[4], 9);
 CheckEqual("older rows keep the shorter line", PageTexts(10, GSText.STR_SB_TAX_FUNDING_TOWN).len(), 0);
 company.sp_tax_history = 11;
+company.RecordTaxHistory(2040, 2, 1200, 300, 100);
+editor.UpdateTaxHistoryPage(company);
+local bill_rows = PageTexts(11, GSText.STR_SB_TAX_HISTORY_ROW);
+CheckEqual("both history rows are present", bill_rows.len(), 2);
+local february = bill_rows[0].values[1] == 2 ? bill_rows[0] : bill_rows[1];
+CheckTable("history row passes year, month and four currency amounts in order",
+           [february.values], [[2040, 2, 1200, 300, 100, 1500]]);
 for (local i = 0; i < 24; ++i)
     company.RecordTaxHistory(2041, i, 1000, 0, 0);
 editor.UpdateTaxHistoryPage(company);

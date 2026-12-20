@@ -46,15 +46,15 @@ STR_SB_WELCOME_TAX                  :{SILVER}Налог на инфрастру�
 STR_SB_TAX_HISTORY_TITLE            :История налогов
 STR_SB_TAX_HISTORY_EMPTY            :Налог на инфраструктуру ещё не взимался.
 STR_SB_TAX_HISTORY_SUMMARY          :Показано месяцев: {NUM}. Даты показывают, когда был начислен налог. Каждый # отмечает итог относительно наибольшего счёта на этой странице.
-STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}: сеть {STRING}, станции {STRING}, возврат {STRING}, итого {STRING}
+STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}: сеть {CURRENCY_LONG}, станции {CURRENCY_LONG}, возврат {CURRENCY_LONG}, итого {CURRENCY_LONG}
 STR_SB_TAX_HISTORY_LINE             :{NUM}/{NUM}: {RAW_STRING}
 STR_SB_TAX_HISTORY_OLDER            :Старые
 STR_SB_TAX_HISTORY_NEWER            :Новые
 STR_SB_TAX_FUNDING_TITLE            :Финансирование из налогов по городам
 STR_SB_TAX_FUNDING_EMPTY            :Рост городов ещё не финансировался за счёт налогов.
-STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}: {STRING} налога, разделено между {NUM} городами
-STR_SB_TAX_FUNDING_TOWN             :  {TOWN}: {NUM}% ({STRING}, {NUM} дней роста)
-STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}: {NUM}% ({STRING}, {NUM} куплено дней роста, {NUM} применено)
+STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}: налог {CURRENCY_LONG}, городов: {NUM}
+STR_SB_TAX_FUNDING_TOWN             :  {TOWN}: {NUM}% ({CURRENCY_LONG}, {NUM} дн. роста)
+STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}: {NUM}% ({CURRENCY_LONG}, куплено дней роста: {NUM}, применено: {NUM})
 STR_SB_TAX_FUNDING_PREVIOUS_TOWNS   :Предыдущие города
 STR_SB_TAX_FUNDING_MORE_TOWNS       :Больше городов
 STR_SB_WELCOME_END                  :Развлекайся!

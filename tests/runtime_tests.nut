@@ -702,10 +702,6 @@ for (local i = 0; i < 24; ++i)
     company.RecordTaxHistory(2041 + i / 12, 1 + i % 12, 1000, 0, 0);
 editor.UpdateTaxHistoryPage(company);
 CheckEqual("tax history still shows 12 months", PageTexts(11, GSText.STR_SB_TAX_HISTORY_ROW).len(), 12);
-editor.HandleTaxButton([company], PageButton(0, 11, company.tax_history_previous_button));
-CheckEqual("tax history older button still pages by 12", company.tax_history_offset, 12);
-editor.HandleTaxButton([company], PageButton(0, 11, company.tax_history_next_button));
-CheckEqual("tax history newer button still returns to latest", company.tax_history_offset, 0);
 local older = company.tax_history_previous_button;
 ::stub_story_commands = 0;
 editor.UpdateTaxHistoryPage(company);
@@ -718,3 +714,7 @@ GSStoryPage.RemoveElement(older);
 editor.UpdateTaxHistoryPage(company);
 Check("deleted button is recreated", GSStoryPage.IsValidStoryPageElement(company.tax_history_previous_button));
 CheckEqual("recovery leaves one history page of rows", PageTexts(11, GSText.STR_SB_TAX_HISTORY_ROW).len(), 12);
+editor.HandleTaxButton([company], PageButton(0, 11, company.tax_history_previous_button));
+CheckEqual("tax history older button still pages by 12", company.tax_history_offset, 12);
+editor.HandleTaxButton([company], PageButton(0, 11, company.tax_history_next_button));
+CheckEqual("tax history newer button still returns to latest", company.tax_history_offset, 0);

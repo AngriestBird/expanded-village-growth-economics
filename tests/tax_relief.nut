@@ -66,6 +66,8 @@ CheckEqual("count applied days once", company.tax_days, 3);
 ::CompanyDataTable[0] <- company.SavingCompanyData();
 company = Company(0, true);
 CheckEqual("load keeps applied days", company.tax_days, 3);
+Check("new save fields are integers", typeof company.founded_month == "integer" && typeof company.tax_days == "integer"
+      && typeof company.tax_history[2].percent == "integer");
 Check("render cache is transient", company.funding_layout == null);
 editor.SyncTaxPages(company);
 CheckEqual("both holiday months are marked", PageTexts(company.sp_tax_history, GSText.STR_SB_TAX_HOLIDAY).len(), 2);

@@ -11,7 +11,7 @@ class StoryEditor
         this.eternal_love = GSController.GetSetting("eternal_love");
         this.limit_min_transport = GSController.GetSetting("limit_min_transport");
         this.limiter_delay = GSController.GetSetting("limiter_delay");
-        this.tax_enable = GSController.GetSetting("tax_enable");
+        this.tax_enable = GetTaxSetting("tax_enable");
     }
 }
 
@@ -22,7 +22,7 @@ function StoryEditor::CheckParameters(companies)
     local eternal_love = GSController.GetSetting("eternal_love");
     local limit_min_transport = GSController.GetSetting("limit_min_transport");
     local limiter_delay = GSController.GetSetting("limiter_delay");
-    local tax_enable = GSController.GetSetting("tax_enable");
+    local tax_enable = GetTaxSetting("tax_enable");
 
     if (this.supply_impacting_part == supply_impacting_part
             && this.eternal_love == eternal_love

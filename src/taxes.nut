@@ -129,14 +129,11 @@ function ApplyGrowthFunding(base_rate, funding, allow_0_days_growth)
     return rate;
 }
 
-/* GSController.GetSetting hands back -1 for a setting the running config does
- * not know, which happens for a rate added after the savegame was made. A
- * negative rate would pay the company instead of charging it.
- */
-function GetTaxRateSetting(name)
+// OpenTTD supplies defaults for omitted settings but returns -1 for unknown names.
+function GetTaxSetting(name, fallback = 0)
 {
     local value = GSController.GetSetting(name);
-    return value < 0 ? 0 : value;
+    return value < 0 ? fallback : value;
 }
 
 /* Combine the per-town rating multipliers into one for the bill. Each town
@@ -187,21 +184,21 @@ function ChargeTaxes(companies, towns_by_contributor, date)
         company.tax_dock_last_month = 0;
     }
 
-    if (!GSController.GetSetting("tax_enable"))
+    if (!GetTaxSetting("tax_enable"))
         return;
 
-    local tax_rate = GetTaxRateSetting("tax_rate");
-    local dock_tax_rate = GetTaxRateSetting("tax_dock_rate");
-    local airport_tax_rate = GetTaxRateSetting("tax_airport_rate");
-    local canal_tax_rate = GetTaxRateSetting("tax_canal_rate");
+    local tax_rate = GetTaxSetting("tax_rate");
+    local dock_tax_rate = GetTaxSetting("tax_dock_rate");
+    local airport_tax_rate = GetTaxSetting("tax_airport_rate");
+    local canal_tax_rate = GetTaxSetting("tax_canal_rate");
     if (tax_rate <= 0 && dock_tax_rate <= 0 && airport_tax_rate <= 0 && canal_tax_rate <= 0)
         return;
 
     // Reuse the same difficulty knob as cargo requirements
-    local difficulty = GSController.GetSetting("goal_scale_factor") / 100.0;
-    local big_town_bonus = GSController.GetSetting("tax_big_town_bonus") / 100.0;
-    local rating_discount = GSController.GetSetting("tax_rating_discount") / 100.0;
-    local rebate_rate = GSController.GetSetting("tax_growth_rebate");
+    local difficulty = GetTaxSetting("goal_scale_factor", 100) / 100.0;
+    local big_town_bonus = GetTaxSetting("tax_big_town_bonus") / 100.0;
+    local rating_discount = GetTaxSetting("tax_rating_discount") / 100.0;
+    local rebate_rate = GetTaxSetting("tax_growth_rebate");
     local year = GSDate.GetYear(date);
     local month = GSDate.GetMonth(date);
 

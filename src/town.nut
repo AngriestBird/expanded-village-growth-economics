@@ -276,7 +276,7 @@ function GoalTown::MonthlyManageTown(settings)
 
     if (new_town_growth_rate > lowest_tgr)
         new_town_growth_rate = lowest_tgr;
-    else if (new_town_growth_rate < 1 && !allow_0_days_growth)
+    if (new_town_growth_rate < 1 && !allow_0_days_growth)
         new_town_growth_rate = 1;
 
     // Tax paid by this month's contributor funds faster growth for the town

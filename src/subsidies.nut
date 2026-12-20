@@ -133,7 +133,58 @@ function GetNotProvidedCargo(town_list, towns)
     return not_provided_cargo;
 }
 
-function CreateSubsidies(towns, companies)
+function MatchesTaxOffer(id, offer)
+{
+    return GSSubsidy.IsValidSubsidy(id) && GSSubsidy.GetCargoType(id) == offer.cargo
+        && GSSubsidy.GetSourceType(id) == offer.type && GSSubsidy.GetSourceIndex(id) == offer.source
+        && GSSubsidy.GetDestinationType(id) == offer.type && GSSubsidy.GetDestinationIndex(id) == offer.destination;
+}
+
+// Create returns a boolean. Never claim a pre-existing offer, even on an identical route.
+function OfferSubsidy(offers, cargo, type, source, destination)
+{
+    local before = offers == null ? null : GSSubsidyList();
+    if (!GSSubsidy.Create(cargo, type, source, type, destination) || offers == null) return;
+    local offer = { cargo = cargo, type = type, source = source, destination = destination };
+    foreach (id, _ in GSSubsidyList()) {
+        if (!before.HasItem(id) && MatchesTaxOffer(id, offer)) {
+            offers[id] <- offer;
+            return;
+        }
+    }
+}
+
+function SettleTaxOffer(offers, id, companies)
+{
+    if (!offers.rawin(id)) return;
+    local offer = offers[id];
+    if (!MatchesTaxOffer(id, offer)) {
+        delete offers[id];
+        return;
+    }
+    if (!GSSubsidy.IsAwarded(id)) return;
+    delete offers[id];
+    local months = GetTaxSetting("tax_subsidy_credit_months");
+    if (!months || !GetTaxSetting("tax_enable")) return;
+    local winner = GSSubsidy.GetAwardedTo(id);
+    foreach (company in companies) {
+        if (company.id != winner) continue;
+        local count = company.tax_history.len();
+        local bills = count > 12 ? 12 : count;
+        local sum = 0;
+        for (local i = count - bills; i < count; ++i) sum += company.tax_history[i].total;
+        if (bills > 0) company.tax_credit += sum * months / bills;
+        local town = offer.type == GSSubsidy.SPT_TOWN ? offer.destination
+                   : GSTile.GetClosestTown(GSIndustry.GetLocation(offer.destination));
+        if (GSTown.IsValidTown(town)) {
+            if (!company.seed_days.rawin(town)) company.seed_days[town] <- 0;
+            ++company.seed_days[town];
+        }
+        return company;
+    }
+}
+
+function CreateSubsidies(towns, companies, offers = null)
 {
     if (GSGameSettings.GetValue("difficulty.subsidy_duration") == 0)
         return;
@@ -182,17 +233,13 @@ function CreateSubsidies(towns, companies)
     // Create subsidies
     foreach (company, subs in subsidies) {
         if (subs.town_subsidy != null) {
-            GSSubsidy.Create(
-                Helper.GetPAXCargo(),
-                GSSubsidy.SPT_TOWN, subs.town_subsidy.town_1,
-                GSSubsidy.SPT_TOWN, subs.town_subsidy.town_2);
+            OfferSubsidy(offers, Helper.GetPAXCargo(), GSSubsidy.SPT_TOWN,
+                         subs.town_subsidy.town_1, subs.town_subsidy.town_2);
         }
 
         if (subs.cargo_subsidy != null) {
-            GSSubsidy.Create(
-                subs.cargo_subsidy.cargo_id,
-                GSSubsidy.SPT_INDUSTRY, subs.cargo_subsidy.providing_industry_id,
-                GSSubsidy.SPT_INDUSTRY, subs.cargo_subsidy.accepting_industry_id);
+            OfferSubsidy(offers, subs.cargo_subsidy.cargo_id, GSSubsidy.SPT_INDUSTRY,
+                         subs.cargo_subsidy.providing_industry_id, subs.cargo_subsidy.accepting_industry_id);
         }
     }
 

@@ -52,8 +52,9 @@ class GSNews
 {
     static NT_ECONOMY = 0;
     static NR_NONE = 0;
+    static NR_TOWN = 1;
     static function Create(type, text, company, ref_type, reference) {
-        ::stub_news.append({ company = company, text = text });
+        ::stub_news.append({ company = company, text = text, ref_type = ref_type, reference = reference });
         return true;
     }
 }
@@ -70,6 +71,7 @@ class GSCompany
     static function GetCompanyHQ(id) { return -1; }
     static function ChangeBankBalance(id, amount, expense, tile) {
         ::stub_payments.append({ id = id, amount = amount, tile = tile });
+        return true;
     }
     static function GetName(id) { return "company " + id; }
 }
@@ -121,6 +123,7 @@ class GSGoal
 {
     static GT_NONE = 0;
     static GT_STORY_PAGE = 1;
+    static GT_TOWN = 2;
     static function IsValidGoal(id) { return id != null && id >= 0; }
     static function New(company, text, type, destination) { return ++::stub_goal_id; }
     static function SetProgress(id, text) { ::stub_goal_progress[id] <- text; }
@@ -186,7 +189,10 @@ class GSStoryPage
 {
     static SPET_TEXT = 0;
     static SPET_BUTTON_PUSH = 1;
+    static SPET_BUTTON_TILE = 2;
     static SPBC_ORANGE = 0;
+    static SPBC_QUERY = 3;
+    static SPBF_NONE = 0;
     static SPBF_FLOAT_LEFT = 0;
     static SPBF_FLOAT_RIGHT = 1;
     static STORY_PAGE_INVALID = -1;
@@ -215,6 +221,7 @@ class GSStoryPage
         delete ::stub_story_elements[id];
     }
     static function MakePushButtonReference(color, flags) { return flags; }
+    static function MakeTileButtonReference(color, flags, cursor) { return cursor; }
 }
 
 function GSStoryPageElementList(page)

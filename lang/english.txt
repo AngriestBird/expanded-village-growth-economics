@@ -224,3 +224,17 @@ STR_NEWS_TAX_RESUMES                :Tax holiday over. This month: {NUM}% of the
 STR_STATISTICS_TAX_DAYS             :{BLACK}Growth days applied since 1.4{ORANGE}
 STR_TOWNBOX_CATEGORY_FUNDED         :Tax funding: {NUM} days off this month's sample{}Cargo information : available / required
 STR_TOWNBOX_CARGO_FUNDED            :Tax funding: {NUM} days off this month's sample{}Cargo categories :
+STR_SB_TAX_ADJUSTMENTS              :Free pieces: {NUM}. Bracket premium before scaling: {CURRENCY_LONG}. Stalled towns: +{NUM}%.
+STR_SB_TAX_CREDIT                   :Subsidy credit used: {CURRENCY_LONG}
+STR_SB_TAX_BALANCE                  :Available subsidy credit: {CURRENCY_LONG}
+STR_SB_TAX_PICK                     :Pick a town to change its weight: 1x, 3x, 0x (paused)
+STR_SB_TAX_PICK_ERROR               :Pick a monitored town where your company is the contributor.
+STR_SB_TAX_WEIGHT                   :{TOWN}: weight for future payments: {NUM}x
+STR_SB_TAX_PAID_BOARD               :Infrastructure tax paid by company
+STR_SB_TAX_TOWN_BOARD               :Tax funding received by town since 1.4
+STR_SB_TAX_COMPANY                  :{COMPANY}
+STR_SB_TAX_TOWN                     :{TOWN}
+STR_STATISTICS_TAX_WORKS            :Public works in {TOWN}: tier {NUM}
+STR_STATISTICS_TAX_PROGRESS         :{CURRENCY_LONG} / {CURRENCY_LONG}
+STR_NEWS_TAX_RATING                 :Public works in {TOWN}: local rating bonus.
+STR_NEWS_TAX_HOUSES                 :Public works in {TOWN}: town expansion funded.

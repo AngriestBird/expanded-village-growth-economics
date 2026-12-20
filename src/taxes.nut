@@ -16,19 +16,35 @@ function IntroductoryTaxPercent(age, months)
     return (age - months) * 100 / months;
 }
 
+// The second bracket adds 25%, and the rest adds another 25%.
+function RailRoadCharge(pieces, rate, allowance, bracket)
+{
+    local free = pieces < allowance ? pieces : allowance;
+    local paid = pieces - free;
+    local extra = 0;
+    if (bracket > 0 && paid > bracket) {
+        local premium = paid - bracket;
+        if (paid > 2 * bracket) premium += paid - 2 * bracket;
+        extra = premium * rate / 4;
+    }
+    return { amount = paid * rate + extra, free = free, extra = extra };
+}
+
 /* Split a month's tax between the network and station buckets. Kept free of GS
  * API calls so tests/ can exercise the arithmetic without a running game.
  */
 function CalculateTaxBill(network_base, station_base, difficulty, big_town_bonus,
-                          num_big_towns, rating_multiplier, rebate_rate, growth_points, percent = 100)
+                          num_big_towns, rating_multiplier, rebate_rate, growth_points, percent = 100,
+                          neglect = 0, credit = 0)
 {
-    local bill = { network = 0, stations = 0, rebate = 0, total = 0 };
+    local bill = { network = 0, stations = 0, rebate = 0, credit = 0, total = 0 };
 
     local taxable = network_base + station_base;
     if (taxable <= 0)
         return bill;
 
-    local gross = (taxable * difficulty * (1.0 + big_town_bonus * num_big_towns) * rating_multiplier).tointeger();
+    local multiplier = 1.0 + big_town_bonus * num_big_towns + neglect / 100.0;
+    local gross = (taxable * difficulty * multiplier * rating_multiplier).tointeger();
     if (percent < 100)
         gross = gross * percent / 100;
     if (gross <= 0)
@@ -40,10 +56,12 @@ function CalculateTaxBill(network_base, station_base, difficulty, big_town_bonus
     else if (rebate > gross)
         rebate = gross;
 
+    bill.credit = credit < gross - rebate ? credit : gross - rebate;
+    local relief = rebate + bill.credit;
     local network_gross = (gross * network_base.tofloat() / taxable).tointeger();
     local station_gross = gross - network_gross;
-    local network_rebate = (rebate * network_gross.tofloat() / gross).tointeger();
-    local station_rebate = rebate - network_rebate;
+    local network_rebate = (relief * network_gross.tofloat() / gross).tointeger();
+    local station_rebate = relief - network_rebate;
 
     bill.network = network_gross - network_rebate;
     bill.stations = station_gross - station_rebate;
@@ -69,7 +87,7 @@ enum TaxSplit
  * 1000 of tax. Returns rows of { town_id, portion, days }. Kept free of GS
  * API calls so tests/ can exercise the arithmetic without a running game.
  */
-function SplitTaxFunding(total_tax, towns, boost_per_1000, mode)
+function SplitTaxFunding(total_tax, towns, boost_per_1000, mode, priorities = null)
 {
     local rows = [];
     if (total_tax <= 0 || boost_per_1000 <= 0)
@@ -81,12 +99,15 @@ function SplitTaxFunding(total_tax, towns, boost_per_1000, mode)
     foreach (town in towns) {
         if (town.stopped)
             continue;
+        local priority = priorities != null && priorities.rawin(town.id) ? priorities[town.id] : 1;
+        if (priority == 0) continue;
         local population = town.population > 0 ? town.population : 1;
         local weight = 1.0;
         if (mode == TaxSplit.POPULATION)
             weight = population.tofloat();
         else if (mode == TaxSplit.UNDERDOG)
             weight = 1.0 / population;
+        weight *= priority;
         weights.append({ town_id = town.id, weight = weight });
         total_weight += weight;
         if (heaviest < 0 || weight > weights[heaviest].weight)
@@ -191,14 +212,20 @@ function AllocateTaxFunding(companies, towns_by_contributor, days)
     local boost = GetTaxSetting("tax_growth_boost");
     if (boost == 0) return rows;
     local mode = GetTaxSetting("tax_split_mode");
+    local directed = GetTaxSetting("tax_priorities");
     foreach (company in companies) {
         if (company.tax_last_month <= 0 || !towns_by_contributor.rawin(company.id)) continue;
         local entries = TownFundingEntries(towns_by_contributor[company.id]);
-        local split = SplitTaxFunding(company.tax_last_month, entries, boost, mode);
+        local split = SplitTaxFunding(company.tax_last_month, entries, boost, mode,
+                                    directed ? company.fund_weights : null);
         if (split.len() == 0) continue;
         rows[company.id] <- split;
         local by_town = {};
         foreach (row in split) {
+            if (row.portion > 0 && company.seed_days.rawin(row.town_id)) {
+                row.days += company.seed_days[row.town_id];
+                delete company.seed_days[row.town_id];
+            }
             if (row.days > 0) by_town[row.town_id] <- row.days;
         }
         days[company.id] <- by_town;
@@ -206,25 +233,45 @@ function AllocateTaxFunding(companies, towns_by_contributor, days)
     return rows;
 }
 
+// Rebuild from the current payer's stopped towns. Recovery or handoff breaks the streak.
+function UpdateStalls(company, towns, rate)
+{
+    local stalled = {};
+    local surcharge = 0;
+    foreach (town in towns) {
+        if (!town.is_monitored || town.allowGrowth) continue;
+        local months = company.stalled.rawin(town.id) ? company.stalled[town.id] + 1 : 1;
+        stalled[town.id] <- months;
+        if (months > 3) surcharge += rate;
+    }
+    company.stalled = stalled;
+    return surcharge > 100 ? 100 : surcharge;
+}
+
 function ChargeTaxes(companies, towns_by_contributor, date)
 {
+    local enabled = GetTaxSetting("tax_enable");
+    local neglect_rate = enabled ? GetTaxSetting("tax_neglect_surcharge") : 0;
     // Clear the previous month's figure first so companies not charged this month show 0
     foreach (company in companies) {
         company.tax_last_month = 0;
         company.tax_rebate_last_month = 0;
         company.tax_rail_road_last_month = 0;
         company.tax_dock_last_month = 0;
+        if (neglect_rate == 0 && company.stalled.len() > 0) company.stalled = {};
     }
 
-    if (!GetTaxSetting("tax_enable"))
+    if (!enabled)
         return;
 
     local tax_rate = GetTaxSetting("tax_rate");
     local dock_tax_rate = GetTaxSetting("tax_dock_rate");
     local airport_tax_rate = GetTaxSetting("tax_airport_rate");
     local canal_tax_rate = GetTaxSetting("tax_canal_rate");
-    if (tax_rate <= 0 && dock_tax_rate <= 0 && airport_tax_rate <= 0 && canal_tax_rate <= 0)
-        return;
+    local has_rates = tax_rate > 0 || dock_tax_rate > 0 || airport_tax_rate > 0 || canal_tax_rate > 0;
+    if (!has_rates && !neglect_rate) return;
+    local free_pieces = GetTaxSetting("tax_free_pieces_per_town");
+    local bracket = GetTaxSetting("tax_bracket_size");
 
     // Reuse the same difficulty knob as cargo requirements
     local difficulty = GetTaxSetting("goal_scale_factor", 100) / 100.0;
@@ -240,6 +287,12 @@ function ChargeTaxes(companies, towns_by_contributor, date)
         if (GSCompany.ResolveCompanyID(company.id) == GSCompany.COMPANY_INVALID)
             continue;
 
+        local neglect = 0;
+        if (neglect_rate > 0) {
+            local towns = towns_by_contributor.rawin(company.id) ? towns_by_contributor[company.id] : [];
+            neglect = UpdateStalls(company, towns, neglect_rate);
+        }
+        if (!has_rates) continue;
         local age = year * 12 + month - company.founded_month;
         local percent = IntroductoryTaxPercent(age, holiday);
         if (percent == 0) {
@@ -286,17 +339,25 @@ function ChargeTaxes(companies, towns_by_contributor, date)
         }
         local rating_multiplier = CalculateRatingMultiplier(rated_towns);
 
-        local network_base = tax_rate * infra + canal_tax_rate * canals;
+        local rail = RailRoadCharge(infra, tax_rate, rated_towns.len() * free_pieces, bracket);
+        local network_base = rail.amount + canal_tax_rate * canals;
         local station_base = dock_tax_rate * docks + airport_tax_rate * airports;
         local bill = CalculateTaxBill(network_base, station_base, difficulty, big_town_bonus,
                                       num_big_towns, rating_multiplier, rebate_rate,
-                                      company.points_this_month, percent);
+                                      company.points_this_month, percent, neglect, company.tax_credit);
+        if (bill.total > 0 && !GSCompany.ChangeBankBalance(company.id, -bill.total, GSCompany.EXPENSES_OTHER, tile))
+            continue;
 
+        company.tax_credit -= bill.credit;
         company.tax_rebate_last_month = bill.rebate;
         company.tax_rail_road_last_month = bill.network;
         company.tax_dock_last_month = bill.stations;
         company.tax_last_month = bill.total;
         company.RecordTaxHistory(year, month, bill.network, bill.stations, bill.rebate, percent);
+        local entry = company.tax_history.top();
+        if (rail.free || rail.extra || neglect)
+            entry.adjustments <- [rail.free, rail.extra, neglect];
+        if (bill.credit > 0) entry.credit <- bill.credit;
         if (news && holiday_ended)
             GSNews.Create(GSNews.NT_ECONOMY, GSText(GSText.STR_NEWS_TAX_RESUMES, percent, bill.total),
                           company.id, GSNews.NR_NONE, 0);
@@ -306,7 +367,6 @@ function ChargeTaxes(companies, towns_by_contributor, date)
         if (bill.total <= 0)
             continue;
 
-        GSCompany.ChangeBankBalance(company.id, -bill.total, GSCompany.EXPENSES_OTHER, tile);
         company.tax_rail_road_paid += bill.network;
         company.tax_dock_paid += bill.stations;
         company.tax_paid += bill.total;

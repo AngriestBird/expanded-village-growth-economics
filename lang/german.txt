@@ -50,6 +50,20 @@ STR_SB_TAX_HISTORY_EMPTY            :Es wurde noch keine Infrastruktursteuer erh
 STR_SB_TAX_HISTORY_SUMMARY          :Angezeigte Monate: {NUM}. Die Daten zeigen, wann die Steuer erhoben wurde. Jedes # markiert die Gesamtsumme im Verhältnis zur höchsten Rechnung auf dieser Seite.
 STR_SB_TAX_DATE                     :{DATE_SHORT}
 STR_SB_TAX_PERIOD                   :{RAW_STRING}
+STR_SB_TAX_ADJUSTMENTS              :Steuerfreie Teile: {NUM}. Stufenzuschlag vor Anpassung: {CURRENCY_LONG}. Wachstumsstopp: +{NUM} %.
+STR_SB_TAX_CREDIT                   :Genutzte Subventionsgutschrift: {CURRENCY_LONG}
+STR_SB_TAX_BALANCE                  :Verfügbare Subventionsgutschrift: {CURRENCY_LONG}
+STR_SB_TAX_PICK                     :Stadt zum Ändern der Gewichtung wählen: 1×, 3×, 0× (pausiert)
+STR_SB_TAX_PICK_ERROR               :Wähle eine überwachte Stadt, in der dein Unternehmen den größten Beitrag leistet.
+STR_SB_TAX_WEIGHT                   :{TOWN}: Gewichtung für künftige Zahlungen: {NUM}×
+STR_SB_TAX_PAID_BOARD               :Gezahlte Infrastruktursteuer je Unternehmen
+STR_SB_TAX_TOWN_BOARD               :Steuerförderung je Stadt seit Version 1.4
+STR_SB_TAX_COMPANY                  :{COMPANY}
+STR_SB_TAX_TOWN                     :{TOWN}
+STR_STATISTICS_TAX_WORKS            :Öffentliche Bauvorhaben in {TOWN}: Stufe {NUM}
+STR_STATISTICS_TAX_PROGRESS         :{CURRENCY_LONG} / {CURRENCY_LONG}
+STR_NEWS_TAX_RATING                 :Öffentliche Bauvorhaben in {TOWN}: Ansehen vor Ort gestiegen.
+STR_NEWS_TAX_HOUSES                 :Öffentliche Bauvorhaben in {TOWN}: Stadterweiterung finanziert.
 STR_SB_TAX_HISTORY_ROW              :{STRING1}: Netz {CURRENCY_LONG}, Stationen {CURRENCY_LONG}, Rabatt {CURRENCY_LONG}, gesamt {CURRENCY_LONG}
 STR_SB_TAX_HISTORY_LINE             :{STRING1}: {RAW_STRING}
 STR_SB_TAX_HOLIDAY                  :{STRING1}: {RAW_STRING}  Steuerpause (0 %)

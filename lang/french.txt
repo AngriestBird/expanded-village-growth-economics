@@ -54,6 +54,20 @@ STR_SB_TAX_HISTORY_EMPTY            :Aucune taxe sur les infrastructures n’a e
 STR_SB_TAX_HISTORY_SUMMARY          :Mois affichés : {NUM}. Les dates indiquent quand la taxe a été prélevée. Chaque # indique le total par rapport à la facture la plus élevée de cette page.
 STR_SB_TAX_DATE                     :{DATE_SHORT}
 STR_SB_TAX_PERIOD                   :{RAW_STRING}
+STR_SB_TAX_ADJUSTMENTS              :Éléments exonérés : {NUM}. Supplément par tranche avant ajustement : {CURRENCY_LONG}. Croissance bloquée : +{NUM} %.
+STR_SB_TAX_CREDIT                   :Crédit de subvention utilisé : {CURRENCY_LONG}
+STR_SB_TAX_BALANCE                  :Crédit de subvention disponible : {CURRENCY_LONG}
+STR_SB_TAX_PICK                     :Choisir une ville pour changer son coefficient : 1×, 3×, 0× (pause)
+STR_SB_TAX_PICK_ERROR               :Choisissez une ville suivie dont votre compagnie est le principal contributeur.
+STR_SB_TAX_WEIGHT                   :{TOWN} : coefficient des prochains versements : {NUM}×
+STR_SB_TAX_PAID_BOARD               :Taxe sur les infrastructures payée par compagnie
+STR_SB_TAX_TOWN_BOARD               :Financement fiscal reçu par ville depuis la version 1.4
+STR_SB_TAX_COMPANY                  :{COMPANY}
+STR_SB_TAX_TOWN                     :{TOWN}
+STR_STATISTICS_TAX_WORKS            :Travaux publics à {TOWN} : niveau {NUM}
+STR_STATISTICS_TAX_PROGRESS         :{CURRENCY_LONG} / {CURRENCY_LONG}
+STR_NEWS_TAX_RATING                 :Travaux publics à {TOWN} : amélioration de la réputation locale.
+STR_NEWS_TAX_HOUSES                 :Travaux publics à {TOWN} : extension de la ville financée.
 STR_SB_TAX_HISTORY_ROW              :{STRING1} : réseau {CURRENCY_LONG}, stations {CURRENCY_LONG}, remise {CURRENCY_LONG}, total {CURRENCY_LONG}
 STR_SB_TAX_HISTORY_LINE             :{STRING1} : {RAW_STRING}
 STR_SB_TAX_HOLIDAY                  :{STRING1} : {RAW_STRING}  Exonération temporaire (0 %)

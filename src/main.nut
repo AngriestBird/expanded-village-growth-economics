@@ -5,6 +5,7 @@ require("town.nut");
 require("company.nut");
 require("subsidies.nut");
 require("taxes.nut");
+require("investment.nut");
 require("story.nut");
 require("strings.nut");
 
@@ -57,11 +58,15 @@ class MainClass extends GSController
     actual_town_info_mode = null;
     toy_lib = null;
     story_editor = null;
+    tax_boards = null;
+    tax_offers = null;
     finish_init_pass = null;     // run one monthly pass without taxing to finish initialization
 
     constructor() {
         this.companies = [];
         this.towns = [];
+        this.tax_boards = { paid = NewTaxBoard(), funded = NewTaxBoard() };
+        this.tax_offers = {};
         this.current_date = 0;
         this.current_month = 0;
         this.current_year = 0;
@@ -244,6 +249,18 @@ function MainClass::HandleEvents()
             if (this.story_editor != null)
                 this.story_editor.HandleTaxButton(this.companies, event);
             break;
+        case GSEvent.ET_STORYPAGE_TILE_SELECT:
+            if (this.story_editor != null)
+                this.story_editor.HandleFundingPick(this.companies, this.towns, GSEventStoryPageTileSelect.Convert(event));
+            break;
+        case GSEvent.ET_SUBSIDY_AWARDED:
+            local winner = SettleTaxOffer(this.tax_offers, GSEventSubsidyAwarded.Convert(event).GetSubsidyID(), this.companies);
+            if (winner != null && this.story_editor != null) this.story_editor.UpdateTaxHistoryPage(winner);
+            break;
+        case GSEvent.ET_SUBSIDY_OFFER_EXPIRED:
+            local expired = GSEventSubsidyOfferExpired.Convert(event).GetSubsidyID();
+            if (this.tax_offers.rawin(expired)) delete this.tax_offers[expired];
+            break;
 
         default: break;
         }
@@ -273,6 +290,9 @@ function MainClass::Save()
         save_table.display_cargo <- ::SettingsTable.display_cargo;
         save_table.cargo_6_category <- ::SettingsTable.cargo_6_category;
         save_table.category_min_pop <- ::SettingsTable.category_min_pop;
+        if (this.tax_boards.paid.id != -1 || this.tax_boards.funded.id != -1)
+            save_table.tax_boards <- this.tax_boards;
+        if (this.tax_offers.len() > 0) save_table.tax_offers <- this.tax_offers;
 
         foreach (company in this.companies)
         {
@@ -305,6 +325,8 @@ function MainClass::Load(version, saved_data)
         ::SettingsTable.display_cargo <- saved_data.display_cargo;
         ::SettingsTable.cargo_6_category <- saved_data.cargo_6_category;
         ::SettingsTable.category_min_pop <- saved_data.category_min_pop;
+        if (saved_data.rawin("tax_boards")) this.tax_boards = saved_data.tax_boards;
+        if (saved_data.rawin("tax_offers")) this.tax_offers = saved_data.tax_offers;
 
         foreach (companyid, company_data in saved_data.company_data_table) {
             ::CompanyDataTable[companyid] <- company_data;
@@ -354,6 +376,7 @@ function MainClass::UpdateCompanyList(removed_id = null)
         local valid = GSCompany.ResolveCompanyID(c) != GSCompany.COMPANY_INVALID;
         if (existing != null && (!valid || c == removed_id)) {
             existing.RemoveGUIGoals();
+            RemoveCompanyRanking(this.tax_boards.paid, c);
             this.companies.remove(existing_idx);
             this.ClearContributor(c);
             existing = null;
@@ -570,6 +593,10 @@ function MainClass::ManageTowns()
         monthly_settings.tax_funding <- {};
         local funding_rows = {};
         if (month_changed) {
+            // Recover awards saved before their event was handled, and discard vanished routes.
+            if (this.tax_offers.len() > 0) {
+                foreach (id, _ in clone this.tax_offers) SettleTaxOffer(this.tax_offers, id, this.companies);
+            }
             ChargeTaxes(this.companies, managed_by_contributor, date);
             funding_rows = AllocateTaxFunding(this.companies, managed_by_contributor, monthly_settings.tax_funding);
             foreach (company in this.companies)
@@ -594,16 +621,8 @@ function MainClass::ManageTowns()
             gui_towns_by_contributor[town.contributor].append(town);
         }
 
-        // Record the split now that each town has applied its share, so the
-        // funding page shows what the money bought and not only what it asked for
-        local year = GSDate.GetYear(date);
-        foreach (company in this.companies) {
-            if (!funding_rows.rawin(company.id))
-                continue;
-            foreach (row in funding_rows[company.id])
-                row.applied <- managed_towns[row.town_id].funding_applied;
-            company.RecordTaxFunding(year, month, funding_rows[company.id]);
-        }
+        if (month_changed)
+            RecordTownInvestments(this.companies, managed_towns, funding_rows, this.tax_boards, GSDate.GetYear(date), month);
 
         foreach (company in this.companies) {
             company.MonthlyUpdateGUIGoals(gui_towns_by_contributor.rawin(company.id)
@@ -629,7 +648,7 @@ function MainClass::ManageTowns()
         Log.Info("Starting Yearly Updates...", Log.LVL_INFO);
 
         ProspectRawIndustry();
-        CreateSubsidies(towns, companies);
+        CreateSubsidies(towns, companies, GetTaxSetting("tax_subsidy_credit_months") ? this.tax_offers : null);
 
         this.current_year = year;
     }

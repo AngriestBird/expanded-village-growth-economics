@@ -49,7 +49,6 @@ CheckEqual("December funding belongs to the original contributor", first.tax_his
 CheckEqual("funding reduces the slowest sample", town.tgr_array[0], 90);
 Check("new contributor does not also fund December", !next.tax_history[0].rawin("funding"));
 ProspectRawIndustry <- function() {};
-CreateSubsidies <- function(towns, companies) {};
 ::stub_month = 1;
 ::stub_year = 2041;
 ::stub_date += 31;
@@ -75,6 +74,9 @@ class GSEvent {
     static ET_COMPANY_BANKRUPT = 3;
     static ET_COMPANY_MERGER = 4;
     static ET_STORYPAGE_BUTTON_CLICK = 5;
+    static ET_STORYPAGE_TILE_SELECT = 6;
+    static ET_SUBSIDY_AWARDED = 7;
+    static ET_SUBSIDY_OFFER_EXPIRED = 8;
 }
 class GSEventController {
     static queue = [];

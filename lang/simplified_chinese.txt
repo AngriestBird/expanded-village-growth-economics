@@ -60,6 +60,20 @@ STR_SB_TAX_HISTORY_EMPTY            :尚未征收任何基础设施税。
 STR_SB_TAX_HISTORY_SUMMARY          :显示月份：{NUM}。日期显示征税时间。每个 # 表示相对于本页最高账单的总额。
 STR_SB_TAX_DATE                     :{DATE_SHORT}
 STR_SB_TAX_PERIOD                   :{RAW_STRING}
+STR_SB_TAX_ADJUSTMENTS              :免税路段数：{NUM}。调整前的累进附加税：{CURRENCY_LONG}。城镇停滞附加税：+{NUM}%。
+STR_SB_TAX_CREDIT                   :已使用的补贴抵税额：{CURRENCY_LONG}
+STR_SB_TAX_BALANCE                  :可用的补贴抵税额：{CURRENCY_LONG}
+STR_SB_TAX_PICK                     :选择城镇更改拨款权重：1 倍、3 倍、0 倍（暂停）
+STR_SB_TAX_PICK_ERROR               :请选择受监控且贵公司贡献最大的城镇。
+STR_SB_TAX_WEIGHT                   :{TOWN}：今后拨款的权重为 {NUM} 倍
+STR_SB_TAX_PAID_BOARD               :各公司缴纳的基础设施税
+STR_SB_TAX_TOWN_BOARD               :各城镇自 1.4 版起获得的税款资助
+STR_SB_TAX_COMPANY                  :{COMPANY}
+STR_SB_TAX_TOWN                     :{TOWN}
+STR_STATISTICS_TAX_WORKS            :{TOWN}公共工程：第 {NUM} 阶段
+STR_STATISTICS_TAX_PROGRESS         :{CURRENCY_LONG} / {CURRENCY_LONG}
+STR_NEWS_TAX_RATING                 :{TOWN}公共工程：当地评级提高。
+STR_NEWS_TAX_HOUSES                 :{TOWN}公共工程：城镇扩建资金已到位。
 STR_SB_TAX_HISTORY_ROW              :{STRING1}：路网 {CURRENCY_LONG}，车站 {CURRENCY_LONG}，返还 {CURRENCY_LONG}，总计 {CURRENCY_LONG}
 STR_SB_TAX_HISTORY_LINE             :{STRING1}：{RAW_STRING}
 STR_SB_TAX_HOLIDAY                  :{STRING1}：{RAW_STRING}  免税期 (0%)

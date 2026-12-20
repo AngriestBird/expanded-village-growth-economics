@@ -49,6 +49,20 @@ STR_SB_TAX_HISTORY_EMPTY            :Налог на инфраструктур�
 STR_SB_TAX_HISTORY_SUMMARY          :Показано месяцев: {NUM}. Даты показывают, когда был начислен налог. Каждый # отмечает итог относительно наибольшего счёта на этой странице.
 STR_SB_TAX_DATE                     :{DATE_SHORT}
 STR_SB_TAX_PERIOD                   :{RAW_STRING}
+STR_SB_TAX_ADJUSTMENTS              :Необлагаемые участки: {NUM}. Надбавка за превышение порога до пересчёта: {CURRENCY_LONG}. Остановка роста: +{NUM}%.
+STR_SB_TAX_CREDIT                   :Использовано налоговых льгот за субсидии: {CURRENCY_LONG}
+STR_SB_TAX_BALANCE                  :Остаток налоговых льгот за субсидии: {CURRENCY_LONG}
+STR_SB_TAX_PICK                     :Выберите город, чтобы изменить его вес: 1×, 3×, 0× (пауза)
+STR_SB_TAX_PICK_ERROR               :Выберите отслеживаемый город, в рост которого ваша компания вносит наибольший вклад.
+STR_SB_TAX_WEIGHT                   :{TOWN}: вес для будущих выплат: {NUM}×
+STR_SB_TAX_PAID_BOARD               :Налог на инфраструктуру по компаниям
+STR_SB_TAX_TOWN_BOARD               :Финансирование городов из налогов с версии 1.4
+STR_SB_TAX_COMPANY                  :{COMPANY}
+STR_SB_TAX_TOWN                     :{TOWN}
+STR_STATISTICS_TAX_WORKS            :Общественные работы в городе {TOWN}: уровень {NUM}
+STR_STATISTICS_TAX_PROGRESS         :{CURRENCY_LONG} / {CURRENCY_LONG}
+STR_NEWS_TAX_RATING                 :Общественные работы в городе {TOWN}: местный рейтинг повышен.
+STR_NEWS_TAX_HOUSES                 :Общественные работы в городе {TOWN}: расширение города оплачено.
 STR_SB_TAX_HISTORY_ROW              :{STRING1}: сеть {CURRENCY_LONG}, станции {CURRENCY_LONG}, возврат {CURRENCY_LONG}, итого {CURRENCY_LONG}
 STR_SB_TAX_HISTORY_LINE             :{STRING1}: {RAW_STRING}
 STR_SB_TAX_HOLIDAY                  :{STRING1}: {RAW_STRING}  Налоговые каникулы (0 %)

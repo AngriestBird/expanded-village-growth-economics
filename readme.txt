@@ -257,11 +257,21 @@ selected level / 100 before surcharges, rating discounts and rebates.
   round down to whole percentages. Only tax actually paid funds towns.
   Time still counts while tax is off. Loading a save from before 1.4
   counts the load month as the starting month for existing companies.
-- "Taxes: Announce first payment and holiday end": company news, off by
-  default. If both happen in the same month, you get one message.
+- "Taxes: Announce billing and public works milestones": company news,
+  off by default. If your first payment coincides with the end of the tax
+  holiday, you get one message. Public works notices link to the town.
 - "Taxes: Rate per rail/road piece": base charge per rail and
   road infrastructure piece the company owns. The total is also scaled by the
   "Difficulty level" setting.
+- "Taxes: Free rail/road pieces per served town": each monitored town of
+  at least 100 people where you are the contributor adds to one company
+  allowance. It covers rail and road together, not canals or stations.
+  Set 0 (default) to charge for every piece.
+- "Taxes: Rail/road pieces per bracket (100/125/150%)": after the
+  allowance, charge the usual rate for the first bracket, 125% for the
+  second and 150% for the rest. With a bracket of 100 and 250 taxable
+  pieces, only the last 50 cost 150%. The premium rounds down once before
+  difficulty and other modifiers. Set 0 (default) for a flat rate.
 - "Taxes: Rate per dock station": base charge per dock station the company
   owns, regardless of how many docks share that station.
 - "Taxes: Rate per airport station": charged once per station with an
@@ -272,6 +282,12 @@ selected level / 100 before surcharges, rating discounts and rebates.
 - "Taxes: Extra per town over 500 population [%]": adds this percentage to the
   bill for each town the company actively serves (still monitored) that is
   larger than 500 population. Defaults to 5%.
+- "Taxes: Extra per town stopped over 3 months [%]": from the fourth
+  consecutive month the transport limiter stops a town, its contributor
+  pays this percentage extra. The total for stopped towns cannot exceed
+  100% of the base bill. The large-town surcharge is separate. Recovery,
+  losing the town or switching off the tax or this setting resets the
+  streak at the next billing pass. Off by default.
 - "Taxes: Maximum town rating discount [%]": rating determines
   a reduction to each month's tax, with excellent towns giving a large rebate
   when this is set (for example 30 for a 30% maximum discount at top rating).
@@ -299,6 +315,39 @@ selected level / 100 before surcharges, rating discounts and rebates.
   more, so a city pulls ahead. "Smallest towns first" weights by inverse
   population, so villages catch up. The Tax funding page shows each town's
   share whichever mode is chosen.
+
+Town investment options:
+Set these before starting a game. All four default to off.
+- "Taxes: Let companies change town funding weights": open Tax funding
+  in the Story Book, press Pick a town and click near its center. Pick a
+  monitored town where you are the contributor. The first pick triples
+  its weight, the next pauses its funding and the third restores the
+  normal weight. These choices multiply the split weights above. With two
+  equal towns, giving one priority changes a 50/50 split to 75/25. Pausing
+  every town stops funding but does not reduce your tax. Picks affect
+  future payments only and stay with your company if you lose the town.
+- "Taxes: Public company and town rankings": two league tables show
+  each company's lifetime tax paid and the total funding each town has
+  received since 1.4. Click a row to open the company or town. Only towns
+  that have received money appear. Turning tax off keeps the tables.
+- "Taxes: Credit per script subsidy [months]": win a subsidy offered by
+  this script while tax is on. Each month of credit is worth the average
+  of your last 12 recorded bills, or all bills if you have fewer. Zero
+  bills count. With no bills yet, the credit is zero. Credit applies after
+  the growth rebate. Unused credit carries over and never pays out cash.
+  Tax history shows the balance and amounts used. The next time your
+  company funds the destination town, it also requests one extra growth
+  day under the usual cap. For cargo routes this is the town nearest the
+  receiving industry. OpenTTD's own subsidies do not qualify.
+- "Taxes: Funding per public works tier [thousands]": set 10 for a
+  milestone every 10,000 currency units your company allocates to a town.
+  The first milestone adds up to 50 local rating points. The second asks
+  the town to build three houses. Space and layout can limit construction.
+  Each reward applies once per company and town, without another charge.
+  A Goal links to the closest milestone among towns you funded this month.
+  Priorities, public works and the town ranking need a positive growth
+  boost to receive funding. Older saves start with no investment progress.
+
 The bill is split into two buckets: network (rail, road, canals) and stations
 (docks, airports). Each company's Goal statistics show the total plus both
 buckets, along with last month's breakdown and rebate. The Tax history Goal

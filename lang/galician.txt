@@ -50,6 +50,20 @@ STR_SB_TAX_HISTORY_EMPTY            :Aínda non se cobrou ningún imposto sobre 
 STR_SB_TAX_HISTORY_SUMMARY          :Meses amosados: {NUM}. As datas indican cando se cobrou o imposto. Cada # marca o total en relación coa factura máis alta desta páxina.
 STR_SB_TAX_DATE                     :{DATE_SHORT}
 STR_SB_TAX_PERIOD                   :{RAW_STRING}
+STR_SB_TAX_ADJUSTMENTS              :Tramos exentos: {NUM}. Recarga por escalón antes do axuste: {CURRENCY_LONG}. Crecemento detido: +{NUM} %.
+STR_SB_TAX_CREDIT                   :Crédito por subvencións empregado: {CURRENCY_LONG}
+STR_SB_TAX_BALANCE                  :Crédito por subvencións dispoñible: {CURRENCY_LONG}
+STR_SB_TAX_PICK                     :Escolle unha vila para cambiar o seu peso: 1×, 3×, 0× (en pausa)
+STR_SB_TAX_PICK_ERROR               :Escolle unha vila supervisada á que a túa empresa sexa a que máis contribúe.
+STR_SB_TAX_WEIGHT                   :{TOWN}: peso para os próximos pagamentos: {NUM}×
+STR_SB_TAX_PAID_BOARD               :Imposto sobre as infraestruturas pagado por empresa
+STR_SB_TAX_TOWN_BOARD               :Financiamento fiscal recibido por vila desde a versión 1.4
+STR_SB_TAX_COMPANY                  :{COMPANY}
+STR_SB_TAX_TOWN                     :{TOWN}
+STR_STATISTICS_TAX_WORKS            :Obras públicas en {TOWN}: nivel {NUM}
+STR_STATISTICS_TAX_PROGRESS         :{CURRENCY_LONG} / {CURRENCY_LONG}
+STR_NEWS_TAX_RATING                 :Obras públicas en {TOWN}: mellora da valoración local.
+STR_NEWS_TAX_HOUSES                 :Obras públicas en {TOWN}: ampliación da vila financiada.
 STR_SB_TAX_HISTORY_ROW              :{STRING1}: rede {CURRENCY_LONG}, estacións {CURRENCY_LONG}, bonificación {CURRENCY_LONG}, total {CURRENCY_LONG}
 STR_SB_TAX_HISTORY_LINE             :{STRING1}: {RAW_STRING}
 STR_SB_TAX_HOLIDAY                  :{STRING1}: {RAW_STRING}  Exención temporal (0 %)

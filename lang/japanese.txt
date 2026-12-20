@@ -49,6 +49,20 @@ STR_SB_TAX_HISTORY_EMPTY            :インフラ税はまだ課されていま�
 STR_SB_TAX_HISTORY_SUMMARY          :表示月数：{NUM}。日付は課税時期を示します。各#はこのページの最高請求額に対する合計を表します。
 STR_SB_TAX_DATE                     :{DATE_SHORT}
 STR_SB_TAX_PERIOD                   :{RAW_STRING}
+STR_SB_TAX_ADJUSTMENTS              :非課税区間数：{NUM}。調整前の累進加算額：{CURRENCY_LONG}。成長停止による加算：+{NUM}%。
+STR_SB_TAX_CREDIT                   :使用した補助金による税額控除：{CURRENCY_LONG}
+STR_SB_TAX_BALANCE                  :補助金による税額控除の残高：{CURRENCY_LONG}
+STR_SB_TAX_PICK                     :街を選んで配分の重みを変更：1倍、3倍、0倍（一時停止）
+STR_SB_TAX_PICK_ERROR               :監視対象の街のうち、自社の貢献度が最も高い街を選んでください。
+STR_SB_TAX_WEIGHT                   :{TOWN}：今後の配分の重みは{NUM}倍
+STR_SB_TAX_PAID_BOARD               :会社別インフラ税納付額
+STR_SB_TAX_TOWN_BOARD               :街別の税収からの資金配分額（バージョン1.4以降）
+STR_SB_TAX_COMPANY                  :{COMPANY}
+STR_SB_TAX_TOWN                     :{TOWN}
+STR_STATISTICS_TAX_WORKS            :{TOWN}の公共事業：第{NUM}段階
+STR_STATISTICS_TAX_PROGRESS         :{CURRENCY_LONG} / {CURRENCY_LONG}
+STR_NEWS_TAX_RATING                 :{TOWN}の公共事業により、地元での評価が上がりました。
+STR_NEWS_TAX_HOUSES                 :{TOWN}の公共事業で街の拡張資金が確保されました。
 STR_SB_TAX_HISTORY_ROW              :{STRING1}: ネットワーク {CURRENCY_LONG}、駅 {CURRENCY_LONG}、割引 {CURRENCY_LONG}、合計 {CURRENCY_LONG}
 STR_SB_TAX_HISTORY_LINE             :{STRING1}: {RAW_STRING}
 STR_SB_TAX_HOLIDAY                  :{STRING1}: {RAW_STRING}  免税期間 (0%)

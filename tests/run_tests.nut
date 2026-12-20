@@ -44,6 +44,7 @@ dofile("src/version.nut", true);
 dofile("src/industry.nut", true);
 dofile("src/cargo.nut", true);
 dofile("src/taxes.nut", true);
+dofile("src/investment.nut", true);
 dofile("src/company.nut", true);
 dofile("src/subsidies.nut", true);
 dofile("src/story.nut", true);
@@ -559,7 +560,10 @@ settings_env.registered.GetSettings();
 local declared_settings = settings_env.registered.settings;
 local tax_labels = {
     tax_enable = "Taxes: Monthly infrastructure tax",
-    tax_news = "Taxes: Announce first payment and holiday end",
+    tax_news = "Taxes: Announce billing and public works milestones",
+    tax_free_pieces_per_town = "Taxes: Free rail/road pieces per served town",
+    tax_bracket_size = "Taxes: Rail/road pieces per bracket (100/125/150%)",
+    tax_neglect_surcharge = "Taxes: Extra per town stopped over 3 months [%]",
     tax_rate = "Taxes: Rate per rail/road piece",
     tax_dock_rate = "Taxes: Rate per dock station",
     tax_airport_rate = "Taxes: Rate per airport station",
@@ -577,6 +581,12 @@ foreach (name, label in tax_labels) {
 CheckEqual("tax holiday defaults off", declared_settings.tax_holiday_months.default_value, 0);
 CheckEqual("tax holiday is start-only", declared_settings.tax_holiday_months.flags, settings_env.GSInfo.CONFIG_NONE);
 CheckEqual("tax news defaults off", declared_settings.tax_news.default_value, 0);
+foreach (name in ["tax_priorities", "tax_rankings", "tax_subsidy_credit_months", "tax_public_works",
+                  "tax_free_pieces_per_town", "tax_bracket_size", "tax_neglect_surcharge"]) {
+    CheckEqual(name + " defaults off", declared_settings[name].default_value, 0);
+    if (!tax_labels.rawin(name))
+        CheckEqual(name + " is start-only", declared_settings[name].flags & settings_env.GSInfo.CONFIG_INGAME, 0);
+}
 foreach (name in ["tax_rate", "tax_dock_rate", "tax_airport_rate", "tax_canal_rate"]) {
     local setting = declared_settings[name];
     CheckEqual(name + " keeps its minimum", setting.min_value, 0);
@@ -602,6 +612,7 @@ for (local i = 1; i <= 6; i++) {
 dofile("tests/runtime_tests.nut", true);
 dofile("tests/tax_lifecycle.nut", true);
 dofile("tests/tax_relief.nut", true);
+dofile("tests/town_investment.nut", true);
 
 print("\n" + tests_run + " checks, " + tests_failed + " failed\n");
 if (tests_failed == 0)

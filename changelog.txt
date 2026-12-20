@@ -1,9 +1,19 @@
 Expanded Village Growth + Economics Changelog
 
-Version 1.4.0 (unreleased)
+Version 1.4.0 (2026-12-20)
 - added: optional tax holiday for new companies. The rate increases over
   the same number of months after the holiday ends. Off by default
-- added: optional company news for the first payment and end of a holiday
+- added: optional company news for the first payment, end of a holiday
+  and public works milestones
+- added: optional free rail and road pieces per served town, progressive
+  rates and a surcharge for towns stopped for more than three months
+- added: pick towns in the Story Book to prioritize or pause funding
+- added: public rankings for tax paid by company and funding received by town
+- added: winning a script subsidy can earn tax credit and a growth day
+  for the destination town
+- added: public works reward sustained funding with better local ratings
+  and town expansion. All new investment options default to off
+- fixed: failed bank debits no longer count as paid tax or fund towns
 - added: town windows and signs show the growth days applied this month.
   A company Goal totals applied days since 1.4
 - changed: tax pages show local month names in calendar games and the

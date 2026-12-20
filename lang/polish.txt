@@ -41,6 +41,20 @@ STR_SB_TAX_HISTORY_EMPTY            :Nie naliczono jeszcze żadnego podatku od i
 STR_SB_TAX_HISTORY_SUMMARY          :Wyświetlone miesiące: {NUM}. Daty pokazują, kiedy naliczono podatek. Każdy # oznacza sumę względem najwyższego rachunku na tej stronie.
 STR_SB_TAX_DATE                     :{DATE_SHORT}
 STR_SB_TAX_PERIOD                   :{RAW_STRING}
+STR_SB_TAX_ADJUSTMENTS              :Zwolnione odcinki: {NUM}. Dopłata progowa przed przeliczeniem: {CURRENCY_LONG}. Zahamowany rozwój: +{NUM}%.
+STR_SB_TAX_CREDIT                   :Wykorzystana ulga za subsydia: {CURRENCY_LONG}
+STR_SB_TAX_BALANCE                  :Dostępna ulga za subsydia: {CURRENCY_LONG}
+STR_SB_TAX_PICK                     :Wybierz miasto, aby zmienić jego wagę: 1×, 3×, 0× (wstrzymane)
+STR_SB_TAX_PICK_ERROR               :Wybierz monitorowane miasto, w którego rozwój twoja firma ma największy wkład.
+STR_SB_TAX_WEIGHT                   :{TOWN}: waga kolejnych wpłat: {NUM}×
+STR_SB_TAX_PAID_BOARD               :Podatek od infrastruktury zapłacony przez firmy
+STR_SB_TAX_TOWN_BOARD               :Finansowanie miast z podatków od wersji 1.4
+STR_SB_TAX_COMPANY                  :{COMPANY}
+STR_SB_TAX_TOWN                     :{TOWN}
+STR_STATISTICS_TAX_WORKS            :Roboty publiczne w mieście {TOWN}: poziom {NUM}
+STR_STATISTICS_TAX_PROGRESS         :{CURRENCY_LONG} / {CURRENCY_LONG}
+STR_NEWS_TAX_RATING                 :Roboty publiczne w mieście {TOWN}: poprawa lokalnej oceny.
+STR_NEWS_TAX_HOUSES                 :Roboty publiczne w mieście {TOWN}: sfinansowano rozbudowę miasta.
 STR_SB_TAX_HISTORY_ROW              :{STRING1}: sieć {CURRENCY_LONG}, stacje {CURRENCY_LONG}, rabat {CURRENCY_LONG}, razem {CURRENCY_LONG}
 STR_SB_TAX_HISTORY_LINE             :{STRING1}: {RAW_STRING}
 STR_SB_TAX_HOLIDAY                  :{STRING1}: {RAW_STRING}  Wakacje podatkowe (0%)

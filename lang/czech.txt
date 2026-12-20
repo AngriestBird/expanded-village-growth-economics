@@ -53,6 +53,20 @@ STR_SB_TAX_HISTORY_EMPTY            :Zatím nebyla účtována žádná daň z i
 STR_SB_TAX_HISTORY_SUMMARY          :Zobrazené měsíce: {NUM}. Data ukazují, kdy byla daň účtována. Každý # označuje celkovou částku vzhledem k nejvyššímu účtu na této stránce.
 STR_SB_TAX_DATE                     :{DATE_SHORT}
 STR_SB_TAX_PERIOD                   :{RAW_STRING}
+STR_SB_TAX_ADJUSTMENTS              :Osvobozené díly: {NUM}. Příplatek za vyšší pásma před úpravou: {CURRENCY_LONG}. Zastavený růst: +{NUM} %.
+STR_SB_TAX_CREDIT                   :Využitá sleva za dotace: {CURRENCY_LONG}
+STR_SB_TAX_BALANCE                  :Zbývající sleva za dotace: {CURRENCY_LONG}
+STR_SB_TAX_PICK                     :Vyberte město a změňte jeho váhu: 1×, 3×, 0× (pozastavit)
+STR_SB_TAX_PICK_ERROR               :Vyberte sledované město, kde je vaše společnost hlavním přispěvatelem.
+STR_SB_TAX_WEIGHT                   :{TOWN}: váha pro budoucí platby: {NUM}×
+STR_SB_TAX_PAID_BOARD               :Daň z infrastruktury zaplacená společnostmi
+STR_SB_TAX_TOWN_BOARD               :Financování měst z daní od verze 1.4
+STR_SB_TAX_COMPANY                  :{COMPANY}
+STR_SB_TAX_TOWN                     :{TOWN}
+STR_STATISTICS_TAX_WORKS            :Veřejné práce v městě {TOWN}: úroveň {NUM}
+STR_STATISTICS_TAX_PROGRESS         :{CURRENCY_LONG} / {CURRENCY_LONG}
+STR_NEWS_TAX_RATING                 :Veřejné práce v městě {TOWN}: lepší místní hodnocení.
+STR_NEWS_TAX_HOUSES                 :Veřejné práce v městě {TOWN}: financováno rozšíření města.
 STR_SB_TAX_HISTORY_ROW              :{STRING1}: síť {CURRENCY_LONG}, stanice {CURRENCY_LONG}, sleva {CURRENCY_LONG}, celkem {CURRENCY_LONG}
 STR_SB_TAX_HISTORY_LINE             :{STRING1}: {RAW_STRING}
 STR_SB_TAX_HOLIDAY                  :{STRING1}: {RAW_STRING}  Daňové prázdniny (0 %)

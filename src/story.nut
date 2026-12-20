@@ -93,8 +93,8 @@ function StoryEditor::SyncTaxPages(company)
         if (company.sp_tax_funding == null || !GSStoryPage.IsValidStoryPage(company.sp_tax_funding)) {
             company.sp_tax_funding = this.NewStoryPage(company.id, GSText(GSText.STR_SB_TAX_FUNDING_TITLE));
             company.funding_layout = null;
-            this.UpdateTaxFundingPage(company);
         }
+        this.UpdateTaxFundingPage(company);
     } else {
         foreach (page in [company.sp_tax_history, company.sp_tax_funding]) {
             if (page != null && GSStoryPage.IsValidStoryPage(page)) GSStoryPage.Remove(page);
@@ -124,10 +124,11 @@ function TaxGraph(entry, maximum, date)
     return GSText(GSText.STR_SB_TAX_RAMP, date, line, entry.percent);
 }
 
-// Bills are append-only. The visible entry, offset and graph scale identify a view.
-function DrawTaxPage(page, layout, texts, labels, entry, start, maximum)
+// The live credit balance and funding picker can change without a new bill.
+function DrawTaxPage(page, layout, texts, labels, entry, start, maximum, detail = null)
 {
-    local reuse = layout != null && layout.page == page && layout.rows.len() == texts.len();
+    local reuse = layout != null && layout.page == page && layout.rows.len() == texts.len()
+                  && layout.buttons.len() == labels.len();
     if (reuse) {
         foreach (id in layout.rows) {
             if (!GSStoryPage.IsValidStoryPageElement(id)) reuse = false;
@@ -138,10 +139,12 @@ function DrawTaxPage(page, layout, texts, labels, entry, start, maximum)
         }
     }
     if (reuse) {
-        if (layout.entry == entry && layout.start == start && layout.maximum == maximum)
-            return layout;
-        foreach (i, text in texts) {
-            if (!GSStoryPage.UpdateElement(layout.rows[i], 0, text)) {
+        local same_view = layout.entry == entry && layout.start == start && layout.maximum == maximum;
+        if (same_view && layout.detail == detail) return layout;
+        // Changing a weight only changes the last line, not the historical split.
+        local first = same_view && labels.top() == GSText.STR_SB_TAX_PICK ? texts.len() - 1 : 0;
+        for (local i = first; i < texts.len(); ++i) {
+            if (!GSStoryPage.UpdateElement(layout.rows[i], 0, texts[i])) {
                 reuse = false;
                 break;
             }
@@ -155,6 +158,12 @@ function DrawTaxPage(page, layout, texts, labels, entry, start, maximum)
             layout.rows.append(GSStoryPage.NewElement(page, GSStoryPage.SPET_TEXT, 0, text));
         foreach (i, label in labels) {
             if (label == null) continue;
+            if (label == GSText.STR_SB_TAX_PICK) {
+                layout.buttons[i] = GSStoryPage.NewElement(page, GSStoryPage.SPET_BUTTON_TILE,
+                    GSStoryPage.MakeTileButtonReference(GSStoryPage.SPBC_ORANGE, GSStoryPage.SPBF_NONE,
+                                                        GSStoryPage.SPBC_QUERY), GSText(label));
+                continue;
+            }
             local side = i % 2 == 0 ? GSStoryPage.SPBF_FLOAT_LEFT : GSStoryPage.SPBF_FLOAT_RIGHT;
             layout.buttons[i] = GSStoryPage.NewElement(page, GSStoryPage.SPET_BUTTON_PUSH,
                 GSStoryPage.MakePushButtonReference(GSStoryPage.SPBC_ORANGE, side), GSText(label));
@@ -163,6 +172,7 @@ function DrawTaxPage(page, layout, texts, labels, entry, start, maximum)
     layout.entry <- entry;
     layout.start <- start;
     layout.maximum <- maximum;
+    layout.detail <- detail;
     return layout;
 }
 
@@ -186,17 +196,23 @@ function StoryEditor::UpdateTaxHistoryPage(company)
 
     local texts = [end == 0 ? GSText(GSText.STR_SB_TAX_HISTORY_EMPTY)
                             : GSText(GSText.STR_SB_TAX_HISTORY_SUMMARY, end - start)];
+    if (company.tax_credit > 0) texts.append(GSText(GSText.STR_SB_TAX_BALANCE, company.tax_credit));
     for (local i = end - 1; i >= start; --i) {
         local entry = history[i];
         local date = TaxMonth(entry);
         texts.append(GSText(GSText.STR_SB_TAX_HISTORY_ROW, date,
                             entry.rail_road, entry.docks, entry.rebate, entry.total));
+        if (entry.rawin("adjustments")) {
+            local amounts = entry.adjustments;
+            texts.append(GSText(GSText.STR_SB_TAX_ADJUSTMENTS, amounts[0], amounts[1], amounts[2]));
+        }
+        if (entry.rawin("credit")) texts.append(GSText(GSText.STR_SB_TAX_CREDIT, entry.credit));
         texts.append(TaxGraph(entry, maximum, date));
     }
     local labels = [start > 0 ? GSText.STR_SB_TAX_HISTORY_OLDER : null,
                     company.tax_history_offset > 0 ? GSText.STR_SB_TAX_HISTORY_NEWER : null];
     company.history_layout = DrawTaxPage(company.sp_tax_history, company.history_layout, texts, labels,
-                                         end > 0 ? history[end - 1] : null, start, maximum);
+                                         end > 0 ? history[end - 1] : null, start, maximum, company.tax_credit);
     company.tax_history_previous_button = company.history_layout.buttons[0];
     company.tax_history_next_button = company.history_layout.buttons[1];
 }
@@ -251,12 +267,48 @@ function StoryEditor::UpdateTaxFundingPage(company)
                     company.tax_funding_offset > 0 ? GSText.STR_SB_TAX_HISTORY_NEWER : null,
                     start > 0 ? GSText.STR_SB_TAX_FUNDING_PREVIOUS_TOWNS : null,
                     end < count ? GSText.STR_SB_TAX_FUNDING_MORE_TOWNS : null];
+    local detail = null;
+    if (this.tax_enable && GetTaxSetting("tax_priorities")) {
+        labels.append(GSText.STR_SB_TAX_PICK);
+        local town = company.selected_town;
+        if (town == -2) {
+            texts.append(GSText(GSText.STR_SB_TAX_PICK_ERROR));
+            detail = -2;
+        } else if (town >= 0 && GSTown.IsValidTown(town)) {
+            local weight = company.fund_weights.rawin(town) ? company.fund_weights[town] : 1;
+            texts.append(GSText(GSText.STR_SB_TAX_WEIGHT, town, weight));
+            detail = town * 4 + weight;
+        }
+    }
     company.funding_layout = DrawTaxPage(company.sp_tax_funding, company.funding_layout, texts, labels,
-                                         entry, start, maximum);
+                                         entry, start, maximum, detail);
     company.tax_funding_previous_button = company.funding_layout.buttons[0];
     company.tax_funding_next_button = company.funding_layout.buttons[1];
     company.tax_funding_previous_towns_button = company.funding_layout.buttons[2];
     company.tax_funding_next_towns_button = company.funding_layout.buttons[3];
+}
+
+function StoryEditor::HandleFundingPick(companies, towns, event)
+{
+    if (!GetTaxSetting("tax_enable") || !GetTaxSetting("tax_priorities") || !GSMap.IsValidTile(event.GetTile())) return;
+    foreach (company in companies) {
+        if (company.id != event.GetCompanyID() || company.sp_tax_funding != event.GetStoryPageID()) continue;
+        local layout = company.funding_layout;
+        if (layout == null || layout.buttons.len() != 5 || layout.buttons[4] != event.GetElementID()
+                || !GSStoryPage.IsValidStoryPageElement(event.GetElementID())) return;
+        local id = GSTile.GetClosestTown(event.GetTile());
+        company.selected_town = -2;
+        foreach (town in towns) {
+            if (town.id != id || !town.is_monitored || town.contributor != company.id) continue;
+            if (!company.fund_weights.rawin(id)) company.fund_weights[id] <- 3;
+            else if (company.fund_weights[id] == 3) company.fund_weights[id] = 0;
+            else delete company.fund_weights[id];
+            company.selected_town = id;
+            break;
+        }
+        this.UpdateTaxFundingPage(company);
+        return;
+    }
 }
 
 function StoryEditor::HandleTaxButton(companies, event)

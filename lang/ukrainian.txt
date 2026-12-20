@@ -60,6 +60,20 @@ STR_SB_TAX_HISTORY_EMPTY            :Податок на інфраструкт�
 STR_SB_TAX_HISTORY_SUMMARY          :Показано місяців: {NUM}. Дати показують, коли стягнуто податок. Кожен # позначає підсумок відносно найбільшого рахунку на цій сторінці.
 STR_SB_TAX_DATE                     :{DATE_SHORT}
 STR_SB_TAX_PERIOD                   :{RAW_STRING}
+STR_SB_TAX_ADJUSTMENTS              :Неоподатковувані ділянки: {NUM}. Надбавка за перевищення порога до перерахунку: {CURRENCY_LONG}. Зупинка зростання: +{NUM}%.
+STR_SB_TAX_CREDIT                   :Використано податкових пільг за субсидії: {CURRENCY_LONG}
+STR_SB_TAX_BALANCE                  :Залишок податкових пільг за субсидії: {CURRENCY_LONG}
+STR_SB_TAX_PICK                     :Виберіть місто, щоб змінити його вагу: 1×, 3×, 0× (пауза)
+STR_SB_TAX_PICK_ERROR               :Виберіть відстежуване місто, у розвиток якого ваша компанія робить найбільший внесок.
+STR_SB_TAX_WEIGHT                   :{TOWN}: вага для майбутніх виплат: {NUM}×
+STR_SB_TAX_PAID_BOARD               :Податок на інфраструктуру за компаніями
+STR_SB_TAX_TOWN_BOARD               :Фінансування міст із податків від версії 1.4
+STR_SB_TAX_COMPANY                  :{COMPANY}
+STR_SB_TAX_TOWN                     :{TOWN}
+STR_STATISTICS_TAX_WORKS            :Громадські роботи в місті {TOWN}: рівень {NUM}
+STR_STATISTICS_TAX_PROGRESS         :{CURRENCY_LONG} / {CURRENCY_LONG}
+STR_NEWS_TAX_RATING                 :Громадські роботи в місті {TOWN}: місцевий рейтинг підвищено.
+STR_NEWS_TAX_HOUSES                 :Громадські роботи в місті {TOWN}: розширення міста оплачено.
 STR_SB_TAX_HISTORY_ROW              :{STRING1}: мережа {CURRENCY_LONG}, станції {CURRENCY_LONG}, повернення {CURRENCY_LONG}, разом {CURRENCY_LONG}
 STR_SB_TAX_HISTORY_LINE             :{STRING1}: {RAW_STRING}
 STR_SB_TAX_HOLIDAY                  :{STRING1}: {RAW_STRING}  Податкові канікули (0 %)

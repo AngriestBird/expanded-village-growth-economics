@@ -30,8 +30,9 @@ enum Statistics
  *      in-memory history already has this shape, so Save hands it over as it
  *      is and costs no per-row work under the save opcode budget
  *   3: optional introductory percent on bills, founding month and applied days
+ *   4: optional bill adjustments, company credits and town investment data
  */
-const TAX_SCHEMA_VERSION = 3;
+const TAX_SCHEMA_VERSION = 4;
 
 class Company
 {
@@ -47,6 +48,13 @@ class Company
     tax_history = null;
     founded_month = null;
     tax_days = 0;
+    tax_credit = 0;
+    fund_weights = null;
+    selected_town = -1;
+    stalled = null;
+    seed_days = null;
+    works = null;
+    works_goal = -1;
     history_layout = null;
     funding_layout = null;
     points_this_month = null; // population gained by contributed towns this month
@@ -68,6 +76,10 @@ class Company
     constructor(id, load_data)
     {
         this.id = id;
+        this.fund_weights = {};
+        this.stalled = {};
+        this.seed_days = {};
+        this.works = {};
         local date = GSDate.GetCurrentDate();
         this.founded_month = GSDate.GetYear(date) * 12 + GSDate.GetMonth(date);
 
@@ -90,6 +102,9 @@ class Company
             local company_data = ::CompanyDataTable[this.id];
             if (company_data.rawin("founded_month")) this.founded_month = company_data.founded_month;
             if (company_data.rawin("tax_days")) this.tax_days = company_data.tax_days;
+            foreach (name in ["tax_credit", "fund_weights", "stalled", "seed_days", "works", "works_goal"]) {
+                if (company_data.rawin(name)) this[name] = company_data[name];
+            }
             this.points = company_data.points;
             this.tax_paid = company_data.rawin("tax_paid") ? company_data.tax_paid : 0;
             this.tax_last_month = company_data.rawin("tax_last_month") ? company_data.tax_last_month : 0;
@@ -115,6 +130,11 @@ function Company::SavingCompanyData()
     company_data.points <- this.points;
     company_data.founded_month <- this.founded_month;
     company_data.tax_days <- this.tax_days;
+    if (this.tax_credit > 0) company_data.tax_credit <- this.tax_credit;
+    if (this.works_goal != -1) company_data.works_goal <- this.works_goal;
+    foreach (name in ["fund_weights", "stalled", "seed_days", "works"]) {
+        if (this[name].len() > 0) company_data[name] <- this[name];
+    }
     company_data.tax_paid <- this.tax_paid;
     company_data.tax_last_month <- this.tax_last_month;
     company_data.tax_rebate_last_month <- this.tax_rebate_last_month;
@@ -233,6 +253,7 @@ function Company::RemoveGUIGoals()
 {
     if (this.global_goal != null && GSGoal.IsValidGoal(this.global_goal))
         GSGoal.Remove(this.global_goal);
+    if (this.works_goal != -1 && GSGoal.IsValidGoal(this.works_goal)) GSGoal.Remove(this.works_goal);
 }
 
 function Company::AddPoints(points)
@@ -265,19 +286,18 @@ function Company::RecordTaxHistory(year, month, rail_road, docks, rebate, percen
 function Company::RecordTaxFunding(year, month, rows)
 {
     if (this.tax_history.len() == 0)
-        return;
+        return false;
 
     // ChargeTaxes only appends a history entry for companies that were
     // processed this month, so a mismatched tail means this call is stale
     local entry = this.tax_history[this.tax_history.len() - 1];
-    if (entry.year != year || entry.month != month)
-        return;
-
-    if (rows.len() == 0 || entry.rawin("funding")) return;
+    if (entry.year != year || entry.month != month || rows.len() == 0 || entry.rawin("funding"))
+        return false;
     entry.funding <- PackTaxFunding(rows);
     if (entry.funding.rawin("applied")) {
         foreach (days in entry.funding.applied) this.tax_days += days;
     }
+    return true;
 }
 
 function Company::MonthlyUpdateGUIGoals(towns)

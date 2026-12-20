@@ -50,6 +50,20 @@ STR_SB_TAX_HISTORY_EMPTY            :尚未徵收任何基礎設施稅。
 STR_SB_TAX_HISTORY_SUMMARY          :顯示月份：{NUM}。日期顯示徵稅時間。每個 # 表示相對於本頁最高帳單的總額。
 STR_SB_TAX_DATE                     :{DATE_SHORT}
 STR_SB_TAX_PERIOD                   :{RAW_STRING}
+STR_SB_TAX_ADJUSTMENTS              :免稅路段數：{NUM}。調整前的累進附加稅：{CURRENCY_LONG}。城鎮停滯附加稅：+{NUM}%。
+STR_SB_TAX_CREDIT                   :已使用的補貼抵稅額：{CURRENCY_LONG}
+STR_SB_TAX_BALANCE                  :可用的補貼抵稅額：{CURRENCY_LONG}
+STR_SB_TAX_PICK                     :選擇城鎮變更撥款權重：1 倍、3 倍、0 倍（暫停）
+STR_SB_TAX_PICK_ERROR               :請選擇受監控且貴公司貢獻最大的城鎮。
+STR_SB_TAX_WEIGHT                   :{TOWN}：日後撥款的權重為 {NUM} 倍
+STR_SB_TAX_PAID_BOARD               :各公司繳納的基礎設施稅
+STR_SB_TAX_TOWN_BOARD               :各城鎮自 1.4 版起獲得的稅款資助
+STR_SB_TAX_COMPANY                  :{COMPANY}
+STR_SB_TAX_TOWN                     :{TOWN}
+STR_STATISTICS_TAX_WORKS            :{TOWN}公共工程：第 {NUM} 階段
+STR_STATISTICS_TAX_PROGRESS         :{CURRENCY_LONG} / {CURRENCY_LONG}
+STR_NEWS_TAX_RATING                 :{TOWN}公共工程：當地評價提高。
+STR_NEWS_TAX_HOUSES                 :{TOWN}公共工程：城鎮擴建經費已到位。
 STR_SB_TAX_HISTORY_ROW              :{STRING1}：路網 {CURRENCY_LONG}，車站 {CURRENCY_LONG}，返還 {CURRENCY_LONG}，總計 {CURRENCY_LONG}
 STR_SB_TAX_HISTORY_LINE             :{STRING1}：{RAW_STRING}
 STR_SB_TAX_HOLIDAY                  :{STRING1}：{RAW_STRING}  免稅期 (0%)

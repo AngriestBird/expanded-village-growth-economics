@@ -258,7 +258,7 @@ class MainClass extends GSInfo
 
         AddSetting({
             name = "tax_news",
-            description = "Taxes: Announce first payment and holiday end",
+            description = "Taxes: Announce billing and public works milestones",
             default_value = 0,
             flags = CONFIG_BOOLEAN | CONFIG_INGAME});
 
@@ -270,6 +270,18 @@ class MainClass extends GSInfo
             hard_value = 5,
             custom_value = 3,
             flags = CONFIG_INGAME, min_value = 0, max_value = 1000, step_size = 1});
+
+        AddSetting({
+            name = "tax_free_pieces_per_town",
+            description = "Taxes: Free rail/road pieces per served town",
+            default_value = 0,
+            flags = CONFIG_INGAME, min_value = 0, max_value = 1000, step_size = 1});
+
+        AddSetting({
+            name = "tax_bracket_size",
+            description = "Taxes: Rail/road pieces per bracket (100/125/150%)",
+            default_value = 0,
+            flags = CONFIG_INGAME, min_value = 0, max_value = 100000, step_size = 100});
 
         AddSetting({
             name = "tax_dock_rate",
@@ -305,6 +317,12 @@ class MainClass extends GSInfo
             medium_value = 5,
             hard_value = 10,
             custom_value = 5,
+            flags = CONFIG_INGAME, min_value = 0, max_value = 100, step_size = 1});
+
+        AddSetting({
+            name = "tax_neglect_surcharge",
+            description = "Taxes: Extra per town stopped over 3 months [%]",
+            default_value = 0,
             flags = CONFIG_INGAME, min_value = 0, max_value = 100, step_size = 1});
 
         AddSetting({
@@ -346,6 +364,28 @@ class MainClass extends GSInfo
                     _0 = "Equal shares",
                     _1 = "By population",
                     _2 = "Smallest towns first"});
+
+        AddSetting({
+            name = "tax_priorities",
+            description = "Taxes: Let companies change town funding weights",
+            default_value = 0, flags = CONFIG_BOOLEAN});
+
+        AddSetting({
+            name = "tax_rankings",
+            description = "Taxes: Public company and town rankings",
+            default_value = 0, flags = CONFIG_BOOLEAN});
+
+        AddSetting({
+            name = "tax_subsidy_credit_months",
+            description = "Taxes: Credit per script subsidy [months]",
+            default_value = 0,
+            flags = CONFIG_NONE, min_value = 0, max_value = 12, step_size = 1});
+
+        AddSetting({
+            name = "tax_public_works",
+            description = "Taxes: Funding per public works tier [thousands]",
+            default_value = 0,
+            flags = CONFIG_NONE, min_value = 0, max_value = 10000, step_size = 1});
 
         for (local i = 1; i <= 6; i++) {
             AddSetting({

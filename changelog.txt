@@ -1,6 +1,6 @@
 Expanded Village Growth + Economics Changelog
 
-Version 1.4.0 (unreleased)
+Version 1.4.0 (2026-12-20)
 - added: optional tax holiday for new companies. The rate increases over
   the same number of months after the holiday ends. Off by default
 - added: optional company news for the first payment, end of a holiday

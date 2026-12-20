@@ -339,6 +339,27 @@ if (sorted != null) {
     CheckEqual("subsidy sorting keeps unmonitored town", sorted.not_monitored[0], 3);
 }
 
+print("Fastest-growing town goal\n");
+local goal_company = TestCompany(0);
+local zero_days = CheckedTown(84, 600, true);
+local five_days = CheckedTown(85, 600, true);
+zero_days.tgr_average = 0;
+five_days.tgr_average = 5;
+local fastest = Statistics.FASTEST_GROWING_TOWN;
+goal_company.MonthlyUpdateGUIGoals([five_days, zero_days]);
+CheckEqual("eligible zero-day town outranks five days",
+           ::stub_goal_progress[goal_company.statistics[fastest]].values[0], 0);
+goal_company.MonthlyUpdateGUIGoals([zero_days]);
+Check("a lone eligible zero-day town retains its goal", GSGoal.IsValidGoal(goal_company.statistics[fastest]));
+
+zero_days.allowGrowth = false;
+goal_company.MonthlyUpdateGUIGoals([zero_days, five_days]);
+CheckEqual("stopped zero-day town cannot win",
+           ::stub_goal_progress[goal_company.statistics[fastest]].values[0], 5);
+five_days.tgr_average = null;
+goal_company.MonthlyUpdateGUIGoals([zero_days, five_days]);
+Check("stopped and unsampled towns give no fastest goal", !GSGoal.IsValidGoal(goal_company.statistics[fastest]));
+
 print("ChargeTaxes end to end\n");
 ::stub_population[60] <- 600;
 ::stub_population[61] <- 1000;

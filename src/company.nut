@@ -307,7 +307,7 @@ function Company::MonthlyUpdateGUIGoals(towns)
             biggest_town = town.id;
         }
 
-        if (town.tgr_average != null && town.tgr_average > 0 && town.tgr_average < fastest_growth && town.allowGrowth) {
+        if (town.tgr_average != null && town.tgr_average >= 0 && town.tgr_average < fastest_growth && town.allowGrowth) {
             fastest_growth = town.tgr_average;
             fastest_growth_town = town.id;
         }

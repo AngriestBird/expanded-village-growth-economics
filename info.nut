@@ -251,6 +251,18 @@ class MainClass extends GSInfo
             flags = CONFIG_BOOLEAN | CONFIG_INGAME});
 
         AddSetting({
+            name = "tax_holiday_months",
+            description = "Taxes: New company tax holiday [months]",
+            default_value = 0,
+            flags = CONFIG_NONE, min_value = 0, max_value = 60, step_size = 1});
+
+        AddSetting({
+            name = "tax_news",
+            description = "Taxes: Announce first payment and holiday end",
+            default_value = 0,
+            flags = CONFIG_BOOLEAN | CONFIG_INGAME});
+
+        AddSetting({
             name = "tax_rate",
             description = "Taxes: Rate per rail/road piece",
             easy_value = 2,

@@ -567,39 +567,14 @@ function MainClass::ManageTowns()
             managed_by_contributor[town.contributor].append(town);
         }
 
-        local tax_funding = {};
+        monthly_settings.tax_funding <- {};
         local funding_rows = {};
         if (month_changed) {
             ChargeTaxes(this.companies, managed_by_contributor, date);
-
-            // Split each company's net tax between its growth-managed towns;
-            // each share buys growth days for that town this month, and the
-            // breakdown is recorded for the tax funding story page
-            local growth_boost = GetTaxSetting("tax_growth_boost");
-            local split_mode = GetTaxSetting("tax_split_mode");
-            foreach (company in this.companies) {
-                // SplitTaxFunding would return nothing; skip the per-town GS calls too
-                if (company.tax_last_month <= 0 || growth_boost <= 0)
-                    continue;
-
-                local contributed = managed_by_contributor.rawin(company.id)
-                                    ? managed_by_contributor[company.id] : [];
-                local rows = SplitTaxFunding(company.tax_last_month, TownFundingEntries(contributed),
-                                             growth_boost, split_mode);
-                if (rows.len() == 0)
-                    continue;
-
-                local days_by_town = {};
-                foreach (row in rows) {
-                    if (row.days > 0)
-                        days_by_town[row.town_id] <- row.days;
-                }
-                if (days_by_town.len() > 0)
-                    tax_funding[company.id] <- days_by_town;
-                funding_rows[company.id] <- rows;
-            }
+            funding_rows = AllocateTaxFunding(this.companies, managed_by_contributor, monthly_settings.tax_funding);
+            foreach (company in this.companies)
+                company.points_this_month = 0;
         }
-        monthly_settings.tax_funding <- tax_funding;
 
         // Update each town, bucketing by the fresh contributor for the GUI pass
         local gui_towns_by_contributor = {};
@@ -630,17 +605,13 @@ function MainClass::ManageTowns()
             company.RecordTaxFunding(year, month, funding_rows[company.id]);
         }
 
-        // Reset the monthly growth accumulator after the tax rebate has read it
-        if (month_changed) {
-            foreach (company in this.companies)
-                company.points_this_month = 0;
-        }
-
         foreach (company in this.companies) {
             company.MonthlyUpdateGUIGoals(gui_towns_by_contributor.rawin(company.id)
                                           ? gui_towns_by_contributor[company.id] : []);
-            this.story_editor.UpdateTaxHistoryPage(company);
-            this.story_editor.UpdateTaxFundingPage(company);
+            if (month_changed && this.story_editor.tax_enable) {
+                this.story_editor.UpdateTaxHistoryPage(company);
+                this.story_editor.UpdateTaxFundingPage(company);
+            }
         }
 
         this.current_month = month;

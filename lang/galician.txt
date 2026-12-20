@@ -5,6 +5,7 @@ STR_TOWNSIGN_DAYS           :días
 STR_TOWNSIGN_MINUTES        :minutos
 STR_TOWNSIGN_SECONDS        :segundos
 STR_TOWNSIGN_NOTGROWING     :Non medrando
+STR_TOWNSIGN_FUNDED         :{NUM} {STRING} [-{NUM}d]
 
 ##### CARGO CATEGORIES #####
 STR_CARGOCAT_LABEL_0     :Servizos públicos
@@ -47,13 +48,19 @@ STR_SB_WELCOME_TAX                  :{SILVER}O imposto sobre as infraestruturas{
 STR_SB_TAX_HISTORY_TITLE            :Historial de impostos
 STR_SB_TAX_HISTORY_EMPTY            :Aínda non se cobrou ningún imposto sobre as infraestruturas.
 STR_SB_TAX_HISTORY_SUMMARY          :Meses amosados: {NUM}. As datas indican cando se cobrou o imposto. Cada # marca o total en relación coa factura máis alta desta páxina.
-STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}: rede {CURRENCY_LONG}, estacións {CURRENCY_LONG}, bonificación {CURRENCY_LONG}, total {CURRENCY_LONG}
-STR_SB_TAX_HISTORY_LINE             :{NUM}/{NUM}: {RAW_STRING}
+STR_SB_TAX_DATE                     :{DATE_SHORT}
+STR_SB_TAX_PERIOD                   :{RAW_STRING}
+STR_SB_TAX_HISTORY_ROW              :{STRING1}: rede {CURRENCY_LONG}, estacións {CURRENCY_LONG}, bonificación {CURRENCY_LONG}, total {CURRENCY_LONG}
+STR_SB_TAX_HISTORY_LINE             :{STRING1}: {RAW_STRING}
+STR_SB_TAX_HOLIDAY                  :{STRING1}: {RAW_STRING}  Exención temporal (0 %)
+STR_SB_TAX_RAMP                     :{STRING1}: {RAW_STRING}  Taxa inicial: {NUM} %
+STR_NEWS_TAX_FIRST                  :Primeiro pagamento do imposto sobre as infraestruturas: {CURRENCY_LONG}. Consulta o Historial de impostos no libro de historia.
+STR_NEWS_TAX_RESUMES                :Rematou a exención temporal. Este mes: {NUM}% da taxa habitual. Imposto pagado: {CURRENCY_LONG}.
 STR_SB_TAX_HISTORY_OLDER            :Máis antigo
 STR_SB_TAX_HISTORY_NEWER            :Máis recente
 STR_SB_TAX_FUNDING_TITLE            :Financiamento de impostos por vila
 STR_SB_TAX_FUNDING_EMPTY            :Aínda non se financiou ningún crecemento de vila cos impostos.
-STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}: {CURRENCY_LONG} de impostos, repartidos entre {NUM} vilas
+STR_SB_TAX_FUNDING_MONTH            :{STRING1}: {CURRENCY_LONG} de impostos, repartidos entre {NUM} vilas
 STR_SB_TAX_FUNDING_TOWN             :  {TOWN}: {NUM}% ({CURRENCY_LONG}, {NUM} días de crecemento)
 STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}: {NUM}% ({CURRENCY_LONG}, {NUM} días de crecemento comprados, {NUM} aplicados)
 STR_SB_TAX_FUNDING_PREVIOUS_TOWNS   :Vilas anteriores
@@ -85,11 +92,14 @@ STR_STATISTICS_TAX_HISTORY              :{BLACK}Historial de impostos{ORANGE}
 STR_STATISTICS_TAX_HISTORY_OPEN         :{SILVER}Abrir o libro de historia{ORANGE}
 STR_STATISTICS_TAX_FUNDING              :{BLACK}Financiamento de impostos por vila{ORANGE}
 STR_STATISTICS_TAX_FUNDING_OPEN         :{SILVER}Abrir o libro de historia{ORANGE}
+STR_STATISTICS_TAX_DAYS                 :{BLACK}Días de crecemento aplicados desde a 1.4{ORANGE}
 
 ##### TOWNBOX #####
 STR_TOWNBOX_CONTRIBUTOR         :Poboación máxima acadada: {SILVER}{NUM}{BLACK}{} * {SILVER}{COMPANY}{BLACK}
 STR_TOWNBOX_NO_CONTRIBUTOR      :Poboación máxima acadada: {SILVER}{NUM}{BLACK}{STRING}
 
+STR_TOWNBOX_CATEGORY_FUNDED     :Financiamento de impostos: {NUM} días menos na mostra deste mes{}Información da carga : dispoñible / requerida
+STR_TOWNBOX_CARGO_FUNDED        :Financiamento de impostos: {NUM} días menos na mostra deste mes{}Categorías de carga :
 STR_TOWNBOX_CATEGORY            :Información da carga : dispoñible / requerida{STRING}
 STR_TOWNBOX_CATEGORY_STOP       :Non se transporta o suficiente :{} * {RED}{CARGO_LIST}{BLACK}{}Información da carga :  dispoñible / requerida
 STR_TOWNBOX_CATEGORY_LOW        :Non hai suficiente infraestrutura de transporte :{} * {SILVER}{CARGO_LIST}{BLACK}{}Información da carga :  dispoñible / requerida

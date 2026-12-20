@@ -15,6 +15,7 @@ enum Statistics
     TAX_DOCK_LAST_MONTH,
     TAX_HISTORY,
     TAX_FUNDING,
+    TAX_DAYS,
     END
 }
 
@@ -28,8 +29,9 @@ enum Statistics
  *      ({ towns, portions, days, applied }, applied only when recorded). The
  *      in-memory history already has this shape, so Save hands it over as it
  *      is and costs no per-row work under the save opcode budget
+ *   3: optional introductory percent on bills, founding month and applied days
  */
-const TAX_SCHEMA_VERSION = 2;
+const TAX_SCHEMA_VERSION = 3;
 
 class Company
 {
@@ -43,6 +45,10 @@ class Company
     tax_rail_road_last_month = null;
     tax_dock_last_month = null;
     tax_history = null;
+    founded_month = null;
+    tax_days = 0;
+    history_layout = null;
+    funding_layout = null;
     points_this_month = null; // population gained by contributed towns this month
     statistics = null;      // contains texts for statistics in goal gui
     global_goal = null;     // global goal showing achieved points in the goal gui
@@ -62,6 +68,8 @@ class Company
     constructor(id, load_data)
     {
         this.id = id;
+        local date = GSDate.GetCurrentDate();
+        this.founded_month = GSDate.GetYear(date) * 12 + GSDate.GetMonth(date);
 
         if (!load_data)
         {
@@ -80,6 +88,8 @@ class Company
         else
         {
             local company_data = ::CompanyDataTable[this.id];
+            if (company_data.rawin("founded_month")) this.founded_month = company_data.founded_month;
+            if (company_data.rawin("tax_days")) this.tax_days = company_data.tax_days;
             this.points = company_data.points;
             this.tax_paid = company_data.rawin("tax_paid") ? company_data.tax_paid : 0;
             this.tax_last_month = company_data.rawin("tax_last_month") ? company_data.tax_last_month : 0;
@@ -103,6 +113,8 @@ function Company::SavingCompanyData()
 {
     local company_data = {};
     company_data.points <- this.points;
+    company_data.founded_month <- this.founded_month;
+    company_data.tax_days <- this.tax_days;
     company_data.tax_paid <- this.tax_paid;
     company_data.tax_last_month <- this.tax_last_month;
     company_data.tax_rebate_last_month <- this.tax_rebate_last_month;
@@ -204,25 +216,6 @@ function Company::InitGUIGoals()
     this.statistics[Statistics.NUM_NOT_GROWING_TOWNS] = GSGoal.New(this.id, GSText(GSText.STR_STATISTICS_NOT_GROWING), GSGoal.GT_NONE, 0);
     GSGoal.SetProgress(this.statistics[Statistics.NUM_NOT_GROWING_TOWNS], GSText(GSText.STR_NUM, 0));
 
-    this.UpdateTaxStatistic(Statistics.TAX_PAID, GSText.STR_STATISTICS_TAX_PAID,
-                            GSText(GSText.STR_CURRENCY, this.tax_paid));
-    this.UpdateTaxStatistic(Statistics.TAX_PAID_LAST_MONTH, GSText.STR_STATISTICS_TAX_LAST_MONTH,
-                            GSText(GSText.STR_CURRENCY, this.tax_last_month));
-    this.UpdateTaxStatistic(Statistics.TAX_REBATE_LAST_MONTH, GSText.STR_STATISTICS_TAX_REBATE,
-                            GSText(GSText.STR_CURRENCY, this.tax_rebate_last_month));
-    this.UpdateTaxStatistic(Statistics.TAX_RAIL_ROAD_PAID, GSText.STR_STATISTICS_TAX_RAIL_ROAD_PAID,
-                            GSText(GSText.STR_CURRENCY, this.tax_rail_road_paid));
-    this.UpdateTaxStatistic(Statistics.TAX_DOCK_PAID, GSText.STR_STATISTICS_TAX_DOCK_PAID,
-                            GSText(GSText.STR_CURRENCY, this.tax_dock_paid));
-    this.UpdateTaxStatistic(Statistics.TAX_RAIL_ROAD_LAST_MONTH, GSText.STR_STATISTICS_TAX_RAIL_ROAD_LAST_MONTH,
-                            GSText(GSText.STR_CURRENCY, this.tax_rail_road_last_month));
-    this.UpdateTaxStatistic(Statistics.TAX_DOCK_LAST_MONTH, GSText.STR_STATISTICS_TAX_DOCK_LAST_MONTH,
-                            GSText(GSText.STR_CURRENCY, this.tax_dock_last_month));
-    this.UpdateTaxStatistic(Statistics.TAX_HISTORY, GSText.STR_STATISTICS_TAX_HISTORY,
-                            GSText(GSText.STR_STATISTICS_TAX_HISTORY_OPEN));
-    this.UpdateTaxStatistic(Statistics.TAX_FUNDING, GSText.STR_STATISTICS_TAX_FUNDING,
-                            GSText(GSText.STR_STATISTICS_TAX_FUNDING_OPEN));
-
     // Reset to previous settings
     GSGameSettings.SetValue("construction.command_pause_level", pause_level);
 
@@ -249,7 +242,7 @@ function Company::AddPoints(points)
     this.points_this_month += gain;
 }
 
-function Company::RecordTaxHistory(year, month, rail_road, docks, rebate)
+function Company::RecordTaxHistory(year, month, rail_road, docks, rebate, percent = 100)
 {
     this.tax_history.append({
         year = year,
@@ -260,6 +253,7 @@ function Company::RecordTaxHistory(year, month, rail_road, docks, rebate)
         total = rail_road + docks
     });
 
+    if (percent < 100) this.tax_history.top().percent <- percent;
     if (this.tax_history.len() > 36)
         this.tax_history.remove(0);
 }
@@ -279,8 +273,11 @@ function Company::RecordTaxFunding(year, month, rows)
     if (entry.year != year || entry.month != month)
         return;
 
-    if (rows.len() > 0)
-        entry.funding <- PackTaxFunding(rows);
+    if (rows.len() == 0 || entry.rawin("funding")) return;
+    entry.funding <- PackTaxFunding(rows);
+    if (entry.funding.rawin("applied")) {
+        foreach (days in entry.funding.applied) this.tax_days += days;
+    }
 }
 
 function Company::MonthlyUpdateGUIGoals(towns)
@@ -360,9 +357,22 @@ function Company::MonthlyUpdateGUIGoals(towns)
     GSGoal.SetProgress(this.statistics[Statistics.AVERAGE_CATEGORY], GSText(GSText.STR_COMMA, average_category));
     GSGoal.SetProgress(this.statistics[Statistics.NUM_TOWNS], GSText(GSText.STR_NUM, num_towns));
     GSGoal.SetProgress(this.statistics[Statistics.NUM_NOT_GROWING_TOWNS], GSText(GSText.STR_NUM, num_not_growing_towns));
-    GSGoal.SetProgress(this.statistics[Statistics.TAX_PAID], GSText(GSText.STR_CURRENCY, this.tax_paid));
+    this.UpdateTaxGoals();
+}
 
-    // Create missing tax statistics from older saves.
+function Company::UpdateTaxGoals()
+{
+    if (this.statistics == null) return;
+    if (!GetTaxSetting("tax_enable") && this.tax_history.len() == 0) {
+        for (local i = Statistics.TAX_PAID; i < Statistics.END; ++i) {
+            if (this.statistics[i] == -1) continue;
+            if (GSGoal.IsValidGoal(this.statistics[i])) GSGoal.Remove(this.statistics[i]);
+            this.statistics[i] = -1;
+        }
+        return;
+    }
+    this.UpdateTaxStatistic(Statistics.TAX_PAID, GSText.STR_STATISTICS_TAX_PAID,
+                            GSText(GSText.STR_CURRENCY, this.tax_paid));
     this.UpdateTaxStatistic(Statistics.TAX_PAID_LAST_MONTH, GSText.STR_STATISTICS_TAX_LAST_MONTH,
                             GSText(GSText.STR_CURRENCY, this.tax_last_month));
     this.UpdateTaxStatistic(Statistics.TAX_REBATE_LAST_MONTH, GSText.STR_STATISTICS_TAX_REBATE,
@@ -375,6 +385,9 @@ function Company::MonthlyUpdateGUIGoals(towns)
                             GSText(GSText.STR_CURRENCY, this.tax_rail_road_last_month));
     this.UpdateTaxStatistic(Statistics.TAX_DOCK_LAST_MONTH, GSText.STR_STATISTICS_TAX_DOCK_LAST_MONTH,
                             GSText(GSText.STR_CURRENCY, this.tax_dock_last_month));
+    if (this.tax_days > 0)
+        this.UpdateTaxStatistic(Statistics.TAX_DAYS, GSText.STR_STATISTICS_TAX_DAYS,
+                                GSText(GSText.STR_NUM, this.tax_days));
     this.UpdateTaxStatistic(Statistics.TAX_HISTORY, GSText.STR_STATISTICS_TAX_HISTORY,
                             GSText(GSText.STR_STATISTICS_TAX_HISTORY_OPEN));
     if (this.sp_tax_history != null && GSStoryPage.IsValidStoryPage(this.sp_tax_history))

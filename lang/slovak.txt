@@ -5,6 +5,7 @@ STR_TOWNSIGN_DAYS           :dní
 STR_TOWNSIGN_MINUTES        :minút
 STR_TOWNSIGN_SECONDS        :sekúnd
 STR_TOWNSIGN_NOTGROWING     :Mesto nerastie
+STR_TOWNSIGN_FUNDED         :{NUM} {STRING} [-{NUM}d]
 
 ##### CARGO CATEGORIES #####
 STR_CARGOCAT_LABEL_0     :Verejné služby
@@ -50,13 +51,19 @@ STR_SB_WELCOME_TAX                  :{SILVER}Daň z infraštruktúry{BLACK} zah�
 STR_SB_TAX_HISTORY_TITLE            :História daní
 STR_SB_TAX_HISTORY_EMPTY            :Zatiaľ nebola účtovaná žiadna daň z infraštruktúry.
 STR_SB_TAX_HISTORY_SUMMARY          :Zobrazené mesiace: {NUM}. Dátumy ukazujú, kedy bola daň účtovaná. Každý # označuje celkovú sumu vzhľadom na najvyšší účet na tejto stránke.
-STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}: sieť {CURRENCY_LONG}, stanice {CURRENCY_LONG}, zľava {CURRENCY_LONG}, spolu {CURRENCY_LONG}
-STR_SB_TAX_HISTORY_LINE             :{NUM}/{NUM}: {RAW_STRING}
+STR_SB_TAX_DATE                     :{DATE_SHORT}
+STR_SB_TAX_PERIOD                   :{RAW_STRING}
+STR_SB_TAX_HISTORY_ROW              :{STRING1}: sieť {CURRENCY_LONG}, stanice {CURRENCY_LONG}, zľava {CURRENCY_LONG}, spolu {CURRENCY_LONG}
+STR_SB_TAX_HISTORY_LINE             :{STRING1}: {RAW_STRING}
+STR_SB_TAX_HOLIDAY                  :{STRING1}: {RAW_STRING}  Daňové prázdniny (0 %)
+STR_SB_TAX_RAMP                     :{STRING1}: {RAW_STRING}  Úvodná sadzba: {NUM} %
+STR_NEWS_TAX_FIRST                  :Prvá platba dane z infraštruktúry: {CURRENCY_LONG}. Pozri Históriu daní v knihe príbehov.
+STR_NEWS_TAX_RESUMES                :Daňové prázdniny skončili. Tento mesiac: {NUM}% bežnej sadzby. Zaplatená daň: {CURRENCY_LONG}.
 STR_SB_TAX_HISTORY_OLDER            :Staršie
 STR_SB_TAX_HISTORY_NEWER            :Novšie
 STR_SB_TAX_FUNDING_TITLE            :Financovanie z daní podľa miest
 STR_SB_TAX_FUNDING_EMPTY            :Žiadny rast miest zatiaľ nebol financovaný z daní.
-STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}: {CURRENCY_LONG} na daniach, rozdelené na {NUM} miest
+STR_SB_TAX_FUNDING_MONTH            :{STRING1}: {CURRENCY_LONG} na daniach, rozdelené na {NUM} miest
 STR_SB_TAX_FUNDING_TOWN             :  {TOWN}: {NUM}% ({CURRENCY_LONG}, {NUM} rastových dní)
 STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}: {NUM}% ({CURRENCY_LONG}, {NUM} rastových dní kúpených, {NUM} uplatnených)
 STR_SB_TAX_FUNDING_PREVIOUS_TOWNS   :Predchádzajúce mestá
@@ -88,11 +95,14 @@ STR_STATISTICS_TAX_HISTORY              :{BLACK}História daní{ORANGE}
 STR_STATISTICS_TAX_HISTORY_OPEN         :{SILVER}Otvoriť knihu príbehov{ORANGE}
 STR_STATISTICS_TAX_FUNDING              :{BLACK}Financovanie z daní podľa miest{ORANGE}
 STR_STATISTICS_TAX_FUNDING_OPEN         :{SILVER}Otvoriť knihu príbehov{ORANGE}
+STR_STATISTICS_TAX_DAYS                 :{BLACK}Rastové dni uplatnené od 1.4{ORANGE}
 
 ##### TOWNBOX #####
 STR_TOWNBOX_CONTRIBUTOR         :Najvyššia dosiahnutá populácia {SILVER}{NUM}{BLACK}{} * {SILVER}{COMPANY}{BLACK}
 STR_TOWNBOX_NO_CONTRIBUTOR      :Najvyššia dosiahnutá populácia {SILVER}{NUM}{BLACK}{STRING}
 
+STR_TOWNBOX_CATEGORY_FUNDED     :Financovanie z daní: o {NUM} dní menej v mesačnej vzorke{}Štatistika dovozu : dostupné / požadované
+STR_TOWNBOX_CARGO_FUNDED        :Financovanie z daní: o {NUM} dní menej v mesačnej vzorke{}Kategórie nákladu :
 STR_TOWNBOX_CATEGORY            :Štatistika dovozu : dostupné / požadované{STRING}
 STR_TOWNBOX_CATEGORY_STOP       :Nefunkčný vývoz z mesta :{} * {RED}{CARGO_LIST}{BLACK}{}Štatistika dovozu : dostupné / požadované
 STR_TOWNBOX_CATEGORY_LOW        :Nedostatočná infraštruktúra dopravy :{} * {SILVER}{CARGO_LIST}{BLACK}{}Štatistika dovozu : dostupné / požadované

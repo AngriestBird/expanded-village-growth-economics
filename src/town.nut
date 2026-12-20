@@ -7,7 +7,8 @@ class GoalTown
     id = null;                  // Town id
     sign_id = null;             // Id for extra text under town name
     sign_growth_rate = null;    // Last growth rate rendered on the sign (transient, skips unchanged redraws)
-    funding_applied = null;     // Growth days the tax funding took off this month's sample (transient)
+    funding_applied = 0;        // Growth days taken off this month's sample
+    sign_funding = null;        // Last reduction rendered on the sign
     contributor = null;         // company that contributed most to the growth of this town in the last month
     max_population = null;      // maximum achieved population of this town
     is_monitored = null;        // Whether the town is already under monitoring. True if town exchanges pax.
@@ -68,6 +69,8 @@ class GoalTown
             this.is_monitored = ::TownDataTable[this.id].is_monitored;
             this.allowGrowth = ::TownDataTable[this.id].allowGrowth;
             this.last_delivery = ::TownDataTable[this.id].last_delivery;
+            if (this.is_monitored && ::TownDataTable[this.id].rawin("funding_applied"))
+                this.funding_applied = ::TownDataTable[this.id].funding_applied;
             this.town_goals_cat = ::TownDataTable[this.id].town_goals_cat;
             this.town_supplied_cat = ::TownDataTable[this.id].town_supplied_cat;
             this.town_stockpiled_cat = ::TownDataTable[this.id].town_stockpiled_cat;
@@ -126,6 +129,7 @@ function GoalTown::SavingTownData()
     town_data.is_monitored <- this.is_monitored;
     town_data.allowGrowth <- this.allowGrowth;
     town_data.last_delivery <- this.last_delivery;
+    if (this.funding_applied > 0) town_data.funding_applied <- this.funding_applied;
     town_data.town_goals_cat <- this.town_goals_cat;
     town_data.town_supplied_cat <- this.town_supplied_cat;
     town_data.town_stockpiled_cat <- this.town_stockpiled_cat;
@@ -151,6 +155,7 @@ function GoalTown::MonthlyCheckTown(settings)
         return false;
     }
 
+    this.funding_applied = 0;
     // Clearing the arrays
     this.town_supplied_cat = array(::CargoCatNum, 0);
     this.town_goals_cat = array(::CargoCatNum, 0);
@@ -160,6 +165,7 @@ function GoalTown::MonthlyCheckTown(settings)
         this.CheckMonitoring(this.is_monitored, settings.valid_companies, settings.monitoring_timeout);
         this.contributor = -1;
         GSTown.SetGrowthRate(this.id, GSTown.TOWN_GROWTH_NORMAL);
+        if (this.is_monitored) this.UpdateSignText();
         return false;
     }
 
@@ -494,9 +500,11 @@ function GoalTown::UpdateSignText()
     if (::SettingsTable.use_town_sign) {
         local growth_rate = GSTown.GetGrowthRate(this.id);
         // Skip the redraw when the displayed growth rate hasn't changed
-        if (GSSign.IsValidSign(this.sign_id) && growth_rate == this.sign_growth_rate)
+        if (GSSign.IsValidSign(this.sign_id) && growth_rate == this.sign_growth_rate
+                && this.sign_funding == this.funding_applied)
             return;
         this.sign_growth_rate = growth_rate;
+        this.sign_funding = this.funding_applied;
 
         local sign_text = TownSignText(growth_rate);
         if (GSSign.IsValidSign(this.sign_id)) {

@@ -57,13 +57,13 @@ STR_SB_WELCOME_TAX                  :{SILVER}Infrastructure tax{BLACK} covers {O
 STR_SB_TAX_HISTORY_TITLE            :Tax history
 STR_SB_TAX_HISTORY_EMPTY            :No infrastructure tax has been charged yet.
 STR_SB_TAX_HISTORY_SUMMARY          :Months shown: {NUM}. Dates show when tax was charged. Each # marks the total relative to the highest bill on this page.
-STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}: network {CURRENCY_LONG}, stations {CURRENCY_LONG}, rebate {CURRENCY_LONG}, total {CURRENCY_LONG}
-STR_SB_TAX_HISTORY_LINE             :{NUM}/{NUM}: {RAW_STRING}
+STR_SB_TAX_HISTORY_ROW              :{STRING1}: network {CURRENCY_LONG}, stations {CURRENCY_LONG}, rebate {CURRENCY_LONG}, total {CURRENCY_LONG}
+STR_SB_TAX_HISTORY_LINE             :{STRING1}: {RAW_STRING}
 STR_SB_TAX_HISTORY_OLDER            :Older
 STR_SB_TAX_HISTORY_NEWER            :Newer
 STR_SB_TAX_FUNDING_TITLE            :Tax funding by town
 STR_SB_TAX_FUNDING_EMPTY            :No town growth has been funded by taxes yet.
-STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}: {CURRENCY_LONG} tax, split between {NUM} towns
+STR_SB_TAX_FUNDING_MONTH            :{STRING1}: {CURRENCY_LONG} tax, split between {NUM} towns
 STR_SB_TAX_FUNDING_TOWN             :  {TOWN}: {NUM}% ({CURRENCY_LONG}, {NUM} growth days)
 STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}: {NUM}% ({CURRENCY_LONG}, {NUM} growth days bought, {NUM} applied)
 STR_SB_TAX_FUNDING_PREVIOUS_TOWNS   :Previous towns
@@ -212,3 +212,15 @@ STR_SILVER                      :{SILVER}
 
 STR_EMPTY                       :
 STR_STRING                      :{STRING}
+
+##### 1.4: append new strings to preserve IDs in saved goals and town text #####
+STR_TOWNSIGN_FUNDED                 :{NUM} {STRING} [-{NUM}d]
+STR_SB_TAX_DATE                     :{DATE_SHORT}
+STR_SB_TAX_PERIOD                   :{RAW_STRING}
+STR_SB_TAX_HOLIDAY                  :{STRING1}: {RAW_STRING}  Tax holiday (0%)
+STR_SB_TAX_RAMP                     :{STRING1}: {RAW_STRING}  Introductory rate: {NUM}%
+STR_NEWS_TAX_FIRST                  :First infrastructure tax payment: {CURRENCY_LONG}. See Tax history in the Story Book.
+STR_NEWS_TAX_RESUMES                :Tax holiday over. This month: {NUM}% of the usual rate. Tax paid: {CURRENCY_LONG}.
+STR_STATISTICS_TAX_DAYS             :{BLACK}Growth days applied since 1.4{ORANGE}
+STR_TOWNBOX_CATEGORY_FUNDED         :Tax funding: {NUM} days off this month's sample{}Cargo information : available / required
+STR_TOWNBOX_CARGO_FUNDED            :Tax funding: {NUM} days off this month's sample{}Cargo categories :

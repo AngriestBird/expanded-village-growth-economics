@@ -5,6 +5,7 @@ STR_TOWNSIGN_DAYS           :dni
 STR_TOWNSIGN_MINUTES        :minuty
 STR_TOWNSIGN_SECONDS        :sekund
 STR_TOWNSIGN_NOTGROWING     :Nie rośnie
+STR_TOWNSIGN_FUNDED         :{NUM} {STRING} [-{NUM}d]
 
 ##### CARGO CATEGORIES #####
 STR_CARGOCAT_LABEL_0     :Transport publiczny
@@ -38,13 +39,19 @@ STR_SB_WELCOME_TAX                  :{SILVER}Podatek od infrastruktury{BLACK} ob
 STR_SB_TAX_HISTORY_TITLE            :Historia podatków
 STR_SB_TAX_HISTORY_EMPTY            :Nie naliczono jeszcze żadnego podatku od infrastruktury.
 STR_SB_TAX_HISTORY_SUMMARY          :Wyświetlone miesiące: {NUM}. Daty pokazują, kiedy naliczono podatek. Każdy # oznacza sumę względem najwyższego rachunku na tej stronie.
-STR_SB_TAX_HISTORY_ROW              :{NUM}/{NUM}: sieć {CURRENCY_LONG}, stacje {CURRENCY_LONG}, rabat {CURRENCY_LONG}, razem {CURRENCY_LONG}
-STR_SB_TAX_HISTORY_LINE             :{NUM}/{NUM}: {RAW_STRING}
+STR_SB_TAX_DATE                     :{DATE_SHORT}
+STR_SB_TAX_PERIOD                   :{RAW_STRING}
+STR_SB_TAX_HISTORY_ROW              :{STRING1}: sieć {CURRENCY_LONG}, stacje {CURRENCY_LONG}, rabat {CURRENCY_LONG}, razem {CURRENCY_LONG}
+STR_SB_TAX_HISTORY_LINE             :{STRING1}: {RAW_STRING}
+STR_SB_TAX_HOLIDAY                  :{STRING1}: {RAW_STRING}  Wakacje podatkowe (0%)
+STR_SB_TAX_RAMP                     :{STRING1}: {RAW_STRING}  Stawka początkowa: {NUM}%
+STR_NEWS_TAX_FIRST                  :Pierwsza płatność podatku od infrastruktury: {CURRENCY_LONG}. Zobacz Historię podatków w księdze opowieści.
+STR_NEWS_TAX_RESUMES                :Wakacje podatkowe zakończone. W tym miesiącu: {NUM}% zwykłej stawki. Zapłacony podatek: {CURRENCY_LONG}.
 STR_SB_TAX_HISTORY_OLDER            :Starsze
 STR_SB_TAX_HISTORY_NEWER            :Nowsze
 STR_SB_TAX_FUNDING_TITLE            :Finansowanie z podatków według miast
 STR_SB_TAX_FUNDING_EMPTY            :Żaden rozwój miasta nie został jeszcze sfinansowany z podatków.
-STR_SB_TAX_FUNDING_MONTH            :{NUM}/{NUM}: podatek {CURRENCY_LONG}, liczba miast: {NUM}
+STR_SB_TAX_FUNDING_MONTH            :{STRING1}: podatek {CURRENCY_LONG}, liczba miast: {NUM}
 STR_SB_TAX_FUNDING_TOWN             :  {TOWN}: {NUM}% ({CURRENCY_LONG}, {NUM} dni rozwoju)
 STR_SB_TAX_FUNDING_TOWN_APPLIED     :  {TOWN}: {NUM}% ({CURRENCY_LONG}, {NUM} kupionych dni rozwoju, {NUM} wykorzystanych)
 STR_SB_TAX_FUNDING_PREVIOUS_TOWNS   :Poprzednie miasta
@@ -68,11 +75,14 @@ STR_STATISTICS_TAX_HISTORY              :{BLACK}Historia podatków{ORANGE}
 STR_STATISTICS_TAX_HISTORY_OPEN         :{SILVER}Otwórz księgę opowieści{ORANGE}
 STR_STATISTICS_TAX_FUNDING              :{BLACK}Finansowanie z podatków według miast{ORANGE}
 STR_STATISTICS_TAX_FUNDING_OPEN         :{SILVER}Otwórz księgę opowieści{ORANGE}
+STR_STATISTICS_TAX_DAYS                 :{BLACK}Dni rozwoju zastosowane od 1.4{ORANGE}
 
 ##### TOWNBOX #####
 STR_TOWNBOX_CONTRIBUTOR         :Najwyższa populacja {SILVER}{NUM}{BLACK}{} * {SILVER}{COMPANY}{BLACK}
 STR_TOWNBOX_NO_CONTRIBUTOR      :Najwyższa populacja {SILVER}{NUM}{BLACK}{STRING}
 
+STR_TOWNBOX_CATEGORY_FUNDED     :Podatki: −{NUM} dni w tym miesiącu{}Ilości towarów: dostarczone / wymagane
+STR_TOWNBOX_CARGO_FUNDED        :Podatki: −{NUM} dni w tym miesiącu{}Kategorie towarów:
 STR_TOWNBOX_CATEGORY            :Ilości towarów: dostarczone / wymagane{STRING}
 STR_TOWNBOX_CATEGORY_STOP       :Zbyt mało towaru wywiezionego z miasta:{} * {RED}{CARGO_LIST}{BLACK}{}Ilości towarów: dostarczone / wymagane
 STR_TOWNBOX_CATEGORY_LOW        :Zbyt mało towaru wywiezionego z miasta:{} * {SILVER}{CARGO_LIST}{BLACK}{}Ilości towarów: dostarczone / wymagane

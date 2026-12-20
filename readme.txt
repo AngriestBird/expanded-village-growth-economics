@@ -3,7 +3,7 @@
                 *       A GameScript for OpenTTD        *
                 *****************************************
 
-Version: 1.3.0
+Version: 1.4.0
 
 Useful URLs:
 - forum topic: https://www.tt-forums.net/viewtopic.php?f=65&t=87052
@@ -250,6 +250,15 @@ selected level / 100 before surcharges, rating discounts and rebates.
   default for every difficulty. Hosts can toggle it during play with no
   penalty. If it is off when the script runs the monthly billing pass, that
   month's bill is skipped with no catch-up charge.
+- "Taxes: New company tax holiday [months]": set before starting a game.
+  Choose 0 (off, the default) to 60 months. With 4, the first four month
+  changes after a company starts are free. The next four bills use 25%,
+  50%, 75% and 100% of the usual rate, before the growth rebate. Rates
+  round down to whole percentages. Only tax actually paid funds towns.
+  Time still counts while tax is off. Loading a save from before 1.4
+  counts the load month as the starting month for existing companies.
+- "Taxes: Announce first payment and holiday end": company news, off by
+  default. If both happen in the same month, you get one message.
 - "Taxes: Rate per rail/road piece": base charge per rail and
   road infrastructure piece the company owns. The total is also scaled by the
   "Difficulty level" setting.
@@ -293,8 +302,9 @@ selected level / 100 before surcharges, rating discounts and rebates.
 The bill is split into two buckets: network (rail, road, canals) and stations
 (docks, airports). Each company's Goal statistics show the total plus both
 buckets, along with last month's breakdown and rebate. The Tax history Goal
-opens a Story Book page with up to 36 bills. Dates are the year and month
-of the charge. For example, a January bill includes growth points banked
+opens a Story Book page with up to 36 bills. It shows the charge month
+(year/month with wallclock timekeeping), tax holidays and introductory
+rates. For example, a January bill includes growth points banked
 since the December billing pass. Use Older and Newer to browse bills.
 The Tax funding Goal opens a Story Book page that
 breaks down, town by town, what percentage of each month's tax funded that
@@ -308,6 +318,15 @@ one funded month and up to 20 towns at a time. Use Older/Newer for months
 and Previous towns/More towns for the remaining rows.
 All funded rows in the 36-month history remain available. No new funding is
 recorded while the "Growth days per 1000 tax per town" setting is 0.
+Tax pages and Goals stay hidden until you enable the tax. Turning it off
+keeps existing bills and their pages available.
+
+When funding helps a town, its sign shows the growth interval and a tag
+such as [-3d]. This means three days off this month's sample, not three
+more days off the average. The town window shows the same reduction unless
+it needs to show a transport warning. The company that paid gets credit
+even if another company takes over deliveries. Its Goals count the days
+actually applied since 1.4, not the days requested or an estimate of houses.
 
 Category settings:
 These settings change the cargo category values and can only be changed

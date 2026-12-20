@@ -644,3 +644,62 @@ editor.HandleTaxButton([company], PageButton(0, 11, company.tax_history_previous
 CheckEqual("tax history older button still pages by 12", company.tax_history_offset, 12);
 editor.HandleTaxButton([company], PageButton(0, 11, company.tax_history_next_button));
 CheckEqual("tax history newer button still returns to latest", company.tax_history_offset, 0);
+
+print("Monthly growth sample history\n");
+local history_game = MainClass();
+::SettingsTable <- {
+    use_town_sign = false, randomization = Randomization.INDUSTRY_ASC, display_cargo = true,
+    cargo_6_category = false, category_min_pop = [0, 1000, 4000]
+};
+local history_settings = {
+    d_factor = 1.0, g_factor = 100, e_factor = 2, sup_imp_part = 0.5,
+    lowest_tgr = 0, allow_0_days_growth = true, valid_companies = [], tax_funding = {}, info_mode = 1
+};
+local sample = function(town, rate) {
+    history_settings.lowest_tgr = rate;
+    town.MonthlyManageTown(history_settings);
+    return ::stub_growth_rate[town.id];
+};
+
+local cold = CheckedTown(80, 600, true);
+CheckEqual("the first zero-day sample reaches OpenTTD", sample(cold, 0), 0);
+CheckEqual("a leading zero is not padding", sample(cold, 10), 5);
+local town = CheckedTown(81, 600, true);
+sample(town, 10);
+CheckEqual("10 and 0 average five days", sample(town, 0), 5);
+history_game.towns = [town];
+history_game.gs_init_done = true;
+local save = history_game.Save();
+local loaded = MainClass();
+loaded.Load(0, save);
+local restored = GoalTown(81, true, 0, null, 0);
+CheckEqual("10, 0, save/load, 10 averages six days", sample(restored, 10), 6);
+for (local i = 0; i < 6; i++) sample(restored, 10);
+CheckEqual("a zero still counts at the front of a full window", ::stub_growth_rate[81], 8);
+CheckEqual("a zero eventually ages out of the eight-month window", sample(restored, 10), 10);
+
+restored.last_delivery = 0;
+Check("inactivity ends monitoring", !restored.MonthlyCheckTown(check_settings));
+::stub_pickups[81] <- 1;
+Check("new pickup resumes monitoring", restored.MonthlyCheckTown(check_settings));
+CheckEqual("first sample after inactivity starts a new window", sample(restored, 24), 24);
+
+// Old saves have no way to separate zero padding from real samples.
+// Do not resurrect nonzero stale values after the first zero.
+foreach (count in [null, -1, 9, "2"]) {
+    local old = SavedTown(600, GetIndustryHash([[5]]));
+    old.tgr_array = [12, 6, 0, 90, 0, 0, 0, 0];
+    if (count != null) old.tgr_sample_count <- count;
+    ::TownDataTable[82] <- old;
+    ::stub_population[82] <- 600;
+    local legacy = GoalTown(82, true, 0, null, 0);
+    sample(legacy, 12);
+    CheckEqual("legacy prefix migrates without reviving stale tail (" + count + ")", sample(legacy, 14), 11);
+}
+
+local toggled = CheckedTown(89, 600, true);
+for (local i = 0; i < 7; i++) sample(toggled, 0);
+history_settings.allow_0_days_growth = false;
+CheckEqual("disabling zero-day growth immediately floors the commanded interval", sample(toggled, 1), 1);
+history_settings.allow_0_days_growth = true;
+CheckEqual("reenabling zero-day growth still counts the original history", sample(toggled, 1), 0);

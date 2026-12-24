@@ -21,8 +21,11 @@
 - `tools/run_tests.py`: compile check for every script plus the unit tests
 - `tests/run_tests.nut`: unit and save/load integration tests for `src/`
 - `tests/stubs.nut`: shared GS API stubs, with `SetSettings` and `ResetStubs`
-- `tests/golden_pages.nut`: renders Story Book pages from fixed data
-- `tests/golden/`: expected page elements, one file per rendered page
+- `tests/economies.nut`: cargo categories of every predefined and generated economy
+- `tests/industries.nut`: industry requirements, prospecting and the subsidy search
+- `tests/town_requirements.nut`: cargo randomization, transport limiter and ratings
+- `tests/golden_pages.nut`: renders Story Book pages, town windows and signs from fixed data
+- `tests/golden/`: expected texts, one file per rendered page or group of texts
 - `make_tar.py`: packaging script for release tarballs
 
 ## Common workflow

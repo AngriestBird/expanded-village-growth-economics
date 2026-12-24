@@ -8,8 +8,8 @@
 dofile("tests/stubs.nut", true);
 
 dofile("src/version.nut", true);
-dofile("src/industry.nut", true);
 dofile("src/cargo.nut", true);
+dofile("src/industry.nut", true);
 dofile("src/taxes.nut", true);
 dofile("src/investment.nut", true);
 dofile("src/company.nut", true);
@@ -536,14 +536,19 @@ for (local i = 1; i <= 6; i++) {
     local name = "category_" + i + "_min_pop";
     CheckEqual(name + " is start-only", declared_settings[name].flags, settings_env.GSInfo.CONFIG_NONE);
 }
+CheckEqual("the last forced economy option generates categories", declared_settings.force_economy.max_value,
+           getconsttable().Economies.END);
 
 
 GSController.GetSetting <- shared_get_setting;
 ResetStubs();
 dofile("tests/runtime_tests.nut", true);
+dofile("tests/industries.nut", true);
 dofile("tests/tax_lifecycle.nut", true);
 dofile("tests/tax_relief.nut", true);
 dofile("tests/town_investment.nut", true);
+dofile("tests/economies.nut", true);
+dofile("tests/town_requirements.nut", true);
 dofile("tests/golden_pages.nut", true);
 
 print("\n" + tests_run + " checks, " + tests_failed + " failed\n");

@@ -33,9 +33,10 @@ SQ_NAMES = ("sq", "sq3", "squirrel3", "squirrel")
 GOLDEN_MARKER = "@golden "
 
 # String codes that take no parameter, besides {} and {P ...}.
-COLOR_CODES = {"BLACK", "SILVER", "ORANGE", "LTBLUE", "GREEN", "RED", "BROWN", "PURPLE", "YELLOW"}
+COLOR_CODES = {"BLACK", "SILVER", "GOLD", "ORANGE", "LTBLUE", "GREEN", "RED", "BROWN", "PURPLE",
+               "YELLOW"}
 PARAMETER_TYPES = {"NUM": int, "CARGO_LIST": int, "CURRENCY_LONG": int, "TOWN": int,
-                   "DATE_SHORT": int, "RAW_STRING": str}
+                   "COMPANY": int, "DATE_SHORT": int, "RAW_STRING": str}
 
 
 def find_interpreter():

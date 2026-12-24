@@ -86,6 +86,59 @@ class GSTown
     static function SetText(id, text) {}
 }
 
+/* Sorts by value like GSList, highest first unless told otherwise. Ties go by item. */
+class GSList
+{
+    static SORT_BY_VALUE = 0;
+    static SORT_ASCENDING = true;
+    static SORT_DESCENDING = false;
+    values = null;
+    ascending = false;
+    position = 0;
+    constructor(items = []) {
+        this.values = {};
+        foreach (item in items) this.values[item] <- 0;
+    }
+    function Items() {
+        local items = [];
+        foreach (item, _ in this.values) items.append(item);
+        local values = this.values;
+        local sign = this.ascending ? 1 : -1;
+        items.sort(function(a, b) {
+            return sign * (values[a] != values[b] ? values[a] <=> values[b] : a <=> b);
+        });
+        return items;
+    }
+    function AddItem(item, value) { if (!this.values.rawin(item)) this.values[item] <- value; }
+    function AddList(list) { foreach (item, value in list.values) this.AddItem(item, value); }
+    function RemoveItem(item) { if (this.values.rawin(item)) delete this.values[item]; }
+    function RemoveList(list) { foreach (item, _ in list.values) this.RemoveItem(item); }
+    function HasItem(item) { return this.values.rawin(item); }
+    function Count() { return this.values.len(); }
+    function Sort(sorter, ascending) { this.ascending = ascending; }
+    function Valuate(valuator, ...) {
+        foreach (item in this.Items()) this.values[item] = valuator.acall([getroottable(), item].extend(vargv)).tointeger();
+    }
+    function KeepValue(value) { this.KeepBetweenValue(value - 1, value + 1); }
+    function KeepBetweenValue(low, high) {
+        foreach (item in this.Items())
+            if (this.values[item] <= low || this.values[item] >= high) delete this.values[item];
+    }
+    function Begin() { this.position = 0; return this.Current(); }
+    function Next() { ++this.position; return this.Current(); }
+    function IsEnd() { return this.position >= this.values.len(); }
+    function Current() { return this.IsEnd() ? 0 : this.Items()[this.position]; }
+    function _get(item) {
+        if (!this.values.rawin(item)) throw null;
+        return this.values[item];
+    }
+    function _nexti(previous) {
+        local items = this.Items();
+        local index = previous == null ? 0 : items.find(previous) + 1;
+        return index < items.len() ? items[index] : null;
+    }
+}
+
 class GSIndustryType
 {
     static function GetAcceptedCargo(id)

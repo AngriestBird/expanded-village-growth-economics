@@ -281,7 +281,8 @@ selected level / 100 before surcharges, rating discounts and rebates.
   company owns, counted the same way as rail and road.
 - "Taxes: Extra per town over 500 population [%]": adds this percentage to the
   bill for each town the company actively serves (still monitored) that is
-  larger than 500 population. Defaults to 5%.
+  larger than 500 population. The total for large towns cannot exceed 200%,
+  so they can at most triple the base bill. Defaults to 5%.
 - "Taxes: Extra per town stopped over 3 months [%]": from the fourth
   consecutive month the transport limiter stops a town, its contributor
   pays this percentage extra. The total for stopped towns cannot exceed

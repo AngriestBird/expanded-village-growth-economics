@@ -285,6 +285,10 @@ CheckEqual("buckets sum to total", odd.network + odd.stations, odd.total);
 
 CheckEqual("difficulty scales the bill", CalculateTaxBill(100, 0, 1.5, 0.0, 0, 1.0, 0, 0).total, 150);
 CheckEqual("big town bonus scales the bill", CalculateTaxBill(100, 0, 1.0, 0.25, 2, 1.0, 0, 0).total, 150);
+CheckEqual("big towns can triple the bill", CalculateTaxBill(100, 0, 1.0, 0.5, 4, 1.0, 0, 0).total, 300);
+CheckEqual("more big towns add nothing beyond that", CalculateTaxBill(100, 0, 1.0, 0.5, 5, 1.0, 0, 0).total, 300);
+CheckEqual("the highest setting is capped too", CalculateTaxBill(100, 0, 1.0, 1.0, 20, 1.0, 0, 0).total, 300);
+CheckEqual("the charge for stopped towns is added to the cap", CalculateTaxBill(100, 0, 1.0, 1.0, 20, 1.0, 0, 0, 100, 100).total, 400);
 CheckEqual("rating discount scales the bill", CalculateTaxBill(100, 0, 1.0, 0.0, 0, 0.5, 0, 0).total, 50);
 
 CheckEqual("rebate reduces the bill", CalculateTaxBill(100, 0, 1.0, 0.0, 0, 1.0, 2, 10).total, 80);

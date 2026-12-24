@@ -30,6 +30,9 @@ function RailRoadCharge(pieces, rate, allowance, bracket)
     return { amount = paid * rate + extra, free = free, extra = extra };
 }
 
+// Big towns can at most triple the bill, so serving many of them stays worthwhile
+const MAX_BIG_TOWN_SURCHARGE = 2.0;
+
 /* Split a month's tax between the network and station buckets. Kept free of GS
  * API calls so tests/ can exercise the arithmetic without a running game.
  */
@@ -43,7 +46,10 @@ function CalculateTaxBill(network_base, station_base, difficulty, big_town_bonus
     if (taxable <= 0)
         return bill;
 
-    local multiplier = 1.0 + big_town_bonus * num_big_towns + neglect / 100.0;
+    local surcharge = big_town_bonus * num_big_towns;
+    if (surcharge > MAX_BIG_TOWN_SURCHARGE)
+        surcharge = MAX_BIG_TOWN_SURCHARGE;
+    local multiplier = 1.0 + surcharge + neglect / 100.0;
     local gross = (taxable * difficulty * multiplier * rating_multiplier).tointeger();
     if (percent < 100)
         gross = gross * percent / 100;

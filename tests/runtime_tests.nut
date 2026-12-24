@@ -45,10 +45,30 @@ company.RecordTaxFunding(2040, 3, [{ town_id = 30, portion = 400, days = 4, appl
 local saved_company = company.SavingCompanyData();
 ::CompanyDataTable[0] <- saved_company;
 local restored = Company(0, true);
-foreach (key, value in saved_company) {
-    if (key != "tax_history" && key != "tax_schema")
-        CheckEqual("company round trip " + key, restored[key], value);
+local saved_again = restored.SavingCompanyData();
+foreach (key, value in saved_company)
+    CheckEqual("company round trip " + key, saved_again[key], value);
+CheckEqual("round trip adds no fields", saved_again.len(), saved_company.len());
+
+function SavedFields(company)
+{
+    local fields = [];
+    foreach (key, _ in company.SavingCompanyData()) fields.append(key);
+    fields.sort();
+    local text = "";
+    foreach (key in fields) text += (text == "" ? "" : " ") + key;
+    return text;
 }
+local always_saved = "founded_month global_goal points points_this_month statistics tax_days tax_dock_last_month tax_dock_paid "
+    + "tax_history tax_last_month tax_paid tax_rail_road_last_month tax_rail_road_paid tax_rebate_last_month tax_schema";
+CheckEqual("a company without extras saves the same fields as 1.4.0", SavedFields(TestCompany(1)), always_saved);
+::CompanyDataTable[0] <- { points = 0, global_goal = null, statistics = array(Statistics.END, -1), tax_credit = 5,
+                           fund_weights = { [1] = 0 }, stalled = { [1] = 2 }, seed_days = { [1] = 1 },
+                           works = { [1] = { total = 3, tier = 0 } }, works_goal = 0 };
+local extras = Company(0, true).SavingCompanyData();
+foreach (key in ["tax_credit", "fund_weights", "stalled", "seed_days", "works", "works_goal"])
+    CheckEqual("optional field " + key + " survives a reload", extras[key], ::CompanyDataTable[0][key]);
+CheckEqual("optional fields add to the usual ones",extras.len(), saved_company.len() + 6);
 CheckEqual("save records the tax schema", saved_company.tax_schema, TAX_SCHEMA_VERSION);
 Check("save hands over the packed history by reference", saved_company.tax_history == company.tax_history);
 Check("saving again hands over the same history object", company.SavingCompanyData().tax_history == company.tax_history);

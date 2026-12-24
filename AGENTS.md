@@ -20,6 +20,9 @@
 - `tools/install_squirrel.sh`: builds the pinned standalone test interpreter
 - `tools/run_tests.py`: compile check for every script plus the unit tests
 - `tests/run_tests.nut`: unit and save/load integration tests for `src/`
+- `tests/stubs.nut`: shared GS API stubs, with `SetSettings` and `ResetStubs`
+- `tests/golden_pages.nut`: renders Story Book pages from fixed data
+- `tests/golden/`: expected page elements, one file per rendered page
 - `make_tar.py`: packaging script for release tarballs
 
 ## Common workflow
@@ -56,6 +59,10 @@ version with `bash tools/install_squirrel.sh /tmp/squirrel` and set
 which catches syntax slips such as using a reserved word like `base` for a
 local. Keep standalone tests behind GS API stubs so they remain safe outside
 OpenTTD.
+
+`run_tests.py` also compares the rendered Story Book pages with `tests/golden/`
+and checks their parameters against `lang/english.txt`. After an intended page
+change, run `python3 tools/run_tests.py --update-golden` and review the diff.
 
 `install_squirrel.sh` clones the pinned commit from GitHub, so it does not
 need access to `codeload.github.com`. Build sources remain under the install

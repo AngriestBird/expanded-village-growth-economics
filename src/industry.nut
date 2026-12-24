@@ -48,7 +48,11 @@ function InitIndustryLists()
     DebugIndustryLists();
 
     // Require at least one 1-cargo industry and at least two out of three [2-cargo, 3-cargo, 4+cargo] with 3 and more industry types
-    if ((::industries_raw.len() + ::industries_1.len() == 0) || ((::industries_2.len() < 3).tointeger() + (::industries_3.len() < 3).tointeger() + (::industries_4.len() < 3).tointeger() > 1))
+    local num_simple = ::industries_raw.len() + ::industries_1.len();
+    if ((num_simple == 0) || ((::industries_2.len() < 3).tointeger() + (::industries_3.len() < 3).tointeger() + (::industries_4.len() < 3).tointeger() > 1))
+        return false;
+    // Without 2-cargo or 3-cargo industries, simpler ones have to be left to combine in their place
+    if ((::industries_2.len() == 0 && num_simple < 3) || (::industries_3.len() == 0 && num_simple < 2))
         return false;
 
     // Initialized required global variables
@@ -247,46 +251,17 @@ function RandomizeIndustry(ascending, near_industries, near_industry_probability
                 list_2.remove(rand);
             }
             else {
-                if (list_raw.len() > 0) {
-                    local rand_1 = GSBase.RandRange(list_1.len());
-                    local rand_raw = GSBase.RandRange(list_raw.len());
-                    categories.append([list_1[rand_1], list_raw[rand_raw]]);
-
-                    // Find and remove industry id from the other array
-                    foreach (idx, industry in near_industries[1]) {
-                        if (industry == list_1[rand_1]) {
-                            near_industries[1].remove(idx);
-                            break;
-                        }
-                    }
-                    foreach (idx, industry in near_industries[0]) {
-                        if (industry == list_raw[rand_raw]) {
-                            near_industries[0].remove(idx);
-                            break;
-                        }
-                    }
-
-                    industry_cat_text += " Cat III: [" + GSIndustryType.GetName(list_1[rand_1]) + ", " + GSIndustryType.GetName(list_raw[rand_raw]) + "(RAND)]";
-                    list_1.remove(rand_1);
-                    list_raw.remove(rand_raw);
-                }
-                else {
-                    local rand_1 = GSBase.RandRange(list_1.len());
-                    local rand_1_ind = list_1[rand_1];
-                    list_1.remove(rand_1);
-                    local rand_2 = GSBase.RandRange(list_1.len() - 1);
-                    categories.append([rand_1_ind, list_1[rand_2]]);
-
-                    // Find and remove industry id from the other array
-                    foreach (idx, industry in near_industries[1]) {
-                        if (industry == list_1[rand_2] || industry == rand_1_ind) {
-                            near_industries[1].remove(idx);
-                        }
-                    }
-
-                    industry_cat_text += " Cat III: [" + GSIndustryType.GetName(rand_1_ind) + ", " + GSIndustryType.GetName(list_1[rand_2]) + "(RAND)]";
-                    list_1.remove(rand_2);
-                }
+                // One 1-cargo and one raw industry, or two of the same kind if the other has run out
+                local first = list_1.len() > 0 ? list_1 : list_raw;
+                local rand_1 = GSBase.RandRange(first.len());
+                local industry_1 = first[rand_1];
+                first.remove(rand_1);
+                local second = list_raw.len() > 0 ? list_raw : list_1;
+                local rand_2 = GSBase.RandRange(second.len());
+                local industry_2 = second[rand_2];
+                second.remove(rand_2);
+                categories.append([industry_1, industry_2]);
+                industry_cat_text += " Cat III: [" + GSIndustryType.GetName(industry_1) + ", " + GSIndustryType.GetName(industry_2) + "(RAND)]";
             }
         }
     }
@@ -373,14 +348,6 @@ function RandomizeIndustry(ascending, near_industries, near_industry_probability
                     list_raw.remove(rand_1 - list_1.len());
                 }
 
-                // Find and remove industry id from the other array
-                foreach (idx, industry in near_industries[2]) {
-                    if (industry == list[rand_2]) {
-                        near_industries[2].remove(idx);
-                        break;
-                    }
-                }
-
                 list_2.remove(rand_2);
             }
         }
@@ -418,7 +385,7 @@ function RandomizeIndustry(ascending, near_industries, near_industry_probability
                 industry_cat_text += " Cat V: [" + GSIndustryType.GetName(list[rand_1]) + ", " + GSIndustryType.GetName(list_3[rand_3]) + "(RAND)]";
             }
         }
-        else if (list_3.len() > 4 && (list_1.len() + list_raw.len() > 4)) {
+        else if (::CargoCatNum > 4) { // InitIndustryLists checked that enough industries are left
             local list = clone list_1;
             list.extend(list_raw);
 

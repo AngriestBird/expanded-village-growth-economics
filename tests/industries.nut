@@ -146,6 +146,67 @@ CheckTable("industries belong to their closest town", GetTownNearbyIndustryPerCa
 
 ::stub_types = [1, 10, 20, 21, 30, 31, 40, 41, 42];
 Check("too few complex industry types cannot initialize", !InitIndustryLists());
+
+print("Industry sets of every size\n");
+/* Builds a set with counts[n] types in group n. Returns whether startup accepts it. */
+function UseIndustrySet(counts)
+{
+    ::stub_types = [];
+    foreach (group, count in counts)
+        for (local i = 0; i < count; ++i) ::stub_types.append(group * 10 + i);
+    return InitIndustryLists();
+}
+/* Returns the first problem in towns with this set, or "". */
+function IndustrySetProblem(counts)
+{
+    ::stub_random = 1;
+    foreach (chance in [0, 0, 0, 0, 50, 50, 100, 100]) {
+        local near = [::industries_raw, ::industries_1, ::industries_2, ::industries_3, ::industries_4].map(function(list) {
+            return clone list;
+        });
+        local problem = "";
+        try {
+            problem = IndustryProblems(GoalTown(95, false, 0, near, chance), []);
+        } catch (error) {
+            problem = error;
+        }
+        if (problem != "") return "[" + TableToString([counts]) + "]: " + problem;
+    }
+    return "";
+}
+::SettingsTable.randomization = Randomization.INDUSTRY_ASC;
+local accepted = 0;
+local failed = 0;
+local first_problem = "";
+foreach (raw in [0, 1, 2, 3, 10]) foreach (one in [0, 1, 2, 3, 6]) foreach (two in [0, 1, 2, 3, 4])
+    foreach (three in [0, 1, 2, 3, 6, 7]) foreach (four in [0, 1, 2, 3]) {
+        local counts = [raw, one, two, three, four];
+        if (!UseIndustrySet(counts)) continue;
+        ++accepted;
+        local problem = IndustrySetProblem(counts);
+        if (problem == "") continue;
+        ++failed;
+        if (first_problem == "") first_problem = problem;
+    }
+Check("the sweep covers many industry sets", accepted > 900);
+CheckEqual("accepted industry sets that break a town", failed, 0);
+CheckEqual("first problem", first_problem, "");
+Check("two simple industries cannot replace missing 2-cargo types", !UseIndustrySet([1, 1, 0, 3, 3]));
+Check("three simple industries can replace missing 2-cargo types", UseIndustrySet([3, 0, 0, 3, 3]));
+Check("one simple industry cannot replace missing 3-cargo types", !UseIndustrySet([0, 1, 3, 0, 3]));
+Check("two simple industries can replace missing 3-cargo types", UseIndustrySet([0, 2, 3, 0, 3]));
+
+UseIndustrySet([0, 6, 4, 6, 0]);
+CheckEqual("six 3-cargo and six simple types make four categories", ::CargoCatNum, 4);
+local oversized = SavedTown(600, GetIndustryHash([[10], [20], [30], [11, 31]]));
+foreach (name in ["town_goals_cat", "town_supplied_cat", "town_stockpiled_cat"]) oversized[name] = array(4, 0);
+oversized.is_monitored = true;
+::TownDataTable <- { [95] = oversized };
+local loaded = GoalTown(95, true, 0, null, 0);
+CheckEqual("a saved town drops the category the game does not use", loaded.town_cargo_cat.len(), 4);
+loaded.MonthlyManageTown({ d_factor = 1.0, g_factor = 100, e_factor = 2, sup_imp_part = 0.5, lowest_tgr = 100,
+                           allow_0_days_growth = false, valid_companies = [0], tax_funding = {}, info_mode = 1 });
+CheckEqual("the loaded town gets its monthly update", loaded.tgr_sample_count, 1);
 ::stub_types = all_types;
 
 print("Raw industry prospecting\n");

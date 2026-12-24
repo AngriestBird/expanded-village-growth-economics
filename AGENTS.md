@@ -86,6 +86,12 @@ start with `status: needs triage` until both are set.
 - `severity: minor`: wrong or misleading output with small impact or a workaround
 - `severity: trivial`: cosmetic, wording or housekeeping
 
+The forms in `.github/ISSUE_TEMPLATE/` add the type label and `status: needs
+triage`. The "How bad is it?" answers in the bug form follow the severity labels
+in order. To add a label or change its color or description, edit
+`.github/workflows/labels.yml`. It updates GitHub once merged. Rename labels on
+GitHub first, or the workflow creates a second one.
+
 ## Version/release notes
 
 - Bump `src/version.nut` before release work; keep `readme.txt`/`changelog.txt` and packaged version references consistent with it.

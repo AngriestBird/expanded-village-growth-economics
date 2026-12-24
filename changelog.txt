@@ -4,6 +4,9 @@ Unreleased
 - fixed: industry randomization stopped the script with an error on some
   industry sets, at the start or in the first monthly update. Sets with too
   few industries now show the usual warning. Affected savegames load again
+- fixed: the welcome page called FIRS 2 Extreme "Hearth Of Darkness"
+- fixed: towns never asked for farm supplies in FIRS 1 Temperate or soda ash
+  in FIRS 3 Steeltown. Existing towns keep their saved cargos
 
 Version 1.4.0 (2026-12-20)
 - added: optional tax holiday for new companies. The rate increases over

@@ -58,10 +58,8 @@ function UnusedCargos()
 print("Predefined economies\n");
 ResetStubs();
 SetSettings({ force_economy = 0 });
-// Every other economy uses all of its cargos. FMSP and SASH look like oversights.
+// Every other economy uses all of its cargos
 local unused_cargos = {
-    [Economies.FIRS1__TEMPERATE_BASIC] = "FMSP",
-    [Economies.FIRS3__STEELTOWN] = "SASH",
     [Economies.IOTC] = "TOUR JAVA SUGR CIGR NICK COBL",
     [Economies.LUMBERJACK] = "PASS OIL_ RFPR GRAI WOOD WDPR PAPR MNSP FERT KAOL FUEL COAT",
     [Economies.ITI2] = "COAL MAIL OIL_ WDPR CHEM WOOD IORE STEL PAPR PLAS LVST WDCH SCMT SCPR GRAI WSTE"

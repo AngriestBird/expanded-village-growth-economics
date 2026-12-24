@@ -577,8 +577,8 @@ function DefineCargosBySettings(economy)
             ::CargoLimiter <- [0,2];
             ::CargoCat <- [[0,2],
                        [4,10,13],
-                       [1,8,16,17,19],
-                       [9,18,20,23,24],
+                       [1,8,16,17],
+                       [9,18,20,21,23,24],
                        [5,11,29]];
             ::CargoCatList <- [CatLabels.PUBLIC_SERVICES,CatLabels.RAW_FOOD,CatLabels.RAW_MATERIALS,
                        CatLabels.PROCESSED_MATERIALS,CatLabels.FINAL_PRODUCTS];
@@ -730,7 +730,7 @@ function DefineCargosBySettings(economy)
         case(Economies.FIRS3__STEELTOWN): // FIRS 3 - Steeltown
             ::CargoLimiter <- [0,2];
             ::CargoCat <- [[0,2],
-                       [9,10,11,13,14,19,25],
+                       [9,10,11,13,14,19,20,25],
                        [12,17,21,22,23],
                        [3,4,6,7,8,15,16,18,26],
                        [1,5,24,27,28,29,30]];

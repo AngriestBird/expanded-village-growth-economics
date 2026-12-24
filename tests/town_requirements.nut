@@ -27,6 +27,7 @@ CheckEqual("without randomization a town takes every cargo",
 function DrawTowns(mode, sizes, near, chance)
 {
     ::SettingsTable.randomization = mode;
+    ::stub_random = 1;
     local seen = {};
     for (local i = 0; i < 60; ++i) {
         local town = GoalTown(96, false, 0, near, chance);

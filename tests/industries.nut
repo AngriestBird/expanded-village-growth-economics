@@ -78,7 +78,7 @@ CheckEqual("types with four cargos add a fifth category", ::CargoCatNum, 5);
 function IndustryProblems(town, near)
 {
     local table = GetIndustryTable(town.cargo_hash);
-    if (table.len() != 4) return table.len() + " industry categories";
+    if (town.town_cargo_cat.len() != ::CargoCatNum) return town.town_cargo_cat.len() + " categories";
     local seen = {};
     foreach (index, types in table) {
         if (types.len() == 0) return "category " + (index + 2) + " is empty";
@@ -97,6 +97,7 @@ foreach (mode, name in { [Randomization.INDUSTRY_ASC] = "ascending", [Randomizat
     ::SettingsTable.randomization = mode;
     foreach (chance in [0, 50, 100]) {
         local problems = "";
+        ::stub_random = 1;
         for (local i = 0; i < 50 && problems == ""; ++i) {
             local town = GoalTown(95, false, 0, [[], [12], [22], [32], [42]], chance);
             problems = IndustryProblems(town, chance == 100 ? [12, 22, 32, 42] : []);
@@ -105,6 +106,29 @@ foreach (mode, name in { [Randomization.INDUSTRY_ASC] = "ascending", [Randomizat
     }
 }
 ::SettingsTable.randomization = Randomization.INDUSTRY_ASC;
+local all_types = ::stub_types;
+// When a group is small, a simpler industry can join in. Position 1 is category III.
+foreach (name, set in {
+    ["one cargo and raw"] = { position = 1, types = [1, 2, 3, 4, 10, 11, 12, 13, 20, 21, 30, 31, 32, 33, 40, 41, 42, 43] },
+    ["one cargo twice"] = { position = 1, types = [10, 11, 12, 13, 20, 21, 30, 31, 32, 33, 40, 41, 42, 43] },
+    ["one and two cargos"] = { position = 2, types = [1, 2, 3, 4, 10, 11, 12, 13, 20, 21, 22, 23, 30, 31, 40, 41, 42, 43] },
+    ["one and three cargos"] = { position = 3, types = [1, 2, 3, 4, 10, 11, 12, 13, 20, 21, 22, 23, 30, 31, 32, 33, 34, 35, 40] }
+}) {
+    ::stub_types = set.types;
+    Check("the set for " + name + " initializes", InitIndustryLists());
+    ::stub_random = 1;
+    local problems = "";
+    local pairs = 0;
+    for (local i = 0; i < 100 && problems == ""; ++i) {
+        local town = GoalTown(95, false, 0, [[], [], [], [], []], 0);
+        problems = IndustryProblems(town, []);
+        if (GetIndustryTable(town.cargo_hash)[set.position].len() == 2) ++pairs;
+    }
+    CheckEqual("industries with " + name + " are valid", problems, "");
+    Check("industries with " + name + " are combined", pairs > 0 && pairs < 100);
+}
+::stub_types = all_types;
+InitIndustryLists();
 CheckTable("ascending starts with the simplest industry",
            GetIndustryTable(GoalTown(95, false, 0, [[], [12], [22], [32], [42]], 100).cargo_hash), [[12], [22], [32], [42]]);
 ::SettingsTable.randomization = Randomization.INDUSTRY_DESC;
@@ -120,7 +144,6 @@ CheckTable("nearby types are listed once per category", nearby[1], [[1], [12], [
 CheckTable("a founded town finds the same industries", GetTownNearbyIndustryPerCategory(1), nearby[1]);
 CheckTable("industries belong to their closest town", GetTownNearbyIndustryPerCategory(2), [[], [], [], [], [41]]);
 
-local all_types = ::stub_types;
 ::stub_types = [1, 10, 20, 21, 30, 31, 40, 41, 42];
 Check("too few complex industry types cannot initialize", !InitIndustryLists());
 ::stub_types = all_types;

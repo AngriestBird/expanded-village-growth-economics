@@ -16,6 +16,15 @@ foreach (credit in [0, 1, 19, 20, 49, 1000]) {
           b.stations >= 0 && b.network >= 0 && b.total == b.network + b.stations && b.total + b.credit == 43);
 }
 
+// Save data cannot hold floats and CheckEqual treats 5.0 as 5; empty containers fail too.
+function SavesIntegers(value)
+{
+    if (typeof value != "table" && typeof value != "array") return typeof value == "integer";
+    foreach (item in value)
+        if (!SavesIntegers(item)) return false;
+    return value.len() > 0;
+}
+
 local game = MainClass();
 ::SettingsTable = { wallclock_timekeeping = 0, randomization = Randomization.INDUSTRY_ASC,
                     use_town_sign = false, display_cargo = false, cargo_6_category = false, category_min_pop = [0] };
@@ -48,6 +57,9 @@ company = Company(0, true);
 ChargeTaxes([company], towns, ::stub_date);
 CheckEqual("fourth month across reload charges network and stations", company.tax_last_month, 2000);
 CheckTable("bill records free pieces, base premium and neglect percent", [company.tax_history.top().adjustments], [[10, 300, 25]]);
+local stalled_save = company.SavingCompanyData();
+Check("saved stall streaks are integers", SavesIntegers(stalled_save.stalled));
+Check("saved bill adjustments are integers", SavesIntegers(stalled_save.tax_history.top().adjustments));
 CheckEqual("stopped towns get no funding", AllocateTaxFunding([company], towns, {}).len(), 0);
 CheckEqual("lost contributor clears the streak", UpdateStalls(company, [], 25), 0);
 CheckEqual("return starts a new streak", UpdateStalls(company, [town], 25), 0);
@@ -187,6 +199,10 @@ CheckEqual("covered bill has no cash movement", ::stub_payments.len(), 4);
 editor.UpdateTaxHistoryPage(company);
 CheckEqual("history reports applied credit", PageTexts(company.sp_tax_history, GSText.STR_SB_TAX_CREDIT)[0].values[0], 1600);
 CheckEqual("seed waits for paid funding", company.seed_days[92], 1);
+local credit_save = company.SavingCompanyData();
+foreach (name in ["tax_credit", "fund_weights", "seed_days"])
+    Check("saved " + name + " holds integers", SavesIntegers(credit_save[name]));
+Check("saved bill credit is an integer", SavesIntegers(credit_save.tax_history.top().credit));
 
 print("Public works, rankings and reload\n");
 ::work_actions <- [];
@@ -227,6 +243,7 @@ CheckEqual("destination gets one seed day", days[0][92], 11);
 CheckEqual("seed day consumed once", company.seed_days.len(), 0);
 RecordTownInvestments([company], { [92] = town }, funding, game.tax_boards, ::stub_year, ::stub_month);
 CheckTable("first tier benefits the payer", ::work_actions, [[92, 0, 50]]);
+Check("saved public works are integers", SavesIntegers(company.SavingCompanyData().works));
 CheckEqual("milestone news links the town", ::stub_news.top().reference, 92);
 CheckTable("next milestone Goal shows cumulative progress", [::stub_goal_progress[company.works_goal].values], [[1000, 2000]]);
 local boards = game.tax_boards;
@@ -281,3 +298,11 @@ ChargeTaxes([failed], {}, ::stub_date);
 CheckEqual("failed charge keeps the credit", failed.tax_credit, 1);
 CheckEqual("failed charge cannot fund towns", failed.tax_last_month, 0);
 CheckEqual("failed charge does not appear as paid", failed.tax_history.len(), 0);
+
+print("Growth funding with base rates production never passes\n");
+CheckEqual("negative base rate clamps to zero with daily growth", ApplyGrowthFunding(-10, 4, true), 0);
+CheckEqual("negative base rate floors to one without daily growth", ApplyGrowthFunding(-10, 4, false), 1);
+CheckEqual("float base rate caps funding at an unrounded half", ApplyGrowthFunding(5.0, 40, false), 2.5);
+CheckEqual("float base rate gives a float result", typeof ApplyGrowthFunding(10.0, 4, false), "float");
+CheckEqual("float base under one floors to an integer", typeof ApplyGrowthFunding(0.5, 0, false), "integer");
+CheckEqual("float base under one survives daily growth", ApplyGrowthFunding(0.5, 0, true), 0.5);

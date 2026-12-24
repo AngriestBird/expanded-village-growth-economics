@@ -10,6 +10,7 @@
 - `src/industry.nut`: industry discovery and utility
 - `src/town.nut`: town growth core logic
 - `src/company.nut`: company-related logic
+- `src/ledger.nut`: a company's tax ledger and its save layout
 - `src/subsidies.nut`: subsidy generation
 - `src/taxes.nut`: infrastructure tax feature
 - `src/story.nut`: StoryBook pages and intro text

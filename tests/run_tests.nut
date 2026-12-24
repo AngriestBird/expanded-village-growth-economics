@@ -12,6 +12,7 @@ dofile("src/cargo.nut", true);
 dofile("src/industry.nut", true);
 dofile("src/taxes.nut", true);
 dofile("src/investment.nut", true);
+dofile("src/ledger.nut", true);
 dofile("src/company.nut", true);
 dofile("src/subsidies.nut", true);
 dofile("src/story.nut", true);

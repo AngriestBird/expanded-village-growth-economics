@@ -48,8 +48,8 @@ function UpdatePublicWorks(company, rows, threshold, news)
     foreach (row in rows) {
         if (row.portion <= 0) continue;
         local town = row.town_id;
-        if (!company.works.rawin(town)) company.works[town] <- { total = 0, tier = 0 };
-        local project = company.works[town];
+        if (!company.tax.works.rawin(town)) company.tax.works[town] <- { total = 0, tier = 0 };
+        local project = company.tax.works[town];
         if (project.tier == 2) continue;
         project.total += row.portion;
         while (project.tier < 2 && project.total >= threshold * (project.tier + 1)) {
@@ -72,18 +72,18 @@ function UpdatePublicWorks(company, rows, threshold, news)
             closest = { town = town, tier = project.tier + 1, total = project.total, target = target };
     }
     if (closest == null) {
-        if (company.works_goal != -1 && GSGoal.IsValidGoal(company.works_goal)) GSGoal.Remove(company.works_goal);
-        company.works_goal = -1;
+        if (company.tax.works_goal != -1 && GSGoal.IsValidGoal(company.tax.works_goal)) GSGoal.Remove(company.tax.works_goal);
+        company.tax.works_goal = -1;
         return;
     }
     local text = GSText(GSText.STR_STATISTICS_TAX_WORKS, closest.town, closest.tier);
-    if (company.works_goal == -1 || !GSGoal.IsValidGoal(company.works_goal)) {
-        company.works_goal = GSGoal.New(company.id, text, GSGoal.GT_TOWN, closest.town);
+    if (company.tax.works_goal == -1 || !GSGoal.IsValidGoal(company.tax.works_goal)) {
+        company.tax.works_goal = GSGoal.New(company.id, text, GSGoal.GT_TOWN, closest.town);
     } else {
-        GSGoal.SetText(company.works_goal, text);
-        GSGoal.SetDestination(company.works_goal, GSGoal.GT_TOWN, closest.town);
+        GSGoal.SetText(company.tax.works_goal, text);
+        GSGoal.SetDestination(company.tax.works_goal, GSGoal.GT_TOWN, closest.town);
     }
-    GSGoal.SetProgress(company.works_goal, GSText(GSText.STR_STATISTICS_TAX_PROGRESS, closest.total, closest.target));
+    GSGoal.SetProgress(company.tax.works_goal, GSText(GSText.STR_STATISTICS_TAX_PROGRESS, closest.total, closest.target));
 }
 
 function RecordTownInvestments(companies, towns, funding, boards, year, month)
@@ -92,14 +92,14 @@ function RecordTownInvestments(companies, towns, funding, boards, year, month)
     local news = threshold > 0 && GetTaxSetting("tax_news");
     local rankings = GetTaxSetting("tax_enable") && GetTaxSetting("tax_rankings");
     foreach (company in companies) {
-        if (rankings) TaxBoardRow(boards.paid, company.id).total = company.tax_paid;
+        if (rankings) TaxBoardRow(boards.paid, company.id).total = company.tax.paid;
         if (!funding.rawin(company.id)) {
-            if (company.works_goal != -1) UpdatePublicWorks(company, [], threshold, false);
+            if (company.tax.works_goal != -1) UpdatePublicWorks(company, [], threshold, false);
             continue;
         }
         local rows = funding[company.id];
         foreach (row in rows) row.applied <- towns[row.town_id].funding_applied;
-        if (!company.RecordTaxFunding(year, month, rows)) continue;
+        if (!company.tax.RecordFunding(year, month, rows)) continue;
         if (rankings) {
             foreach (row in rows) {
                 if (row.portion > 0) TaxBoardRow(boards.funded, row.town_id).total += row.portion;

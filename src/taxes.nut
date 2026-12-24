@@ -214,17 +214,17 @@ function AllocateTaxFunding(companies, towns_by_contributor, days)
     local mode = GetTaxSetting("tax_split_mode");
     local directed = GetTaxSetting("tax_priorities");
     foreach (company in companies) {
-        if (company.tax_last_month <= 0 || !towns_by_contributor.rawin(company.id)) continue;
+        if (company.tax.last_month <= 0 || !towns_by_contributor.rawin(company.id)) continue;
         local entries = TownFundingEntries(towns_by_contributor[company.id]);
-        local split = SplitTaxFunding(company.tax_last_month, entries, boost, mode,
-                                    directed ? company.fund_weights : null);
+        local split = SplitTaxFunding(company.tax.last_month, entries, boost, mode,
+                                    directed ? company.tax.fund_weights : null);
         if (split.len() == 0) continue;
         rows[company.id] <- split;
         local by_town = {};
         foreach (row in split) {
-            if (row.portion > 0 && company.seed_days.rawin(row.town_id)) {
-                row.days += company.seed_days[row.town_id];
-                delete company.seed_days[row.town_id];
+            if (row.portion > 0 && company.tax.seed_days.rawin(row.town_id)) {
+                row.days += company.tax.seed_days[row.town_id];
+                delete company.tax.seed_days[row.town_id];
             }
             if (row.days > 0) by_town[row.town_id] <- row.days;
         }
@@ -240,12 +240,24 @@ function UpdateStalls(company, towns, rate)
     local surcharge = 0;
     foreach (town in towns) {
         if (!town.is_monitored || town.allowGrowth) continue;
-        local months = company.stalled.rawin(town.id) ? company.stalled[town.id] + 1 : 1;
+        local months = company.tax.stalled.rawin(town.id) ? company.tax.stalled[town.id] + 1 : 1;
         stalled[town.id] <- months;
         if (months > 3) surcharge += rate;
     }
-    company.stalled = stalled;
+    company.tax.stalled = stalled;
     return surcharge > 100 ? 100 : surcharge;
+}
+
+/* Run a new month's taxes: charge, then split the bills between towns. Fills
+ * days with the growth days per company and town, and returns the funding rows.
+ */
+function SettleMonthlyTaxes(companies, towns_by_contributor, date, days)
+{
+    ChargeTaxes(companies, towns_by_contributor, date);
+    // Growth points earn one rebate, so they only reset once every bill is settled
+    foreach (company in companies)
+        company.points_this_month = 0;
+    return AllocateTaxFunding(companies, towns_by_contributor, days);
 }
 
 function ChargeTaxes(companies, towns_by_contributor, date)
@@ -254,11 +266,11 @@ function ChargeTaxes(companies, towns_by_contributor, date)
     local neglect_rate = enabled ? GetTaxSetting("tax_neglect_surcharge") : 0;
     // Clear the previous month's figure first so companies not charged this month show 0
     foreach (company in companies) {
-        company.tax_last_month = 0;
-        company.tax_rebate_last_month = 0;
-        company.tax_rail_road_last_month = 0;
-        company.tax_dock_last_month = 0;
-        if (neglect_rate == 0 && company.stalled.len() > 0) company.stalled = {};
+        company.tax.last_month = 0;
+        company.tax.rebate_last_month = 0;
+        company.tax.rail_road_last_month = 0;
+        company.tax.dock_last_month = 0;
+        if (neglect_rate == 0 && company.tax.stalled.len() > 0) company.tax.stalled = {};
     }
 
     if (!enabled)
@@ -293,10 +305,10 @@ function ChargeTaxes(companies, towns_by_contributor, date)
             neglect = UpdateStalls(company, towns, neglect_rate);
         }
         if (!has_rates) continue;
-        local age = year * 12 + month - company.founded_month;
+        local age = year * 12 + month - company.tax.founded_month;
         local percent = IntroductoryTaxPercent(age, holiday);
         if (percent == 0) {
-            company.RecordTaxHistory(year, month, 0, 0, 0, 0);
+            company.tax.RecordHistory(year, month, 0, 0, 0, 0);
             continue;
         }
 
@@ -313,7 +325,7 @@ function ChargeTaxes(companies, towns_by_contributor, date)
         }
         local holiday_ended = holiday > 0 && age == holiday + 1;
         if (infra <= 0 && canals <= 0 && docks <= 0 && airports <= 0 && !(news && holiday_ended)) {
-            company.RecordTaxHistory(year, month, 0, 0, 0, percent);
+            company.tax.RecordHistory(year, month, 0, 0, 0, percent);
             continue;
         }
 
@@ -344,32 +356,32 @@ function ChargeTaxes(companies, towns_by_contributor, date)
         local station_base = dock_tax_rate * docks + airport_tax_rate * airports;
         local bill = CalculateTaxBill(network_base, station_base, difficulty, big_town_bonus,
                                       num_big_towns, rating_multiplier, rebate_rate,
-                                      company.points_this_month, percent, neglect, company.tax_credit);
+                                      company.points_this_month, percent, neglect, company.tax.credit);
         if (bill.total > 0 && !GSCompany.ChangeBankBalance(company.id, -bill.total, GSCompany.EXPENSES_OTHER, tile))
             continue;
 
-        company.tax_credit -= bill.credit;
-        company.tax_rebate_last_month = bill.rebate;
-        company.tax_rail_road_last_month = bill.network;
-        company.tax_dock_last_month = bill.stations;
-        company.tax_last_month = bill.total;
-        company.RecordTaxHistory(year, month, bill.network, bill.stations, bill.rebate, percent);
-        local entry = company.tax_history.top();
+        company.tax.credit -= bill.credit;
+        company.tax.rebate_last_month = bill.rebate;
+        company.tax.rail_road_last_month = bill.network;
+        company.tax.dock_last_month = bill.stations;
+        company.tax.last_month = bill.total;
+        company.tax.RecordHistory(year, month, bill.network, bill.stations, bill.rebate, percent);
+        local entry = company.tax.history.top();
         if (rail.free || rail.extra || neglect)
             entry.adjustments <- [rail.free, rail.extra, neglect];
         if (bill.credit > 0) entry.credit <- bill.credit;
         if (news && holiday_ended)
             GSNews.Create(GSNews.NT_ECONOMY, GSText(GSText.STR_NEWS_TAX_RESUMES, percent, bill.total),
                           company.id, GSNews.NR_NONE, 0);
-        else if (news && bill.total > 0 && company.tax_paid == 0)
+        else if (news && bill.total > 0 && company.tax.paid == 0)
             GSNews.Create(GSNews.NT_ECONOMY, GSText(GSText.STR_NEWS_TAX_FIRST, bill.total),
                           company.id, GSNews.NR_NONE, 0);
         if (bill.total <= 0)
             continue;
 
-        company.tax_rail_road_paid += bill.network;
-        company.tax_dock_paid += bill.stations;
-        company.tax_paid += bill.total;
+        company.tax.rail_road_paid += bill.network;
+        company.tax.dock_paid += bill.stations;
+        company.tax.paid += bill.total;
 
         Log.Info(GSCompany.GetName(company.id) + " paid " + bill.total + " infrastructure tax (network: "
                  + bill.network + ", stations: " + bill.stations + ", pieces: " + infra + ", canals: "

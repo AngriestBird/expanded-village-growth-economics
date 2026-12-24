@@ -20,11 +20,11 @@ foreach (name in ["goal_scale_factor", "tax_big_town_bonus", "tax_rating_discoun
     ::stub_settings.tax_growth_rebate = 0;
     ::stub_settings[name] = -1;
     ChargeTaxes([first], { [0] = [town] }, 1000);
-    CheckEqual("unknown " + name + " leaves the base charge intact", first.tax_last_month, 1000);
+    CheckEqual("unknown " + name + " leaves the base charge intact", first.tax.last_month, 1000);
 }
 ::stub_settings.tax_enable = -1;
 ChargeTaxes([first], {}, 1000);
-CheckEqual("unknown tax switch is off", first.tax_last_month, 0);
+CheckEqual("unknown tax switch is off", first.tax.last_month, 0);
 ::stub_settings = settings;
 
 first = TestCompany(0);
@@ -45,18 +45,18 @@ GSCargoMonitor.GetTownDeliveryAmount <- function(company, cargo, town, keep_moni
 };
 game.ManageTowns();
 CheckEqual("new deliveries switch the contributor", town.contributor, 1);
-CheckEqual("December funding belongs to the original contributor", first.tax_history[0].funding.applied[0], 10);
+CheckEqual("December funding belongs to the original contributor", first.tax.history[0].funding.applied[0], 10);
 CheckEqual("funding reduces the slowest sample", town.tgr_array[0], 90);
-Check("new contributor does not also fund December", !next.tax_history[0].rawin("funding"));
+Check("new contributor does not also fund December", !next.tax.history[0].rawin("funding"));
 ProspectRawIndustry <- function() {};
 ::stub_month = 1;
 ::stub_year = 2041;
 ::stub_date += 31;
 game.ManageTowns();
-CheckEqual("January tax carries the charge year", next.tax_history[1].year, 2041);
-CheckEqual("January tax carries the charge month", next.tax_history[1].month, 1);
-CheckEqual("next bill funds the new contributor's town", next.tax_history[1].funding.applied[0], 20);
-Check("old contributor no longer funds the town", !first.tax_history[1].rawin("funding"));
+CheckEqual("January tax carries the charge year", next.tax.history[1].year, 2041);
+CheckEqual("January tax carries the charge month", next.tax.history[1].month, 1);
+CheckEqual("next bill funds the new contributor's town", next.tax.history[1].funding.applied[0], 20);
+Check("old contributor no longer funds the town", !first.tax.history[1].rawin("funding"));
 
 ::stub_settings.lowest_town_growth_rate = 0;
 ::stub_settings.supply_impacting_part = 0;
@@ -64,7 +64,7 @@ Check("old contributor no longer funds the town", !first.tax_history[1].rawin("f
 ::stub_date += 31;
 game.ManageTowns();
 CheckEqual("a zero ceiling with daily growth disabled never reports negative funding",
-           next.tax_history[2].funding.applied[0], 0);
+           next.tax.history[2].funding.applied[0], 0);
 ::stub_settings.lowest_town_growth_rate = 100;
 ::stub_settings.supply_impacting_part = 50;
 
@@ -104,8 +104,8 @@ foreach (kind in [GSEvent.ET_COMPANY_BANKRUPT, GSEvent.ET_COMPANY_MERGER]) {
     ::stub_population[90] += 20;
     game.DailyManageTownPopulation();
     CheckEqual("new company inherits no growth points", next.points, 0);
-    CheckEqual("new company inherits no tax history", next.tax_history.len(), 0);
-    Check("other company's history survives", game.companies.find(first) != null && first.tax_history.len() == 3);
+    CheckEqual("new company inherits no tax history", next.tax.history.len(), 0);
+    Check("other company's history survives", game.companies.find(first) != null && first.tax.history.len() == 3);
 }
 
 local loading = MainClass();

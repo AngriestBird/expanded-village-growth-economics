@@ -171,7 +171,7 @@ STR_ECONOMY_FIRS2_TEMPERATE     :FIRS 2 Помірна
 STR_ECONOMY_FIRS2_ARCTIC        :FIRS 2 Арктична
 STR_ECONOMY_FIRS2_TROPIC        :FIRS 2 Тропічна
 STR_ECONOMY_FIRS2_IAHC          :FIRS 2 У жаркій країні
-STR_ECONOMY_FIRS2_HOD           :FIRS 2 Серце темряви
+STR_ECONOMY_FIRS2_EXTREME       :FIRS 2 Екстремальна
 STR_ECONOMY_YETI                :YETI
 STR_ECONOMY_FIRS3_TEMPERATE     :FIRS 3 Помірна
 STR_ECONOMY_FIRS3_ARCTIC        :FIRS 3 Арктична

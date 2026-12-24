@@ -1,6 +1,7 @@
 /* Renders Story Book pages from fixed data and prints their elements in page order.
  * tools/run_tests.py compares the "@golden" lines with tests/golden/ and formats
- * each record through its English template.
+ * each record through its English template. Load this file last: it replaces
+ * ::SettingsTable and the cargo tables, which the other tests build up in order.
  */
 
 /* A GSText prints as a JSON array of its string name and parameters. */

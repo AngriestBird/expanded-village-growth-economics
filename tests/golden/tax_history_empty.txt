@@ -1,0 +1,1 @@
+text ["STR_SB_TAX_HISTORY_EMPTY"]

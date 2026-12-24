@@ -1,0 +1,6 @@
+text ["STR_SB_TAX_FUNDING_MONTH", ["STR_SB_TAX_DATE", 204003], 1000, 2]
+text ["STR_SB_TAX_HISTORY_LINE", ["STR_SB_TAX_DATE", 204003], "....................#"]
+text ["STR_SB_TAX_FUNDING_TOWN_APPLIED", 1, 75, 750, 7, 3]
+text ["STR_SB_TAX_FUNDING_TOWN_APPLIED", 2, 25, 250, 2, 2]
+text ["STR_SB_TAX_WEIGHT", 2, 3]
+tile_button ["STR_SB_TAX_PICK"]

@@ -1,0 +1,3 @@
+text ["STR_SB_TAX_FUNDING_EMPTY"]
+text ["STR_SB_TAX_PICK_ERROR"]
+tile_button ["STR_SB_TAX_PICK"]

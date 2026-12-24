@@ -1,44 +1,11 @@
 /* Unit and save/load integration tests for src/.
  *
- * Run with tools/run_tests.py. GS API stubs keep the runtime wiring executable
- * under the standalone Squirrel interpreter.
+ * Run with tools/run_tests.py. GS API stubs in tests/stubs.nut keep the runtime
+ * wiring executable under the standalone Squirrel interpreter.
  */
 
-require <- function(path) {};
-import <- function(library, name, version) {};
-
-class GSController
-{
-    static function GetSetting(name) { return 0; }
-    static function GetOpsTillSuspend() { return 100000; }
-}
-
-class GSTown
-{
-    static function GetPopulation(id) { throw "saved town entered fresh initialization"; }
-}
-
-class GSIndustryType
-{
-    static function GetAcceptedCargo(id)
-    {
-        local cargo_by_industry = { _5 = 10, _7 = 11, _9 = 12, _256 = 13, _510 = 14 };
-        local cargo_list = {};
-        local key = "_" + id;
-        if (cargo_by_industry.rawin(key))
-            cargo_list[cargo_by_industry[key]] <- 0;
-        return cargo_list;
-    }
-}
-
-SuperLib <- {
-    Log = {
-        LVL_INFO = 0,
-        LVL_DEBUG = 0,
-        function Info(message, level) {}
-    },
-    Helper = {}
-};
+::test_strings <- vargv;
+dofile("tests/stubs.nut", true);
 
 dofile("src/version.nut", true);
 dofile("src/industry.nut", true);
@@ -50,11 +17,10 @@ dofile("src/subsidies.nut", true);
 dofile("src/story.nut", true);
 dofile("src/main.nut", true);
 dofile("src/town.nut", true);
+StubSources();
 // Enums compile into the constant table, so this file, compiled earlier, reads them at runtime
 TaxSplit <- getconsttable().TaxSplit;
 Randomization <- getconsttable().Randomization;
-
-function GoalTown::DebugCargoTable(cargo_table) {}
 
 tests_run <- 0;
 tests_failed <- 0;
@@ -137,6 +103,9 @@ function SavedTown(max_population, cargo_hash)
     };
 }
 
+// The sections in this file expect every setting to be 0
+local shared_get_setting = GSController.GetSetting;
+GSController.GetSetting <- function(name) { return 0; };
 
 print("GetIndustryHash / GetIndustryTable\n");
 
@@ -163,6 +132,10 @@ CheckTable("legacy integer hash still decodes", GetIndustryTable(LegacyIndustryH
 
 
 print("MainClass save/load and GoalTown reconstruction\n");
+
+// A saved town must not fall back to fresh initialization
+local shared_get_population = GSTown.GetPopulation;
+GSTown.GetPopulation <- function(id) { throw "saved town entered fresh initialization"; };
 
 local saved_data = {
     save_version = SELF_MAJORVERSION,
@@ -245,24 +218,7 @@ CheckTable("cargo mask round trip, high cargo ids",
 
 print("Town contributor reset\n");
 
-GSTown.TOWN_GROWTH_NONE <- 0;
-GSTown.SetGrowthRate <- function(id, rate) {};
-GSTown.SetText <- function(id, text) {};
-GSTown.GetName <- function(id) { return "town " + id; };
-
-class GSDate
-{
-    static function GetCurrentDate() { return 100; }
-}
-
-class GSCargoMonitor
-{
-    static function GetTownPickupAmount(company, cargo, town, keep_monitoring) { return 0; }
-    static function GetTownDeliveryAmount(company, cargo, town, keep_monitoring) { return 0; }
-}
-
-function GoalTown::TownBoxText(growth_enabled, text_mode, redraw=false) { return null; }
-
+::stub_date = 100;
 ::CargoLimiter <- [0, 2];
 ::CargoIDList <- ["PASS", null, "MAIL"];
 
@@ -284,6 +240,8 @@ CheckEqual("monitored saved town keeps its contributor", served_town.contributor
 Check("timed out town reports it is not monitored", !served_town.CheckMonitoring(true, [2], 30));
 CheckEqual("timed out town stops being monitored", served_town.is_monitored, false);
 CheckEqual("timed out town clears its contributor", served_town.contributor, -1);
+
+GSTown.GetPopulation <- shared_get_population;
 
 
 print("CalculateRatingMultiplier\n");
@@ -436,35 +394,9 @@ CheckEqual("three-day rate may shave only one day", ApplyGrowthFunding(3, 5, tru
 
 print("MonthlyCheckTown and the funding split\n");
 
-class GSDate
-{
-    static function GetCurrentDate() { return 1000; }
-}
-
-class GSCargoMonitor
-{
-    static function GetTownPickupAmount(company, cargo, town, keep_monitoring)
-    {
-        return ::stub_pickups.rawin(town) ? ::stub_pickups[town] : 0;
-    }
-    static function GetTownDeliveryAmount(company, cargo, town, keep_monitoring) { return 0; }
-}
-
+ResetStubs();
 ::CargoLimiter <- [0, 2];
 ::CargoIDList <- ["PASS", null, "MAIL"];
-::stub_population <- {};
-::stub_pickups <- {};
-::stub_growth_rate <- {};
-
-// The shared stub throws on purpose, so it is swapped for this section only
-local throwing_get_population = GSTown.GetPopulation;
-GSTown.GetPopulation <- function(id) { return ::stub_population[id]; };
-GSTown.TOWN_GROWTH_NONE <- 0xFFFF;
-GSTown.TOWN_GROWTH_NORMAL <- 0x10000;
-GSTown.SetGrowthRate <- function(id, rate) { ::stub_growth_rate[id] <- rate; };
-GSTown.SetText <- function(id, text) {};
-GSTown.GetName <- function(id) { return "town " + id; };
-function GoalTown::TownBoxText(growth_enabled, text_mode, redraw=false) { return null; }
 
 function CheckedTown(id, population, monitored)
 {
@@ -514,8 +446,6 @@ starting_town.initialized = false;
 ::stub_pickups[24] <- 5;
 Check("town still initializing is not growth-managed", !starting_town.MonthlyCheckTown(check_settings));
 Check("town finishes initializing", starting_town.initialized);
-
-GSTown.GetPopulation <- throwing_get_population;
 
 
 print("SortCategoriesMinPopDemand\n");
@@ -608,11 +538,13 @@ for (local i = 1; i <= 6; i++) {
 }
 
 
-::test_strings <- vargv;
+GSController.GetSetting <- shared_get_setting;
+ResetStubs();
 dofile("tests/runtime_tests.nut", true);
 dofile("tests/tax_lifecycle.nut", true);
 dofile("tests/tax_relief.nut", true);
 dofile("tests/town_investment.nut", true);
+dofile("tests/golden_pages.nut", true);
 
 print("\n" + tests_run + " checks, " + tests_failed + " failed\n");
 if (tests_failed == 0)

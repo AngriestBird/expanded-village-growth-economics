@@ -1,6 +1,8 @@
 Expanded Village Growth + Economics Changelog
 
 Unreleased
+- changed: the tax surcharge for towns over 500 population can at most triple
+  the bill. It had no limit before. At the default 5% that takes 40 towns
 - fixed: industry randomization stopped the script with an error on some
   industry sets, at the start or in the first monthly update. Sets with too
   few industries now show the usual warning. Affected savegames load again

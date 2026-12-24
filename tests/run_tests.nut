@@ -147,6 +147,7 @@ local saved_data = {
     company_data_table = {},
     town_data_table = {}
 };
+::CargoCatNum <- 3;
 saved_data.town_data_table[3] <- SavedTown(300, LegacyIndustryHash([[5], [7, 9]]));
 saved_data.town_data_table[900] <- SavedTown(90000, GetIndustryHash([[256], [510]]));
 

@@ -89,9 +89,12 @@ class GoalTown
             this.limit_delay = ::TownDataTable[this.id].limit_delay;
             this.cargo_hash = ::TownDataTable[this.id].cargo_hash;
             if (::SettingsTable.randomization == Randomization.INDUSTRY_DESC
-             || ::SettingsTable.randomization == Randomization.INDUSTRY_ASC)
+             || ::SettingsTable.randomization == Randomization.INDUSTRY_ASC) {
                 this.town_cargo_cat = GetCargoCatFromIndustryCat(GetIndustryTable(this.cargo_hash));
-            else
+                // Up to 1.4.0 a town could get one category more than the game uses
+                if (this.town_cargo_cat.len() > ::CargoCatNum)
+                    this.town_cargo_cat.resize(::CargoCatNum);
+            } else
                 this.town_cargo_cat = GetCargoTable(this.cargo_hash);
             this.DebugCargoTable(this.town_cargo_cat);
 

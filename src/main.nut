@@ -2,6 +2,7 @@ require("version.nut");
 require("cargo.nut");
 require("industry.nut");
 require("town.nut");
+require("ledger.nut");
 require("company.nut");
 require("subsidies.nut");
 require("taxes.nut");
@@ -597,10 +598,7 @@ function MainClass::ManageTowns()
             if (this.tax_offers.len() > 0) {
                 foreach (id, _ in clone this.tax_offers) SettleTaxOffer(this.tax_offers, id, this.companies);
             }
-            ChargeTaxes(this.companies, managed_by_contributor, date);
-            funding_rows = AllocateTaxFunding(this.companies, managed_by_contributor, monthly_settings.tax_funding);
-            foreach (company in this.companies)
-                company.points_this_month = 0;
+            funding_rows = SettleMonthlyTaxes(this.companies, managed_by_contributor, date, monthly_settings.tax_funding);
         }
 
         // Update each town, bucketing by the fresh contributor for the GUI pass

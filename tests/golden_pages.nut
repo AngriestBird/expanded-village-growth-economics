@@ -79,9 +79,9 @@ GoldenCargo("cargo_categories_range", Randomization.RANGE_1_3, 3);
 function GoldenTaxCompany(history)
 {
     local company = Company(0, false);
-    company.tax_history = history;
-    company.sp_tax_history = 1;
-    company.sp_tax_funding = 2;
+    company.tax.history = history;
+    company.tax.history_page = 1;
+    company.tax.funding_page = 2;
     return company;
 }
 
@@ -90,7 +90,7 @@ function GoldenTaxHistory(name, history, credit)
     ResetStubs();
     ::SettingsTable <- { wallclock_timekeeping = 0 };
     local company = GoldenTaxCompany(history);
-    company.tax_credit = credit;
+    company.tax.credit = credit;
     StoryEditor().UpdateTaxHistoryPage(company);
     GoldenPage(name, 1);
 }
@@ -116,8 +116,8 @@ local funded = GoldenTaxCompany([
       funding = { towns = towns, portions = array(41, 100), days = array(41, 1) } },
     { year = 2040, month = 3, total = 200, funding = { towns = [1], portions = [200], days = [2] } }
 ]);
-funded.tax_funding_offset = 1;
-funded.tax_funding_town_offset = 20;
+funded.tax.funding_offset = 1;
+funded.tax.funding_town_offset = 20;
 StoryEditor().UpdateTaxFundingPage(funded);
 GoldenPage("tax_funding", 2);
 
@@ -129,15 +129,15 @@ local applied = GoldenTaxCompany([
     { year = 2040, month = 3, total = 1000,
       funding = { towns = [1, 2], portions = [750, 250], days = [7, 2], applied = [3, 2] } }
 ]);
-applied.selected_town = 2;
-applied.fund_weights[2] <- 3;
+applied.tax.selected_town = 2;
+applied.tax.fund_weights[2] <- 3;
 StoryEditor().UpdateTaxFundingPage(applied);
 GoldenPage("tax_funding_applied", 2);
 
 ResetStubs();
 SetSettings({ tax_priorities = 1 });
 local unfunded = GoldenTaxCompany([]);
-unfunded.selected_town = -2;
+unfunded.tax.selected_town = -2;
 StoryEditor().UpdateTaxFundingPage(unfunded);
 GoldenPage("tax_funding_empty", 2);
 

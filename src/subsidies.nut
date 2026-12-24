@@ -169,16 +169,16 @@ function SettleTaxOffer(offers, id, companies)
     local winner = GSSubsidy.GetAwardedTo(id);
     foreach (company in companies) {
         if (company.id != winner) continue;
-        local count = company.tax_history.len();
+        local count = company.tax.history.len();
         local bills = count > 12 ? 12 : count;
         local sum = 0;
-        for (local i = count - bills; i < count; ++i) sum += company.tax_history[i].total;
-        if (bills > 0) company.tax_credit += sum * months / bills;
+        for (local i = count - bills; i < count; ++i) sum += company.tax.history[i].total;
+        if (bills > 0) company.tax.credit += sum * months / bills;
         local town = offer.type == GSSubsidy.SPT_TOWN ? offer.destination
                    : GSTile.GetClosestTown(GSIndustry.GetLocation(offer.destination));
         if (GSTown.IsValidTown(town)) {
-            if (!company.seed_days.rawin(town)) company.seed_days[town] <- 0;
-            ++company.seed_days[town];
+            if (!company.tax.seed_days.rawin(town)) company.tax.seed_days[town] <- 0;
+            ++company.tax.seed_days[town];
         }
         return company;
     }

@@ -3,7 +3,7 @@
                 *       A GameScript for OpenTTD        *
                 *****************************************
 
-Version: 1.4.0
+Version: 1.4.1
 
 Useful URLs:
 - forum topic: https://www.tt-forums.net/viewtopic.php?f=65&t=87052

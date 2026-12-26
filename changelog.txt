@@ -1,6 +1,6 @@
 Expanded Village Growth + Economics Changelog
 
-Unreleased
+Version 1.4.1 (2026-12-24)
 - changed: the tax surcharge for towns over 500 population can at most triple
   the bill. It had no limit before. At the default 5% that takes 40 towns
 - fixed: industry randomization stopped the script with an error on some

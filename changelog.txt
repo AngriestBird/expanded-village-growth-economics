@@ -9,6 +9,10 @@ Version 1.4.1 (2026-12-24)
 - fixed: the welcome page called FIRS 2 Extreme "Hearth Of Darkness"
 - fixed: towns never asked for farm supplies in FIRS 1 Temperate or soda ash
   in FIRS 3 Steeltown. Existing towns keep their saved cargos
+- fixed: a multiplayer game saved before its first day passed stopped the
+  script when loaded, or let towns without service grow freely
+- fixed: on maps with more than 2000 towns the script turned itself off but
+  left every town unable to grow
 
 Version 1.4.0 (2026-12-20)
 - added: optional tax holiday for new companies. The rate increases over

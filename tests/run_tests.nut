@@ -556,6 +556,7 @@ dofile("tests/town_investment.nut", true);
 dofile("tests/economies.nut", true);
 dofile("tests/town_requirements.nut", true);
 dofile("tests/golden_pages.nut", true);
+dofile("tests/startup.nut", true);
 
 print("\n" + tests_run + " checks, " + tests_failed + " failed\n");
 if (tests_failed == 0)

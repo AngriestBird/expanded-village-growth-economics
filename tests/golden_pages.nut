@@ -1,6 +1,6 @@
 /* Renders Story Book pages and town texts from fixed data, with page elements in order.
  * tools/run_tests.py compares the "@golden" lines with tests/golden/ and formats
- * each record through its English template. Load this file last: it replaces
+ * each record through its English template. Load this file late: it replaces
  * ::SettingsTable and the cargo tables, which the other tests build up in order.
  */
 

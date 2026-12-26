@@ -1,0 +1,4 @@
+text ["STR_SB_WARNING_4"]
+text ["STR_SB_WARNING_2"]
+text ["STR_SB_WARNING_3"]
+text ["STR_SB_WARNING_1", 5, 4]

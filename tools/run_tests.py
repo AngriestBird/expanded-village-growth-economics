@@ -194,12 +194,39 @@ def check_golden(pages, strings, golden_dir, update):
     return True
 
 
+def language_keys(strings):
+    """List the keys for the GSText stub, which checks tax parameters against the templates."""
+    return [f"{key}:{','.join(tax_parameters(text))}" if key.startswith(TAX_PREFIXES) else key
+            for key, text in strings.items()]
+
+
+def record_save(sq, repo, source):
+    """Play a game with the release in source and keep its save as a fixture."""
+    keys = language_keys(parse_strings(source / "lang" / "english.txt"))
+    result = subprocess.run(
+        [sq, str(repo / "tests" / "record_save.nut"), str(repo / "tests"), *keys],
+        cwd=source, capture_output=True, text=True, check=False
+    )
+    if result.stderr or not result.stdout.startswith("return {"):
+        print(f"No save recorded:\n{result.stdout}{result.stderr}")
+        return 1
+    version = (source / "src" / "version.nut").read_text(encoding="utf-8")
+    name = ".".join(re.findall(r"SELF_(?:MAJOR|MINOR|PATCH)VERSION\s+<-\s+(\d+)", version))
+    path = repo / "tests" / "saves" / f"{name}.nut"
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(result.stdout, encoding="utf-8")
+    print(f"Wrote {path.relative_to(repo)}")
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sq", type=Path, help="path to the standalone Squirrel interpreter")
     parser.add_argument("--brief", action="store_true", help="omit individual passing checks")
     parser.add_argument("--update-golden", action="store_true",
                         help="rewrite tests/golden/ from the rendered pages")
+    parser.add_argument("--record-save", type=Path, metavar="SOURCE",
+                        help="write tests/saves/<version>.nut with the release checked out in SOURCE")
     args = parser.parse_args()
     repo = Path(__file__).resolve().parent.parent
     sq = args.sq.resolve() if args.sq else find_interpreter()
@@ -217,12 +244,13 @@ def main():
     if not compile_check(sq, repo):
         return 1
 
-    # The GSText stub checks tax parameters against the English templates.
+    if args.record_save:
+        return record_save(sq, repo, args.record_save.resolve())
+
     strings = parse_strings(repo / "lang" / "english.txt")
-    ids = [f"{key}:{','.join(tax_parameters(text))}" if key.startswith(TAX_PREFIXES) else key
-           for key, text in strings.items()]
     result = subprocess.run(
-        [sq, "tests/run_tests.nut", *ids], cwd=repo, capture_output=True, text=True, check=False
+        [sq, "tests/run_tests.nut", *language_keys(strings)],
+        cwd=repo, capture_output=True, text=True, check=False
     )
     pages, output = split_golden(result.stdout)
     for line in output:

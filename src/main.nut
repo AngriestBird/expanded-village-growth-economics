@@ -120,7 +120,7 @@ function MainClass::Start()
 
     // Create and fill StoryBook. This can't be done before OTTD is ready.
     this.story_editor = StoryEditor();
-    this.story_editor.CreateStoryBook(this.companies, this.towns.len(), init_error);
+    this.story_editor.CreateStoryBook(this.companies, GSTownList().Count(), init_error);
 
     if (!this.gs_init_done) {
         GSLog.Error("Game initialisation failed. This script is now exiting!");
@@ -191,6 +191,10 @@ function MainClass::Init()
             return InitError.CARGO_LIST;
     }
 
+    // Stop before creating towns, because that stops their growth
+    if (GSTownList().Count() > SELF_MAX_TOWNS)
+        return InitError.TOWN_NUMBER;
+
     /* Check whether saved data are in the current save
      * format.
      */
@@ -205,8 +209,6 @@ function MainClass::Init()
     // Create the towns list
     Log.Info("Creating town list ... (can take a while on large maps)", Log.LVL_INFO);
     this.towns = this.CreateTownList();
-    if (this.towns.len() > SELF_MAX_TOWNS)
-        return InitError.TOWN_NUMBER;
     Log.Info("Setup " + this.towns.len() + " towns", Log.LVL_INFO);
 
     // Run industry stabilizer

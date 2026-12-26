@@ -99,7 +99,7 @@ class GoalTown
             this.DebugCargoTable(this.town_cargo_cat);
 
             this.UpdateTownText(GSController.GetSetting("town_info_mode"));
-            this.initialized = true;
+            this.initialized = !saved.rawin("initialized");    // only saved while false
         }
     }
 }
@@ -148,6 +148,7 @@ function GoalTown::SavingTownData()
     town_data.limit_transported <- this.limit_transported;
     town_data.limit_delay <- this.limit_delay;
     town_data.cargo_hash <- this.cargo_hash;
+    if (!this.initialized) town_data.initialized <- false;
     return town_data;
 }
 

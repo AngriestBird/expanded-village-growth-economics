@@ -27,6 +27,10 @@
 - `tests/town_requirements.nut`: cargo randomization, transport limiter and ratings
 - `tests/golden_pages.nut`: renders Story Book pages, town windows and signs from fixed data
 - `tests/golden/`: expected texts, one file per rendered page or group of texts
+- `tests/startup.nut`: whole games through `MainClass::Start`, new, failed, on a server and from saves
+- `tests/world.nut`: the small simulated map those games run on
+- `tests/saves/`: saves made by older releases, with the month those releases played next
+- `tests/record_save.nut`: makes the files in `tests/saves/`
 - `make_tar.py`: packaging script for release tarballs
 
 ## Common workflow
@@ -67,6 +71,12 @@ OpenTTD.
 `run_tests.py` also compares the rendered Story Book pages with `tests/golden/`
 and checks their parameters against `lang/english.txt`. After an intended page
 change, run `python3 tools/run_tests.py --update-golden` and review the diff.
+
+`tests/startup.nut` loads each save in `tests/saves/` and expects the same next
+month that the older release played. To add a release or after changing
+`tests/world.nut`, run `python3 tools/run_tests.py --record-save DIR`, where
+`DIR` holds that release's sources, then list the version in `tests/startup.nut`.
+Never record a save with changed sources to make a test pass.
 
 `install_squirrel.sh` clones the pinned commit from GitHub, so it does not
 need access to `codeload.github.com`. Build sources remain under the install

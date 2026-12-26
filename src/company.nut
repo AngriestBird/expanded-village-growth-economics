@@ -48,7 +48,8 @@ class Company
             this.global_goal = company_data.global_goal;
             this.statistics = company_data.statistics;
             // Older saves predate newer statistics slots; pad so they can be created lazily instead of indexing out of range
-            while (this.statistics.len() < Statistics.END)
+            // A server saved before its first day has none, and the next monthly update creates them
+            while (this.statistics != null && this.statistics.len() < Statistics.END)
                 this.statistics.append(-1);
         }
     }
